@@ -1,0 +1,34 @@
+name: math_assistant
+description: "数学助手：面向小学到大学的可交互数学可视化实验工具箱。"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  # Android / iOS / macOS 内嵌 HTML 可视化实验。
+  # 该插件不声明 Windows 平台，桌面端改用系统浏览器窗口展示。
+  webview_flutter: ^4.14.1
+  # Web 端 iframe 渲染与 localStorage 设置存储。
+  web: ^1.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/catalog/
+    - assets/visualizations/primary/
+    - assets/visualizations/junior/
+    - assets/visualizations/senior/
+    - assets/visualizations/college/
