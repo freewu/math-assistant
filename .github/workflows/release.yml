@@ -1,0 +1,152 @@
+name: Release
+
+# 推送 v* 标签时触发：并行打包五个平台产物，并创建 GitHub Release（自动汇总本版本提交）。
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Build Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build windows --release
+      - name: Package
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          Compress-Archive -Path build/windows/x64/runner/Release/* `
+            -DestinationPath "math-assistant-$tag-windows-x64.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: math-assistant-*-windows-x64.zip
+
+  linux:
+    name: Build Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build linux --release
+      - name: Package
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          tar -czf "math-assistant-${tag}-linux-x64.tar.gz" -C build/linux/x64/release bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: math-assistant-*-linux-x64.tar.gz
+
+  macos:
+    name: Build macOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build macos --release
+      - name: Package
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          cd build/macos/Build/Products/Release
+          ditto -c -k --keepParent math_assistant.app \
+            "${GITHUB_WORKSPACE}/math-assistant-${tag}-macos.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          path: math-assistant-*-macos.zip
+
+  android:
+    name: Build Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --release
+      - name: Package
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          cp build/app/outputs/flutter-apk/app-release.apk "math-assistant-${tag}-android.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: math-assistant-*-android.apk
+
+  ios:
+    name: Build iOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign
+      - name: Package
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          cd build/ios/iphoneos
+          mkdir -p Payload
+          mv Runner.app Payload/
+          zip -qr "${GITHUB_WORKSPACE}/math-assistant-${tag}-ios-unsigned.ipa" Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios
+          path: math-assistant-*-ios-unsigned.ipa
+
+  release:
+    name: Create GitHub Release
+    needs: [windows, linux, macos, android, ios]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          ls -lh dist
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/* --clobber
+          else
+            gh release create "$tag" dist/* \
+              --title "数学助手 ${tag}" \
+              --generate-notes
+          fi
