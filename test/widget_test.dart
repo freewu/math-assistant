@@ -14,7 +14,6 @@ import 'package:math_assistant/state/settings_controller.dart';
 import 'package:math_assistant/theme/app_theme.dart';
 import 'package:math_assistant/ui/tabs/settings_tab.dart';
 import 'package:math_assistant/ui/tool_viewer_page.dart';
-import 'package:math_assistant/ui/viewer/html_viewport.dart';
 
 /// 测试用资源包：从工程目录同步读取资源，避免 widget 测试的假时钟卡在
 /// rootBundle 的平台消息上。
@@ -27,9 +26,7 @@ class _SyncFileBundle extends CachingAssetBundle {
 
   @override
   Future<String> loadString(String key, {bool cache = true}) {
-    final text = File(
-      'build/unit_test_assets/$key',
-    ).readAsStringSync();
+    final text = File('build/unit_test_assets/$key').readAsStringSync();
     return SynchronousFuture<String>(text);
   }
 }
@@ -84,17 +81,6 @@ Future<void> _tapDestination(WidgetTester tester, String label) async {
     await tester.tap(find.descendant(of: rail, matching: find.text(label)));
   }
   await tester.pumpAndSettle();
-}
-
-/// 让出真实事件循环若干轮，等待文件读写等真实异步操作逐步完成。
-/// widget 测试运行在假时钟里，真实 IO 每完成一步都需要一次 pump 冲刷微任务。
-Future<void> _flushRealAsync(WidgetTester tester, {int turns = 10}) async {
-  for (var i = 0; i < turns; i++) {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 10)),
-    );
-    await tester.pump();
-  }
 }
 
 Future<void> _settleSnackBar(WidgetTester tester) async {
@@ -165,12 +151,7 @@ void main() {
     await _setSize(tester, const Size(1280, 900));
     final catalog = await _loadCatalog();
     final settings = SettingsController(store: MemorySettingsStore());
-    await _pumpApp(
-      tester,
-      settings: settings,
-      catalog: catalog,
-      initialTab: 1,
-    );
+    await _pumpApp(tester, settings: settings, catalog: catalog, initialTab: 1);
 
     expect(find.byKey(const ValueKey('tool-grid')), findsOneWidget);
     expect(find.byKey(const ValueKey('tool-primary-01')), findsOneWidget);
@@ -244,22 +225,10 @@ void main() {
 
   testWidgets('收藏、详情、运行实验与最近使用记录', (tester) async {
     await _setSize(tester, const Size(1280, 900));
-    File? openedFile;
-    HtmlViewport.debugBrowserLauncher = (file) async {
-      openedFile = file;
-      return true;
-    };
-    addTearDown(() => HtmlViewport.debugBrowserLauncher = null);
-
     final catalog = await _loadCatalog();
     final store = MemorySettingsStore();
     final settings = SettingsController(store: store);
-    await _pumpApp(
-      tester,
-      settings: settings,
-      catalog: catalog,
-      initialTab: 1,
-    );
+    await _pumpApp(tester, settings: settings, catalog: catalog, initialTab: 1);
 
     // 收藏第一张卡片
     await tester.tap(find.byKey(const ValueKey('fav-primary-01')));
@@ -281,21 +250,15 @@ void main() {
     final tool = catalog.toolById('primary-01')!;
     expect(find.text(tool.subtitle), findsWidgets);
 
-    // 开始实验 → 运行页
+    // 开始实验 → 运行页（primary-01 已是 Dart 原生实现，不再加载 HTML）
     await tester.tap(find.text(t.startExperiment));
-    await tester.pumpAndSettle();
-    // 写临时文件并调用浏览器打开属于真实 IO，需让出事件循环等待完成。
-    await _flushRealAsync(tester);
     await tester.pumpAndSettle();
     expect(settings.recents.first, 'primary-01');
     expect(find.text(tool.name), findsOneWidget);
-    expect(find.text(t.externalViewerTitle), findsOneWidget);
-    expect(openedFile, isNotNull);
-    expect(openedFile!.existsSync(), isTrue);
-    final html = openedFile!.readAsStringSync();
-    expect(html, contains('<html'));
-    expect(html, isNot(contains('fonts.googleapis')));
-    expect(html.length, greaterThan(1000));
+    expect(find.text('行数（几行）'), findsOneWidget);
+    expect(find.text('列数（每行几个）'), findsOneWidget);
+    expect(find.text('3 × 4 = 12'), findsOneWidget);
+    expect(find.text('↻ 旋转点阵（验证交换律）'), findsOneWidget);
 
     // 写回持久化
     await tester.pump();
@@ -314,7 +277,7 @@ void main() {
   testWidgets('实验运行页加载 HTML、收藏与重新加载', (tester) async {
     await _setSize(tester, const Size(412, 860));
     final catalog = await _loadCatalog();
-    final tool = catalog.toolById('primary-01')!;
+    final tool = catalog.toolById('primary-02')!;
     final settings = SettingsController(store: MemorySettingsStore());
     var receivedHtml = '';
     var builds = 0;
@@ -338,7 +301,10 @@ void main() {
 
     expect(receivedHtml, contains('<html'));
     expect(receivedHtml, isNot(contains('fonts.googleapis')));
-    expect(find.text('VIEWPORT:${tool.name}:${receivedHtml.length}'), findsOneWidget);
+    expect(
+      find.text('VIEWPORT:${tool.name}:${receivedHtml.length}'),
+      findsOneWidget,
+    );
     expect(builds, greaterThanOrEqualTo(1));
     expect(settings.recents.first, tool.id);
 
@@ -354,6 +320,59 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('原生 Dart 实验：滑杆、旋转动画、反馈与重置', (tester) async {
+    await _setSize(tester, const Size(412, 860));
+    final catalog = await _loadCatalog();
+    final tool = catalog.toolById('primary-01')!;
+    final settings = SettingsController(store: MemorySettingsStore());
+    var viewportBuilds = 0;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.of(kLightPalette),
+        home: ToolViewerPage(
+          tool: tool,
+          settings: settings,
+          assetBundle: _testBundle(),
+          viewportBuilder: (html, title) {
+            viewportBuilds++;
+            return const SizedBox.shrink();
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(viewportBuilds, 0);
+    expect(find.text('3 × 4 = 12'), findsOneWidget);
+    expect(find.text('（3行，每行4个）'), findsOneWidget);
+
+    // 调整行数滑杆，算式联动更新
+    final rowSlider = tester.widget<Slider>(find.byType(Slider).first);
+    rowSlider.onChanged!(5);
+    await tester.pumpAndSettle();
+    expect(find.text('5 × 4 = 20'), findsOneWidget);
+    expect(find.text('（5行，每行4个）'), findsOneWidget);
+
+    // 旋转点阵，动画结束后展示概念反馈与发现
+    await tester.tap(find.text('↻ 旋转点阵（验证交换律）'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('旋转后变成了 4 行 × 5 列'), findsOneWidget);
+    expect(find.textContaining('你发现了乘法交换律'), findsOneWidget);
+
+    // 重置后反馈消失
+    await tester.tap(find.text('重置'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('旋转后变成了'), findsNothing);
+    expect(find.textContaining('你发现了乘法交换律'), findsNothing);
+
+    // 重新加载重新挂载实验状态
+    await tester.tap(find.byTooltip(t.reload));
+    await tester.pumpAndSettle();
+    expect(find.text('3 × 4 = 12'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('设置页主题切换、清空与重置数据', (tester) async {
     await _setSize(tester, const Size(430, 900));
     final catalog = await _loadCatalog();
@@ -363,12 +382,7 @@ void main() {
       'recents': jsonEncode(['primary-03', 'primary-01']),
     });
     final settings = SettingsController(store: store);
-    await _pumpApp(
-      tester,
-      settings: settings,
-      catalog: catalog,
-      initialTab: 3,
-    );
+    await _pumpApp(tester, settings: settings, catalog: catalog, initialTab: 3);
 
     expect(settings.themeMode, AppThemeMode.dark);
     expect(AppColors.active.brightness, Brightness.dark);
@@ -445,11 +459,7 @@ void main() {
     final settings2 = SettingsController(store: MemorySettingsStore());
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpAndSettle();
-    await _pumpApp(
-      tester,
-      settings: settings2,
-      initialTab: 2,
-    );
+    await _pumpApp(tester, settings: settings2, initialTab: 2);
     expect(find.text(t.favoritesTitle), findsOneWidget);
 
     final settings3 = SettingsController(store: MemorySettingsStore());

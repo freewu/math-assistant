@@ -7,11 +7,7 @@ import '../../theme/app_theme.dart';
 
 /// 设置页：主题外观、本地数据管理与关于信息。
 class SettingsTab extends StatelessWidget {
-  const SettingsTab({
-    super.key,
-    required this.catalog,
-    required this.settings,
-  });
+  const SettingsTab({super.key, required this.catalog, required this.settings});
 
   final CatalogController catalog;
   final SettingsController settings;
@@ -70,10 +66,7 @@ class SettingsTab extends StatelessWidget {
                 children: [
                   Text(
                     t.settingsTitle,
-                    style: TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 18),
                   _GroupLabel(
@@ -199,10 +192,7 @@ class SettingsTab extends StatelessWidget {
                               vertical: 6,
                             ),
                           ),
-                          icon: const Icon(
-                            Icons.restart_alt_rounded,
-                            size: 17,
-                          ),
+                          icon: const Icon(Icons.restart_alt_rounded, size: 17),
                           label: Text(t.resetAll),
                         ),
                       ],
@@ -228,10 +218,7 @@ class SettingsTab extends StatelessWidget {
                                 gradient: LinearGradient(
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
-                                  colors: [
-                                    AppColors.primary,
-                                    AppColors.violet,
-                                  ],
+                                  colors: [AppColors.primary, AppColors.violet],
                                 ),
                               ),
                               child: Icon(
@@ -268,10 +255,7 @@ class SettingsTab extends StatelessWidget {
                         const SizedBox(height: 14),
                         Text(
                           t.aboutDesc,
-                          style: const TextStyle(
-                            fontSize: 13,
-                            height: 1.65,
-                          ),
+                          style: const TextStyle(fontSize: 13, height: 1.65),
                         ),
                         const SizedBox(height: 12),
                         _AboutLine(
@@ -384,7 +368,9 @@ class _ThemeSelector extends StatelessWidget {
                         borderRadius: BorderRadius.circular(9),
                         border: mode == option.$1
                             ? Border.all(
-                                color: AppColors.primary.withValues(alpha: 0.45),
+                                color: AppColors.primary.withValues(
+                                  alpha: 0.45,
+                                ),
                               )
                             : null,
                       ),

@@ -123,7 +123,10 @@ void main() {
       controller.setTopic('乘法');
       controller.setStage(GradeStage.college);
       expect(controller.topic, isNull);
-      expect(controller.filteredTools.every((t) => t.stage == GradeStage.college), isTrue);
+      expect(
+        controller.filteredTools.every((t) => t.stage == GradeStage.college),
+        isTrue,
+      );
     });
 
     test('搜索与排序', () {
@@ -170,7 +173,9 @@ void main() {
       expect(controller.stage, GradeStage.senior);
       expect(controller.query, '函数');
       expect(
-        controller.filteredTools.every((tool) => tool.stage == GradeStage.senior),
+        controller.filteredTools.every(
+          (tool) => tool.stage == GradeStage.senior,
+        ),
         isTrue,
       );
       expect(controller.filteredTools, isNotEmpty);

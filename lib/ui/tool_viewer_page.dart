@@ -5,9 +5,11 @@ import '../l10n/app_strings.dart';
 import '../models/visualization_tool.dart';
 import '../state/app_appearance.dart';
 import '../state/settings_controller.dart';
+import 'experiments/experiment_registry.dart';
 import 'viewer/html_viewport.dart';
 
-/// 实验运行页：读取离线 HTML 并在对应平台承载。
+/// 实验运行页：优先使用 Dart 原生实现的实验；尚未迁移的实验读取离线 HTML
+/// 并在对应平台承载（WebView / 系统浏览器）。
 class ToolViewerPage extends StatefulWidget {
   const ToolViewerPage({
     super.key,
@@ -32,14 +34,18 @@ class ToolViewerPage extends StatefulWidget {
 
 class _ToolViewerPageState extends State<ToolViewerPage>
     with AppAppearanceAware {
-  late Future<String> _htmlFuture;
+  Widget? _nativeExperiment;
+  Future<String>? _htmlFuture;
   int _reloadToken = 0;
 
   @override
   void initState() {
     super.initState();
     widget.settings.recordRecent(widget.tool.id);
-    _htmlFuture = _loadHtml();
+    _nativeExperiment = buildNativeExperiment(widget.tool);
+    if (_nativeExperiment == null) {
+      _htmlFuture = _loadHtml();
+    }
   }
 
   Future<String> _loadHtml() =>
@@ -48,7 +54,9 @@ class _ToolViewerPageState extends State<ToolViewerPage>
   void _reload() {
     setState(() {
       _reloadToken++;
-      _htmlFuture = _loadHtml();
+      if (_nativeExperiment == null) {
+        _htmlFuture = _loadHtml();
+      }
     });
   }
 
@@ -99,42 +107,51 @@ class _ToolViewerPageState extends State<ToolViewerPage>
           const SizedBox(width: 4),
         ],
       ),
-      body: FutureBuilder<String>(
-        future: _htmlFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
-            return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const CircularProgressIndicator(),
-                  const SizedBox(height: 14),
-                  Text(
-                    t.viewerLoading,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
+      body: _nativeExperiment != null
+          ? KeyedSubtree(
+              key: ValueKey('native-${widget.tool.id}-$_reloadToken'),
+              child: _nativeExperiment!,
+            )
+          : _buildHtmlBody(),
+    );
+  }
+
+  Widget _buildHtmlBody() {
+    return FutureBuilder<String>(
+      future: _htmlFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const CircularProgressIndicator(),
+                const SizedBox(height: 14),
+                Text(
+                  t.viewerLoading,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
-                ],
-              ),
-            );
-          }
-          if (snapshot.hasError || !snapshot.hasData) {
-            return _ViewerError(onRetry: _reload);
-          }
-          final html = snapshot.data!;
-          final builder = widget.viewportBuilder;
-          if (builder != null) {
-            return builder(html, widget.tool.name);
-          }
-          return HtmlViewport(
-            key: ValueKey('${widget.tool.id}-$_reloadToken'),
-            html: html,
-            title: widget.tool.name,
+                ),
+              ],
+            ),
           );
-        },
-      ),
+        }
+        if (snapshot.hasError || !snapshot.hasData) {
+          return _ViewerError(onRetry: _reload);
+        }
+        final html = snapshot.data!;
+        final builder = widget.viewportBuilder;
+        if (builder != null) {
+          return builder(html, widget.tool.name);
+        }
+        return HtmlViewport(
+          key: ValueKey('${widget.tool.id}-$_reloadToken'),
+          html: html,
+          title: widget.tool.name,
+        );
+      },
     );
   }
 }

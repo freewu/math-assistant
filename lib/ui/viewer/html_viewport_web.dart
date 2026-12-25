@@ -6,11 +6,7 @@ import 'package:web/web.dart' as web;
 
 /// Web 端的 HTML 承载组件：用 iframe 的 `srcdoc` 渲染完整离线实验。
 class HtmlViewport extends StatefulWidget {
-  const HtmlViewport({
-    super.key,
-    required this.html,
-    required this.title,
-  });
+  const HtmlViewport({super.key, required this.html, required this.title});
 
   final String html;
   final String title;

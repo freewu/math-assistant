@@ -31,8 +31,7 @@ class AppStrings {
 
   // 首页
   String get homeHeroTitle => '把数学变成可以动手的实验';
-  String homeHeroSubtitle(int count) =>
-      '覆盖小学到大学，共 $count 个离线可用的交互可视化工具';
+  String homeHeroSubtitle(int count) => '覆盖小学到大学，共 $count 个离线可用的交互可视化工具';
   String get searchHint => '搜索实验、知识点或主题…';
   String get browseLibrary => '浏览工具库';
   String get stageSection => '按学段浏览';

@@ -198,10 +198,7 @@ class _LibraryTabState extends State<LibraryTab> {
                                 minimumSize: const Size(0, 36),
                                 visualDensity: VisualDensity.compact,
                               ),
-                              icon: const Icon(
-                                Icons.tune_rounded,
-                                size: 17,
-                              ),
+                              icon: const Icon(Icons.tune_rounded, size: 17),
                               label: Text(
                                 t.filterWithCount(catalog.activeFilterCount),
                                 style: const TextStyle(
@@ -261,10 +258,7 @@ class _LibraryTabState extends State<LibraryTab> {
     ];
   }
 
-  Widget _buildBody(
-    CatalogController catalog,
-    List<VisualizationTool> tools,
-  ) {
+  Widget _buildBody(CatalogController catalog, List<VisualizationTool> tools) {
     if (!catalog.loaded) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -365,9 +359,7 @@ class _StageChip extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: Material(
-        color: selected
-            ? accent.withValues(alpha: 0.14)
-            : AppColors.surface,
+        color: selected ? accent.withValues(alpha: 0.14) : AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
           side: BorderSide(
@@ -398,9 +390,7 @@ class _StageChip extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
-                    color: selected
-                        ? accent
-                        : AppColors.textSecondary,
+                    color: selected ? accent : AppColors.textSecondary,
                   ),
                 ),
               ],
@@ -441,10 +431,7 @@ class _SortMenu extends StatelessWidget {
                       : AppColors.textSecondary,
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  option.label,
-                  style: const TextStyle(fontSize: 13),
-                ),
+                Text(option.label, style: const TextStyle(fontSize: 13)),
               ],
             ),
           ),
@@ -620,9 +607,7 @@ class _FilterSheet extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
                   decoration: BoxDecoration(
-                    border: Border(
-                      top: BorderSide(color: AppColors.outline),
-                    ),
+                    border: Border(top: BorderSide(color: AppColors.outline)),
                   ),
                   child: Row(
                     children: [
@@ -675,26 +660,16 @@ class _FilterGroup extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w700,
-            ),
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 8),
           if (children.isEmpty)
             Text(
               emptyText,
-              style: TextStyle(
-                fontSize: 12.5,
-                color: AppColors.textSecondary,
-              ),
+              style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
             )
           else
-            Wrap(
-              spacing: 8,
-              runSpacing: 6,
-              children: children,
-            ),
+            Wrap(spacing: 8, runSpacing: 6, children: children),
         ],
       ),
     );
@@ -768,10 +743,7 @@ class _CenteredMessage extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w700,
-              ),
+              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 6),
             Text(

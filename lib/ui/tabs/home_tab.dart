@@ -224,10 +224,7 @@ class _BrandHeader extends StatelessWidget {
                 '${t.appTagline} · ${t.countTools(catalog.totalCount)}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textSecondary,
-                ),
+                style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
               ),
             ],
           ),
@@ -501,11 +498,7 @@ class _StageCard extends StatelessWidget {
                       color: color.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(11),
                     ),
-                    child: Icon(
-                      StageStyle.icon(stage),
-                      size: 20,
-                      color: color,
-                    ),
+                    child: Icon(StageStyle.icon(stage), size: 20, color: color),
                   ),
                   const Spacer(),
                   Container(
@@ -541,10 +534,7 @@ class _StageCard extends StatelessWidget {
                 StageStyle.description(stage),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textSecondary,
-                ),
+                style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
               ),
             ],
           ),

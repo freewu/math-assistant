@@ -75,7 +75,9 @@ class ToolCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(
-                        tool.subtitle.isEmpty ? tool.description : tool.subtitle,
+                        tool.subtitle.isEmpty
+                            ? tool.description
+                            : tool.subtitle,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -104,9 +106,8 @@ class ToolCard extends StatelessWidget {
                           _MetaPill(
                             label: t.priorityShort(tool.priority),
                             color: StageStyle.priorityColor(tool.priority),
-                            background: StageStyle.priorityColor(
-                              tool.priority,
-                            ).withValues(alpha: 0.14),
+                            background: StageStyle.priorityColor(tool.priority)
+                                .withValues(alpha: 0.14),
                           ),
                         ],
                       ),
@@ -167,7 +168,9 @@ class _FavoriteButton extends StatelessWidget {
             ..hideCurrentSnackBar()
             ..showSnackBar(
               SnackBar(
-                content: Text(nowFavorite ? t.favoriteAdded : t.favoriteRemoved),
+                content: Text(
+                  nowFavorite ? t.favoriteAdded : t.favoriteRemoved,
+                ),
                 duration: const Duration(milliseconds: 1200),
               ),
             );

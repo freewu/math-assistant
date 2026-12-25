@@ -12,11 +12,7 @@ import '../../theme/app_theme.dart';
 /// Windows / Linux 没有可用的 Flutter 插件（而且 Windows 未开启开发者模式时
 /// 无法构建插件符号链接），改为把 HTML 写入临时文件并在系统浏览器窗口中打开。
 class HtmlViewport extends StatefulWidget {
-  const HtmlViewport({
-    super.key,
-    required this.html,
-    required this.title,
-  });
+  const HtmlViewport({super.key, required this.html, required this.title});
 
   /// 测试可注入的「打开浏览器」替身，避免在测试环境拉起真实窗口。
   @visibleForTesting
@@ -179,10 +175,7 @@ class _ExternalHtmlViewState extends State<_ExternalHtmlView> {
         'math_assistant_preview',
       );
       await dir.create(recursive: true);
-      final safeName = widget.title.replaceAll(
-        RegExp(r'[\\/:*?"<>|\s]+'),
-        '_',
-      );
+      final safeName = widget.title.replaceAll(RegExp(r'[\\/:*?"<>|\s]+'), '_');
       final file = File(
         '${dir.path}${Platform.pathSeparator}'
         '${safeName}_${widget.html.hashCode}.html',
@@ -215,11 +208,10 @@ class _ExternalHtmlViewState extends State<_ExternalHtmlView> {
         ];
         for (final path in candidates) {
           if (!File(path).existsSync()) continue;
-          await Process.start(
-            path,
-            <String>['--app=${file.uri}', '--window-size=1024,940'],
-            mode: ProcessStartMode.detached,
-          );
+          await Process.start(path, <String>[
+            '--app=${file.uri}',
+            '--window-size=1024,940',
+          ], mode: ProcessStartMode.detached);
           return true;
         }
         await Process.start(
@@ -231,18 +223,14 @@ class _ExternalHtmlViewState extends State<_ExternalHtmlView> {
         return true;
       }
       if (Platform.isLinux) {
-        await Process.start(
-          'xdg-open',
-          <String>[file.path],
-          mode: ProcessStartMode.detached,
-        );
+        await Process.start('xdg-open', <String>[
+          file.path,
+        ], mode: ProcessStartMode.detached);
         return true;
       }
-      await Process.start(
-        'open',
-        <String>[file.path],
-        mode: ProcessStartMode.detached,
-      );
+      await Process.start('open', <String>[
+        file.path,
+      ], mode: ProcessStartMode.detached);
       return true;
     } on Object {
       return false;
@@ -285,9 +273,7 @@ class _ExternalHtmlViewState extends State<_ExternalHtmlView> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    _failed
-                        ? t.viewerLoadFailed
-                        : t.externalViewerTitle,
+                    _failed ? t.viewerLoadFailed : t.externalViewerTitle,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 17,

@@ -102,12 +102,10 @@ class CatalogController extends ChangeNotifier {
   int get topicCount => _tools.map((tool) => tool.topic).toSet().length;
 
   /// 认知动作总数。
-  int get cognitiveCount =>
-      _tools.map((tool) => tool.cognitive).toSet().length;
+  int get cognitiveCount => _tools.map((tool) => tool.cognitive).toSet().length;
 
   /// 优先级 A 的实验数量。
-  int get priorityACount =>
-      _tools.where((tool) => tool.priority == 'A').length;
+  int get priorityACount => _tools.where((tool) => tool.priority == 'A').length;
 
   // ------------------------------------------------------------ 筛选操作
 
@@ -222,7 +220,9 @@ class CatalogController extends ChangeNotifier {
         if (byCount != 0) return byCount;
         return a.key.compareTo(b.key);
       });
-    return [for (final entry in entries) (topic: entry.key, count: entry.value)];
+    return [
+      for (final entry in entries) (topic: entry.key, count: entry.value),
+    ];
   }
 
   List<String> get availableDifficulties {
@@ -234,8 +234,10 @@ class CatalogController extends ChangeNotifier {
 
   List<String> get availableCognitives {
     const preferred = <String>['比较', '变换', '分解', '模拟', '累积', '缩放', '逼近', '投影'];
-    final present =
-        _stageScopedTools().map((tool) => tool.cognitive).toSet().toList();
+    final present = _stageScopedTools()
+        .map((tool) => tool.cognitive)
+        .toSet()
+        .toList();
     present.sort((a, b) {
       final ai = preferred.indexOf(a);
       final bi = preferred.indexOf(b);
@@ -303,9 +305,8 @@ class CatalogController extends ChangeNotifier {
     int count = 3,
   }) {
     if (_tools.isEmpty) return const <VisualizationTool>[];
-    final pool =
-        _tools.where((tool) => tool.priority == 'A').toList()
-          ..sort((a, b) => a.order.compareTo(b.order));
+    final pool = _tools.where((tool) => tool.priority == 'A').toList()
+      ..sort((a, b) => a.order.compareTo(b.order));
     final source = pool.isEmpty ? _tools : pool;
     final day = now.difference(DateTime(now.year)).inDays;
     final start = (day + seed * count) % source.length;

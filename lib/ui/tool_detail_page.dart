@@ -242,9 +242,8 @@ class _Header extends StatelessWidget {
             _Tag(
               label: t.priorityShort(tool.priority),
               color: StageStyle.priorityColor(tool.priority),
-              background: StageStyle.priorityColor(
-                tool.priority,
-              ).withValues(alpha: 0.14),
+              background: StageStyle.priorityColor(tool.priority)
+                  .withValues(alpha: 0.14),
               icon: Icons.workspace_premium_outlined,
             ),
           ],
@@ -362,9 +361,7 @@ class _AboutCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: accent.withValues(alpha: 0.10),
                 borderRadius: BorderRadius.circular(10),
-                border: Border(
-                  left: BorderSide(color: accent, width: 3),
-                ),
+                border: Border(left: BorderSide(color: accent, width: 3)),
               ),
               child: Text(
                 tool.subtitle,
@@ -430,7 +427,10 @@ class _InfoCard extends StatelessWidget {
           _InfoRow(label: t.infoTopic, value: tool.topic),
           _InfoRow(label: t.infoDifficulty, value: tool.difficulty),
           _InfoRow(label: t.infoCognitive, value: tool.cognitive),
-          _InfoRow(label: t.infoPriority, value: t.priorityLabel(tool.priority)),
+          _InfoRow(
+            label: t.infoPriority,
+            value: t.priorityLabel(tool.priority),
+          ),
           _InfoRow(
             label: t.infoFile,
             value: tool.sourceFile,
@@ -443,11 +443,7 @@ class _InfoCard extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  const _InfoRow({
-    required this.label,
-    required this.value,
-    this.valueColor,
-  });
+  const _InfoRow({required this.label, required this.value, this.valueColor});
 
   final String label;
   final String value;
@@ -464,10 +460,7 @@ class _InfoRow extends StatelessWidget {
             width: 84,
             child: Text(
               label,
-              style: TextStyle(
-                fontSize: 12.5,
-                color: AppColors.textSecondary,
-              ),
+              style: TextStyle(fontSize: 12.5, color: AppColors.textSecondary),
             ),
           ),
           Expanded(

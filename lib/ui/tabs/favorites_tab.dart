@@ -59,9 +59,8 @@ class FavoritesTab extends StatelessWidget {
                         width: 42,
                         height: 42,
                         decoration: BoxDecoration(
-                          color: const Color(
-                            0xFFF59E0B,
-                          ).withValues(alpha: 0.16),
+                          color: const Color(0xFFF59E0B)
+                              .withValues(alpha: 0.16),
                           borderRadius: BorderRadius.circular(13),
                         ),
                         child: const Icon(
