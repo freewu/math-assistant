@@ -30,6 +30,9 @@ import 'junior_03_inequality_number_line.dart';
 import 'junior_04_linear_system_intersection.dart';
 import 'junior_05_quadratic_parameter_lab.dart';
 import 'junior_06_congruent_triangle_drag.dart';
+import 'junior_07_surface_area_explorer.dart';
+import 'junior_08_pythagoras_puzzle_proof.dart';
+import 'junior_09_inverse_proportion.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -95,6 +98,12 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Junior05QuadraticParameterLab();
     case 'junior-06':
       return const Junior06CongruentTriangleDrag();
+    case 'junior-07':
+      return const Junior07SurfaceAreaExplorer();
+    case 'junior-08':
+      return const Junior08PythagorasPuzzleProof();
+    case 'junior-09':
+      return const Junior09InverseProportion();
     default:
       return null;
   }
