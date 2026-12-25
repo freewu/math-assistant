@@ -12,6 +12,18 @@ import 'primary_08_coordinate_treasure.dart';
 import 'primary_09_decimal_zoom_axis.dart';
 import 'primary_10_equal_sharing_division.dart';
 import 'primary_11_area_cut_paste.dart';
+import 'primary_12_pizza_fraction.dart';
+import 'primary_13_counting_objects.dart';
+import 'primary_14_number_decomposition.dart';
+import 'primary_15_numberline_jump.dart';
+import 'primary_16_clock_time.dart';
+import 'primary_17_remainder_division.dart';
+import 'primary_18_bar_chart_generator.dart';
+import 'primary_19_discount_simulator.dart';
+import 'primary_20_pattern_sequence.dart';
+import 'primary_21_angle_measurer.dart';
+import 'primary_22_vertical_carry_lab.dart';
+import 'primary_23_area_tiling_model.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -41,6 +53,30 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Primary10EqualSharingDivision();
     case 'primary-11':
       return const Primary11AreaCutPaste();
+    case 'primary-12':
+      return const Primary12PizzaFraction();
+    case 'primary-13':
+      return const Primary13CountingObjects();
+    case 'primary-14':
+      return const Primary14NumberDecomposition();
+    case 'primary-15':
+      return const Primary15NumberlineJump();
+    case 'primary-16':
+      return const Primary16ClockTime();
+    case 'primary-17':
+      return const Primary17RemainderDivision();
+    case 'primary-18':
+      return const Primary18BarChartGenerator();
+    case 'primary-19':
+      return const Primary19DiscountSimulator();
+    case 'primary-20':
+      return const Primary20PatternSequence();
+    case 'primary-21':
+      return const Primary21AngleMeasurer();
+    case 'primary-22':
+      return const Primary22VerticalCarryLab();
+    case 'primary-23':
+      return const Primary23AreaTilingModel();
     default:
       return null;
   }

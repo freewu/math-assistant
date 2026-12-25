@@ -277,7 +277,7 @@ void main() {
   testWidgets('实验运行页加载 HTML、收藏与重新加载', (tester) async {
     await _setSize(tester, const Size(412, 860));
     final catalog = await _loadCatalog();
-    final tool = catalog.toolById('primary-12')!;
+    final tool = catalog.toolById('junior-01')!;
     final settings = SettingsController(store: MemorySettingsStore());
     var receivedHtml = '';
     var builds = 0;
@@ -388,6 +388,18 @@ void main() {
       'primary-09',
       'primary-10',
       'primary-11',
+      'primary-12',
+      'primary-13',
+      'primary-14',
+      'primary-15',
+      'primary-16',
+      'primary-17',
+      'primary-18',
+      'primary-19',
+      'primary-20',
+      'primary-21',
+      'primary-22',
+      'primary-23',
     ];
     for (final id in nativeIds) {
       final tool = catalog.toolById(id)!;
