@@ -277,7 +277,7 @@ void main() {
   testWidgets('实验运行页加载 HTML、收藏与重新加载', (tester) async {
     await _setSize(tester, const Size(412, 860));
     final catalog = await _loadCatalog();
-    final tool = catalog.toolById('primary-02')!;
+    final tool = catalog.toolById('primary-07')!;
     final settings = SettingsController(store: MemorySettingsStore());
     var receivedHtml = '';
     var builds = 0;
@@ -371,6 +371,35 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('3 × 4 = 12'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('所有已迁移的原生实验都能正常挂载并渲染', (tester) async {
+    await _setSize(tester, const Size(412, 860));
+    final catalog = await _loadCatalog();
+    const nativeIds = [
+      'primary-01',
+      'primary-02',
+      'primary-03',
+      'primary-04',
+      'primary-05',
+      'primary-06',
+    ];
+    for (final id in nativeIds) {
+      final tool = catalog.toolById(id)!;
+      final settings = SettingsController(store: MemorySettingsStore());
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey('app-$id'),
+          theme: AppTheme.of(kLightPalette),
+          home: ToolViewerPage(tool: tool, settings: settings),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(BackButton), findsNothing);
+      expect(tester.takeException(), isNull, reason: '$id 渲染异常');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+    }
   });
 
   testWidgets('设置页主题切换、清空与重置数据', (tester) async {
