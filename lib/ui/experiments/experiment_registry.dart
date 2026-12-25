@@ -48,6 +48,7 @@ import 'junior_21_absolute_value_distance.dart';
 import 'junior_22_angle_relationships.dart';
 import 'junior_23_axial_symmetry_fold.dart';
 import 'senior_01_quadratic_inequality.dart';
+import 'senior_02_three_view_linker.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -149,6 +150,8 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Junior23AxialSymmetryFold();
     case 'senior-01':
       return const Senior01QuadraticInequality();
+    case 'senior-02':
+      return const Senior02ThreeViewLinker();
     default:
       return null;
   }
