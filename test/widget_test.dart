@@ -277,7 +277,7 @@ void main() {
   testWidgets('实验运行页加载 HTML、收藏与重新加载', (tester) async {
     await _setSize(tester, const Size(412, 860));
     final catalog = await _loadCatalog();
-    final tool = catalog.toolById('senior-03')!;
+    final tool = catalog.toolById('senior-04')!;
     final settings = SettingsController(store: MemorySettingsStore());
     var receivedHtml = '';
     var builds = 0;
@@ -425,6 +425,7 @@ void main() {
       'junior-23',
       'senior-01',
       'senior-02',
+      'senior-03',
     ];
     for (final id in nativeIds) {
       final tool = catalog.toolById(id)!;

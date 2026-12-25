@@ -49,6 +49,7 @@ import 'junior_22_angle_relationships.dart';
 import 'junior_23_axial_symmetry_fold.dart';
 import 'senior_01_quadratic_inequality.dart';
 import 'senior_02_three_view_linker.dart';
+import 'senior_03_trig_parameter_lab.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -152,6 +153,8 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Senior01QuadraticInequality();
     case 'senior-02':
       return const Senior02ThreeViewLinker();
+    case 'senior-03':
+      return const Senior03TrigParameterLab();
     default:
       return null;
   }
