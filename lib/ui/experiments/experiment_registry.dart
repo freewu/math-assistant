@@ -27,6 +27,9 @@ import 'primary_23_area_tiling_model.dart';
 import 'junior_01_linear_function_slider.dart';
 import 'junior_02_triangle_slope_lab.dart';
 import 'junior_03_inequality_number_line.dart';
+import 'junior_04_linear_system_intersection.dart';
+import 'junior_05_quadratic_parameter_lab.dart';
+import 'junior_06_congruent_triangle_drag.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -86,6 +89,12 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Junior02TriangleSlopeLab();
     case 'junior-03':
       return const Junior03InequalityNumberLine();
+    case 'junior-04':
+      return const Junior04LinearSystemIntersection();
+    case 'junior-05':
+      return const Junior05QuadraticParameterLab();
+    case 'junior-06':
+      return const Junior06CongruentTriangleDrag();
     default:
       return null;
   }
