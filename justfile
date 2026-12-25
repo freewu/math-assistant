@@ -1,6 +1,9 @@
 # 数学助手 —— 项目任务入口。运行 `just` 列出所有任务。
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
+# Windows 上 PATH 里的 bash 可能是 WSL 的 bash，会拿到 Windows 路径而失败，
+# 因此 Windows 统一改用 PowerShell 执行配方。
+set windows-shell := ["powershell.exe", "-NoLogo", "-Command"]
 
 # 列出所有任务
 default:
