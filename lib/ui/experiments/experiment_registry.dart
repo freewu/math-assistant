@@ -36,6 +36,9 @@ import 'junior_09_inverse_proportion.dart';
 import 'junior_10_combine_like_terms.dart';
 import 'junior_11_inscribed_angle_tangent.dart';
 import 'junior_12_balance_equation_model.dart';
+import 'junior_13_square_root_area_model.dart';
+import 'junior_14_translation_rotation.dart';
+import 'junior_15_parallel_lines_angles.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -113,6 +116,12 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Junior11InscribedAngleTangent();
     case 'junior-12':
       return const Junior12BalanceEquationModel();
+    case 'junior-13':
+      return const Junior13SquareRootAreaModel();
+    case 'junior-14':
+      return const Junior14TranslationRotation();
+    case 'junior-15':
+      return const Junior15ParallelLinesAngles();
     default:
       return null;
   }
