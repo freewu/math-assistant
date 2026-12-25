@@ -7,6 +7,8 @@ import 'primary_03_place_value_blocks.dart';
 import 'primary_04_make_break_ten.dart';
 import 'primary_05_fraction_bar_comparator.dart';
 import 'primary_06_same_denominator_compare.dart';
+import 'primary_07_perimeter_walk.dart';
+import 'primary_08_coordinate_treasure.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -26,6 +28,10 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Primary05FractionBarComparator();
     case 'primary-06':
       return const Primary06SameDenominatorCompare();
+    case 'primary-07':
+      return const Primary07PerimeterWalk();
+    case 'primary-08':
+      return const Primary08CoordinateTreasure();
     default:
       return null;
   }
