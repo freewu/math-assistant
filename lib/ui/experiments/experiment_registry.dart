@@ -39,6 +39,14 @@ import 'junior_12_balance_equation_model.dart';
 import 'junior_13_square_root_area_model.dart';
 import 'junior_14_translation_rotation.dart';
 import 'junior_15_parallel_lines_angles.dart';
+import 'junior_16_probability_simulator.dart';
+import 'junior_17_variance_fluctuation.dart';
+import 'junior_18_rational_number_line.dart';
+import 'junior_19_probability_tree.dart';
+import 'junior_20_similar_triangle_scaler.dart';
+import 'junior_21_absolute_value_distance.dart';
+import 'junior_22_angle_relationships.dart';
+import 'junior_23_axial_symmetry_fold.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -122,6 +130,22 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Junior14TranslationRotation();
     case 'junior-15':
       return const Junior15ParallelLinesAngles();
+    case 'junior-16':
+      return const Junior16ProbabilitySimulator();
+    case 'junior-17':
+      return const Junior17VarianceFluctuation();
+    case 'junior-18':
+      return const Junior18RationalNumberLine();
+    case 'junior-19':
+      return const Junior19ProbabilityTree();
+    case 'junior-20':
+      return const Junior20SimilarTriangleScaler();
+    case 'junior-21':
+      return const Junior21AbsoluteValueDistance();
+    case 'junior-22':
+      return const Junior22AngleRelationships();
+    case 'junior-23':
+      return const Junior23AxialSymmetryFold();
     default:
       return null;
   }
