@@ -9,6 +9,9 @@ import 'primary_05_fraction_bar_comparator.dart';
 import 'primary_06_same_denominator_compare.dart';
 import 'primary_07_perimeter_walk.dart';
 import 'primary_08_coordinate_treasure.dart';
+import 'primary_09_decimal_zoom_axis.dart';
+import 'primary_10_equal_sharing_division.dart';
+import 'primary_11_area_cut_paste.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -32,6 +35,12 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Primary07PerimeterWalk();
     case 'primary-08':
       return const Primary08CoordinateTreasure();
+    case 'primary-09':
+      return const Primary09DecimalZoomAxis();
+    case 'primary-10':
+      return const Primary10EqualSharingDivision();
+    case 'primary-11':
+      return const Primary11AreaCutPaste();
     default:
       return null;
   }
