@@ -36,7 +36,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/primary/01.html",
-      "sourceFile": "小学/乘法数组实验室.html",
       "bytes": 11782
     },
     {
@@ -52,7 +51,6 @@
       "priority": "A",
       "cognitive": "模拟",
       "asset": "assets/visualizations/primary/02.html",
-      "sourceFile": "小学/人民币购物找零.html",
       "bytes": 10288
     },
     {
@@ -68,7 +66,6 @@
       "priority": "A",
       "cognitive": "分解",
       "asset": "assets/visualizations/primary/03.html",
-      "sourceFile": "小学/位值系统积木.html",
       "bytes": 11147
     },
     {
@@ -84,7 +81,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/primary/04.html",
-      "sourceFile": "小学/凑十法与破十法.html",
       "bytes": 17007
     },
     {
@@ -100,7 +96,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/primary/05.html",
-      "sourceFile": "小学/分数条比较器.html",
       "bytes": 13045
     },
     {
@@ -116,7 +111,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/primary/06.html",
-      "sourceFile": "小学/同分母分数比较.html",
       "bytes": 8817
     },
     {
@@ -132,7 +126,6 @@
       "priority": "A",
       "cognitive": "累积",
       "asset": "assets/visualizations/primary/07.html",
-      "sourceFile": "小学/周长走边框.html",
       "bytes": 13001
     },
     {
@@ -148,7 +141,6 @@
       "priority": "A",
       "cognitive": "投影",
       "asset": "assets/visualizations/primary/08.html",
-      "sourceFile": "小学/坐标寻宝初步.html",
       "bytes": 13397
     },
     {
@@ -164,7 +156,6 @@
       "priority": "B",
       "cognitive": "缩放",
       "asset": "assets/visualizations/primary/09.html",
-      "sourceFile": "小学/小数数轴放大镜.html",
       "bytes": 9960
     },
     {
@@ -180,7 +171,6 @@
       "priority": "A",
       "cognitive": "分解",
       "asset": "assets/visualizations/primary/10.html",
-      "sourceFile": "小学/平均分与除法.html",
       "bytes": 12277
     },
     {
@@ -196,7 +186,6 @@
       "priority": "A",
       "cognitive": "分解",
       "asset": "assets/visualizations/primary/11.html",
-      "sourceFile": "小学/平行四边形三角形面积剪拼.html",
       "bytes": 14400
     },
     {
@@ -212,7 +201,6 @@
       "priority": "A",
       "cognitive": "分解",
       "asset": "assets/visualizations/primary/12.html",
-      "sourceFile": "小学/披萨分数实验室.html",
       "bytes": 9099
     },
     {
@@ -228,7 +216,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/primary/13.html",
-      "sourceFile": "小学/数数与数量对应.html",
       "bytes": 6432
     },
     {
@@ -244,7 +231,6 @@
       "priority": "A",
       "cognitive": "分解",
       "asset": "assets/visualizations/primary/14.html",
-      "sourceFile": "小学/数的分解与组成.html",
       "bytes": 14156
     },
     {
@@ -260,7 +246,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/primary/15.html",
-      "sourceFile": "小学/数轴跳跃加减法.html",
       "bytes": 22768
     },
     {
@@ -276,7 +261,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/primary/16.html",
-      "sourceFile": "小学/时间与钟表.html",
       "bytes": 8158
     },
     {
@@ -292,7 +276,6 @@
       "priority": "B",
       "cognitive": "分解",
       "asset": "assets/visualizations/primary/17.html",
-      "sourceFile": "小学/有余数除法.html",
       "bytes": 11164
     },
     {
@@ -308,7 +291,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/primary/18.html",
-      "sourceFile": "小学/条形图生成器.html",
       "bytes": 9395
     },
     {
@@ -324,7 +306,6 @@
       "priority": "A",
       "cognitive": "缩放",
       "asset": "assets/visualizations/primary/19.html",
-      "sourceFile": "小学/百分数折扣模拟器.html",
       "bytes": 12418
     },
     {
@@ -340,7 +321,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/primary/20.html",
-      "sourceFile": "小学/规律接龙.html",
       "bytes": 10073
     },
     {
@@ -356,7 +336,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/primary/21.html",
-      "sourceFile": "小学/角度测量器.html",
       "bytes": 10339
     },
     {
@@ -372,7 +351,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/primary/22.html",
-      "sourceFile": "小学/进位加减法.html",
       "bytes": 16633
     },
     {
@@ -388,7 +366,6 @@
       "priority": "A",
       "cognitive": "累积",
       "asset": "assets/visualizations/primary/23.html",
-      "sourceFile": "小学/面积铺砖模型.html",
       "bytes": 10962
     },
     {
@@ -404,7 +381,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/junior/01.html",
-      "sourceFile": "初中/一次函数滑杆实验室.html",
       "bytes": 30046
     },
     {
@@ -420,7 +396,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/junior/02.html",
-      "sourceFile": "初中/三角函数坡度.html",
       "bytes": 9796
     },
     {
@@ -436,7 +411,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/junior/03.html",
-      "sourceFile": "初中/不等式数轴工具.html",
       "bytes": 12071
     },
     {
@@ -452,7 +426,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/junior/04.html",
-      "sourceFile": "初中/二元方程组交点.html",
       "bytes": 12198
     },
     {
@@ -468,7 +441,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/junior/05.html",
-      "sourceFile": "初中/二次函数参数实验室.html",
       "bytes": 12795
     },
     {
@@ -484,7 +456,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/junior/06.html",
-      "sourceFile": "初中/全等三角形拖拽验证器.html",
       "bytes": 11639
     },
     {
@@ -500,7 +471,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/junior/07.html",
-      "sourceFile": "初中/几何体表面积探索器.html",
       "bytes": 37042
     },
     {
@@ -516,7 +486,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/junior/08.html",
-      "sourceFile": "初中/勾股定理拼图证明器.html",
       "bytes": 32970
     },
     {
@@ -532,7 +501,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/junior/09.html",
-      "sourceFile": "初中/反比例函数.html",
       "bytes": 9509
     },
     {
@@ -548,7 +516,6 @@
       "priority": "B",
       "cognitive": "分解",
       "asset": "assets/visualizations/junior/10.html",
-      "sourceFile": "初中/合并同类项归类器.html",
       "bytes": 10881
     },
     {
@@ -564,7 +531,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/junior/11.html",
-      "sourceFile": "初中/圆周角切线.html",
       "bytes": 11523
     },
     {
@@ -580,7 +546,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/junior/12.html",
-      "sourceFile": "初中/天平方程模型.html",
       "bytes": 14647
     },
     {
@@ -596,7 +561,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/junior/13.html",
-      "sourceFile": "初中/平方根面积模型.html",
       "bytes": 9781
     },
     {
@@ -612,7 +576,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/junior/14.html",
-      "sourceFile": "初中/平移旋转动画.html",
       "bytes": 11050
     },
     {
@@ -628,7 +591,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/junior/15.html",
-      "sourceFile": "初中/平行线与角关系.html",
       "bytes": 12335
     },
     {
@@ -644,7 +606,6 @@
       "priority": "A",
       "cognitive": "模拟",
       "asset": "assets/visualizations/junior/16.html",
-      "sourceFile": "初中/掷骰子抽球概率模拟器.html",
       "bytes": 12244
     },
     {
@@ -660,7 +621,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/junior/17.html",
-      "sourceFile": "初中/方差波动可视化.html",
       "bytes": 10557
     },
     {
@@ -676,7 +636,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/junior/18.html",
-      "sourceFile": "初中/有理数数轴实验室.html",
       "bytes": 13014
     },
     {
@@ -692,7 +651,6 @@
       "priority": "A",
       "cognitive": "累积",
       "asset": "assets/visualizations/junior/19.html",
-      "sourceFile": "初中/概率树状图.html",
       "bytes": 13627
     },
     {
@@ -708,7 +666,6 @@
       "priority": "A",
       "cognitive": "缩放",
       "asset": "assets/visualizations/junior/20.html",
-      "sourceFile": "初中/相似三角形缩放器.html",
       "bytes": 11030
     },
     {
@@ -724,7 +681,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/junior/21.html",
-      "sourceFile": "初中/绝对值距离模型.html",
       "bytes": 12842
     },
     {
@@ -740,7 +696,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/junior/22.html",
-      "sourceFile": "初中/角关系动态观察器.html",
       "bytes": 11312
     },
     {
@@ -756,7 +711,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/junior/23.html",
-      "sourceFile": "初中/轴对称折叠.html",
       "bytes": 10644
     },
     {
@@ -772,7 +726,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/01.html",
-      "sourceFile": "高中/一元二次不等式图像解题器.html",
       "bytes": 13178
     },
     {
@@ -788,7 +741,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/02.html",
-      "sourceFile": "高中/三视图联动器.html",
       "bytes": 12452
     },
     {
@@ -804,7 +756,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/03.html",
-      "sourceFile": "高中/三角函数参数变化实验室.html",
       "bytes": 12589
     },
     {
@@ -820,7 +771,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/04.html",
-      "sourceFile": "高中/三角恒等变换演示器.html",
       "bytes": 14967
     },
     {
@@ -836,7 +786,6 @@
       "priority": "A",
       "cognitive": "分解",
       "asset": "assets/visualizations/senior/05.html",
-      "sourceFile": "高中/二项式定理展开.html",
       "bytes": 9080
     },
     {
@@ -852,7 +801,6 @@
       "priority": "A",
       "cognitive": "逼近",
       "asset": "assets/visualizations/senior/06.html",
-      "sourceFile": "高中/优化问题模拟器.html",
       "bytes": 15725
     },
     {
@@ -868,7 +816,6 @@
       "priority": "C",
       "cognitive": "比较",
       "asset": "assets/visualizations/senior/07.html",
-      "sourceFile": "高中/充分必要条件判断器.html",
       "bytes": 13774
     },
     {
@@ -884,7 +831,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/08.html",
-      "sourceFile": "高中/函数式表图联动器.html",
       "bytes": 15715
     },
     {
@@ -900,7 +846,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/senior/09.html",
-      "sourceFile": "高中/函数性质实验室.html",
       "bytes": 11853
     },
     {
@@ -916,7 +861,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/10.html",
-      "sourceFile": "高中/分段函数编辑器.html",
       "bytes": 10979
     },
     {
@@ -932,7 +876,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/11.html",
-      "sourceFile": "高中/单位圆三角函数.html",
       "bytes": 13662
     },
     {
@@ -948,7 +891,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/12.html",
-      "sourceFile": "高中/单调性与极值实验室.html",
       "bytes": 11581
     },
     {
@@ -964,7 +906,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/13.html",
-      "sourceFile": "高中/双曲线渐近线观察器.html",
       "bytes": 11763
     },
     {
@@ -980,7 +921,6 @@
       "priority": "A",
       "cognitive": "模拟",
       "asset": "assets/visualizations/senior/14.html",
-      "sourceFile": "高中/古典概率模拟器.html",
       "bytes": 13339
     },
     {
@@ -996,7 +936,6 @@
       "priority": "A",
       "cognitive": "投影",
       "asset": "assets/visualizations/senior/15.html",
-      "sourceFile": "高中/向量加减投影.html",
       "bytes": 12758
     },
     {
@@ -1012,7 +951,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/senior/16.html",
-      "sourceFile": "高中/圆与直线位置关系实验室.html",
       "bytes": 11763
     },
     {
@@ -1028,7 +966,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/senior/17.html",
-      "sourceFile": "高中/基本不等式面积模型.html",
       "bytes": 8102
     },
     {
@@ -1044,7 +981,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/18.html",
-      "sourceFile": "高中/复数平面旋转.html",
       "bytes": 12452
     },
     {
@@ -1060,7 +996,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/senior/19.html",
-      "sourceFile": "高中/对数指数函数比较.html",
       "bytes": 10589
     },
     {
@@ -1076,7 +1011,6 @@
       "priority": "A",
       "cognitive": "逼近",
       "asset": "assets/visualizations/senior/20.html",
-      "sourceFile": "高中/导数切线动画.html",
       "bytes": 12623
     },
     {
@@ -1092,7 +1026,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/senior/21.html",
-      "sourceFile": "高中/幂函数同屏比较器.html",
       "bytes": 9460
     },
     {
@@ -1108,7 +1041,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/22.html",
-      "sourceFile": "高中/弧度制转换器.html",
       "bytes": 9560
     },
     {
@@ -1124,7 +1056,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/23.html",
-      "sourceFile": "高中/抛物线焦点准线实验室.html",
       "bytes": 13592
     },
     {
@@ -1140,7 +1071,6 @@
       "priority": "B",
       "cognitive": "模拟",
       "asset": "assets/visualizations/senior/24.html",
-      "sourceFile": "高中/抽样误差可视化工具.html",
       "bytes": 11345
     },
     {
@@ -1156,7 +1086,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/senior/25.html",
-      "sourceFile": "高中/指数增长衰减模拟器.html",
       "bytes": 11750
     },
     {
@@ -1172,7 +1101,6 @@
       "priority": "A",
       "cognitive": "分解",
       "asset": "assets/visualizations/senior/26.html",
-      "sourceFile": "高中/排列组合树状生成器.html",
       "bytes": 12676
     },
     {
@@ -1188,7 +1116,6 @@
       "priority": "A",
       "cognitive": "分解",
       "asset": "assets/visualizations/senior/27.html",
-      "sourceFile": "高中/排列组合计数.html",
       "bytes": 10987
     },
     {
@@ -1204,7 +1131,6 @@
       "priority": "A",
       "cognitive": "逼近",
       "asset": "assets/visualizations/senior/28.html",
-      "sourceFile": "高中/散点图与回归直线实验室.html",
       "bytes": 12215
     },
     {
@@ -1220,7 +1146,6 @@
       "priority": "B",
       "cognitive": "累积",
       "asset": "assets/visualizations/senior/29.html",
-      "sourceFile": "高中/数列求和堆叠图工具.html",
       "bytes": 10745
     },
     {
@@ -1236,7 +1161,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/30.html",
-      "sourceFile": "高中/椭圆焦点定义实验室.html",
       "bytes": 11387
     },
     {
@@ -1252,7 +1176,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/31.html",
-      "sourceFile": "高中/点到直线距离演示器.html",
       "bytes": 9676
     },
     {
@@ -1268,7 +1191,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/32.html",
-      "sourceFile": "高中/点线面平行垂直实验室.html",
       "bytes": 13621
     },
     {
@@ -1284,7 +1206,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/senior/33.html",
-      "sourceFile": "高中/直线方程交互生成器.html",
       "bytes": 12315
     },
     {
@@ -1300,7 +1221,6 @@
       "priority": "A",
       "cognitive": "分解",
       "asset": "assets/visualizations/senior/34.html",
-      "sourceFile": "高中/立方体截面可视化工具.html",
       "bytes": 12329
     },
     {
@@ -1316,7 +1236,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/senior/35.html",
-      "sourceFile": "高中/等差等比数列比较器.html",
       "bytes": 10053
     },
     {
@@ -1332,7 +1251,6 @@
       "priority": "A",
       "cognitive": "累积",
       "asset": "assets/visualizations/senior/36.html",
-      "sourceFile": "高中/递推数列动画器.html",
       "bytes": 13629
     },
     {
@@ -1348,7 +1266,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/senior/37.html",
-      "sourceFile": "高中/集合交并补可视化.html",
       "bytes": 9029
     },
     {
@@ -1364,7 +1281,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/01.html",
-      "sourceFile": "大学/Gram-Schmidt正交化动画.html",
       "bytes": 9891
     },
     {
@@ -1380,7 +1296,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/02.html",
-      "sourceFile": "大学/PCA几何直观实验室.html",
       "bytes": 13213
     },
     {
@@ -1396,7 +1311,6 @@
       "priority": "A",
       "cognitive": "逼近",
       "asset": "assets/visualizations/college/03.html",
-      "sourceFile": "大学/ε-δ极限实验室.html",
       "bytes": 12570
     },
     {
@@ -1412,7 +1326,6 @@
       "priority": "A",
       "cognitive": "累积",
       "asset": "assets/visualizations/college/04.html",
-      "sourceFile": "大学/中心极限定理模拟器.html",
       "bytes": 13347
     },
     {
@@ -1428,7 +1341,6 @@
       "priority": "B",
       "cognitive": "累积",
       "asset": "assets/visualizations/college/05.html",
-      "sourceFile": "大学/二分法区间收缩器.html",
       "bytes": 10211
     },
     {
@@ -1444,7 +1356,6 @@
       "priority": "B",
       "cognitive": "累积",
       "asset": "assets/visualizations/college/06.html",
-      "sourceFile": "大学/二重积分区域剖分器.html",
       "bytes": 9027
     },
     {
@@ -1460,7 +1371,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/college/07.html",
-      "sourceFile": "大学/假设检验可视化器.html",
       "bytes": 14038
     },
     {
@@ -1476,7 +1386,6 @@
       "priority": "B",
       "cognitive": "累积",
       "asset": "assets/visualizations/college/08.html",
-      "sourceFile": "大学/傅里叶级数波形分解器.html",
       "bytes": 9669
     },
     {
@@ -1492,7 +1401,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/09.html",
-      "sourceFile": "大学/初值问题解曲线实验室.html",
       "bytes": 9736
     },
     {
@@ -1508,7 +1416,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/10.html",
-      "sourceFile": "大学/原函数导函数联动器.html",
       "bytes": 11175
     },
     {
@@ -1524,7 +1431,6 @@
       "priority": "A",
       "cognitive": "累积",
       "asset": "assets/visualizations/college/11.html",
-      "sourceFile": "大学/向量与线性组合实验室.html",
       "bytes": 11352
     },
     {
@@ -1540,7 +1446,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/12.html",
-      "sourceFile": "大学/向量场与流线实验室.html",
       "bytes": 10772
     },
     {
@@ -1556,7 +1461,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/13.html",
-      "sourceFile": "大学/向量空间张成器.html",
       "bytes": 11318
     },
     {
@@ -1572,7 +1476,6 @@
       "priority": "A",
       "cognitive": "模拟",
       "asset": "assets/visualizations/college/14.html",
-      "sourceFile": "大学/图论最短路径动画器.html",
       "bytes": 12817
     },
     {
@@ -1588,7 +1491,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/15.html",
-      "sourceFile": "大学/多元函数等高线联动器.html",
       "bytes": 11093
     },
     {
@@ -1604,7 +1506,6 @@
       "priority": "A",
       "cognitive": "累积",
       "asset": "assets/visualizations/college/16.html",
-      "sourceFile": "大学/定积分累积量动画器.html",
       "bytes": 11613
     },
     {
@@ -1620,7 +1521,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/17.html",
-      "sourceFile": "大学/对角化直觉演示器.html",
       "bytes": 11457
     },
     {
@@ -1636,7 +1536,6 @@
       "priority": "A",
       "cognitive": "逼近",
       "asset": "assets/visualizations/college/18.html",
-      "sourceFile": "大学/局部线性近似实验室.html",
       "bytes": 10620
     },
     {
@@ -1652,7 +1551,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/college/19.html",
-      "sourceFile": "大学/常见分布参数实验室.html",
       "bytes": 13681
     },
     {
@@ -1668,7 +1566,6 @@
       "priority": "A",
       "cognitive": "模拟",
       "asset": "assets/visualizations/college/20.html",
-      "sourceFile": "大学/微分方程方向场工具.html",
       "bytes": 10513
     },
     {
@@ -1684,7 +1581,6 @@
       "priority": "A",
       "cognitive": "逼近",
       "asset": "assets/visualizations/college/21.html",
-      "sourceFile": "大学/拉格朗日乘数几何实验室.html",
       "bytes": 11549
     },
     {
@@ -1700,7 +1596,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/22.html",
-      "sourceFile": "大学/散度旋度直观演示器.html",
       "bytes": 9921
     },
     {
@@ -1716,7 +1611,6 @@
       "priority": "A",
       "cognitive": "比较",
       "asset": "assets/visualizations/college/23.html",
-      "sourceFile": "大学/数列收敛发散对比器.html",
       "bytes": 10751
     },
     {
@@ -1732,7 +1626,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/24.html",
-      "sourceFile": "大学/旋转体体积生成器.html",
       "bytes": 12020
     },
     {
@@ -1748,7 +1641,6 @@
       "priority": "A",
       "cognitive": "累积",
       "asset": "assets/visualizations/college/25.html",
-      "sourceFile": "大学/条件概率与贝叶斯更新器.html",
       "bytes": 17414
     },
     {
@@ -1764,7 +1656,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/26.html",
-      "sourceFile": "大学/极坐标玫瑰曲线.html",
       "bytes": 9079
     },
     {
@@ -1780,7 +1671,6 @@
       "priority": "B",
       "cognitive": "累积",
       "asset": "assets/visualizations/college/27.html",
-      "sourceFile": "大学/树与递归可视化器.html",
       "bytes": 11039
     },
     {
@@ -1796,7 +1686,6 @@
       "priority": "A",
       "cognitive": "逼近",
       "asset": "assets/visualizations/college/28.html",
-      "sourceFile": "大学/梯度下降路径实验室.html",
       "bytes": 13720
     },
     {
@@ -1812,7 +1701,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/29.html",
-      "sourceFile": "大学/梯度与方向导数实验室.html",
       "bytes": 12214
     },
     {
@@ -1828,7 +1716,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/college/30.html",
-      "sourceFile": "大学/欧拉法Runge-Kutta对比器.html",
       "bytes": 11620
     },
     {
@@ -1844,7 +1731,6 @@
       "priority": "A",
       "cognitive": "逼近",
       "asset": "assets/visualizations/college/31.html",
-      "sourceFile": "大学/正交投影与最小二乘实验室.html",
       "bytes": 10010
     },
     {
@@ -1860,7 +1746,6 @@
       "priority": "A",
       "cognitive": "累积",
       "asset": "assets/visualizations/college/32.html",
-      "sourceFile": "大学/正态分布面积概率工具.html",
       "bytes": 12249
     },
     {
@@ -1876,7 +1761,6 @@
       "priority": "A",
       "cognitive": "逼近",
       "asset": "assets/visualizations/college/33.html",
-      "sourceFile": "大学/泰勒展开逼近实验室.html",
       "bytes": 11830
     },
     {
@@ -1892,7 +1776,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/college/34.html",
-      "sourceFile": "大学/熵与分布不确定性实验室.html",
       "bytes": 10313
     },
     {
@@ -1908,7 +1791,6 @@
       "priority": "A",
       "cognitive": "逼近",
       "asset": "assets/visualizations/college/35.html",
-      "sourceFile": "大学/牛顿法迭代动画器.html",
       "bytes": 14542
     },
     {
@@ -1924,7 +1806,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/36.html",
-      "sourceFile": "大学/特征值特征向量实验室.html",
       "bytes": 14143
     },
     {
@@ -1940,7 +1821,6 @@
       "priority": "A",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/37.html",
-      "sourceFile": "大学/矩阵变换网格.html",
       "bytes": 12056
     },
     {
@@ -1956,7 +1836,6 @@
       "priority": "B",
       "cognitive": "累积",
       "asset": "assets/visualizations/college/38.html",
-      "sourceFile": "大学/级数部分和收敛器.html",
       "bytes": 9332
     },
     {
@@ -1972,7 +1851,6 @@
       "priority": "A",
       "cognitive": "累积",
       "asset": "assets/visualizations/college/39.html",
-      "sourceFile": "大学/置信区间覆盖率实验室.html",
       "bytes": 12403
     },
     {
@@ -1988,7 +1866,6 @@
       "priority": "B",
       "cognitive": "比较",
       "asset": "assets/visualizations/college/40.html",
-      "sourceFile": "大学/间断点分类展示器.html",
       "bytes": 10627
     },
     {
@@ -2004,7 +1881,6 @@
       "priority": "B",
       "cognitive": "模拟",
       "asset": "assets/visualizations/college/41.html",
-      "sourceFile": "大学/阻尼振动模拟器.html",
       "bytes": 12948
     },
     {
@@ -2020,7 +1896,6 @@
       "priority": "B",
       "cognitive": "模拟",
       "asset": "assets/visualizations/college/42.html",
-      "sourceFile": "大学/马尔可夫链状态转移模拟器.html",
       "bytes": 11568
     },
     {
@@ -2036,7 +1911,6 @@
       "priority": "B",
       "cognitive": "变换",
       "asset": "assets/visualizations/college/43.html",
-      "sourceFile": "大学/高斯消元过程可视化.html",
       "bytes": 11063
     },
     {
@@ -2052,7 +1926,6 @@
       "priority": "A",
       "cognitive": "逼近",
       "asset": "assets/visualizations/college/44.html",
-      "sourceFile": "大学/黎曼和逼近积分.html",
       "bytes": 11443
     }
   ]

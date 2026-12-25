@@ -95,7 +95,6 @@ void main(List<String> args) {
         'priority': (meta['priority'] ?? 'B').trim().toUpperCase(),
         'cognitive': (meta['cognitive'] ?? '比较').trim(),
         'asset': assetPath,
-        'sourceFile': '$stageName/$fileName',
         'bytes': utf8.encode(cleaned).length,
       });
     }

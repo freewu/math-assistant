@@ -37,7 +37,6 @@ class VisualizationTool {
     required this.priority,
     required this.cognitive,
     required this.asset,
-    required this.sourceFile,
     required this.order,
   });
 
@@ -65,7 +64,6 @@ class VisualizationTool {
       priority: (json['priority'] as String? ?? 'B').trim().toUpperCase(),
       cognitive: (json['cognitive'] as String? ?? '比较').trim(),
       asset: json['asset'] as String? ?? '',
-      sourceFile: json['sourceFile'] as String? ?? '',
       order: order,
     );
   }
@@ -102,9 +100,6 @@ class VisualizationTool {
 
   /// Flutter 资源路径，如 `assets/visualizations/primary/01.html`。
   final String asset;
-
-  /// 原始数据里的相对路径，便于追溯。
-  final String sourceFile;
 
   /// 在目录中的稳定顺序。
   final int order;

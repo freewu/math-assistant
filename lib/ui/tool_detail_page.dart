@@ -431,11 +431,6 @@ class _InfoCard extends StatelessWidget {
             label: t.infoPriority,
             value: t.priorityLabel(tool.priority),
           ),
-          _InfoRow(
-            label: t.infoFile,
-            value: tool.sourceFile,
-            valueColor: accent,
-          ),
         ],
       ),
     );
@@ -443,11 +438,10 @@ class _InfoCard extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  const _InfoRow({required this.label, required this.value, this.valueColor});
+  const _InfoRow({required this.label, required this.value});
 
   final String label;
   final String value;
-  final Color? valueColor;
 
   @override
   Widget build(BuildContext context) {
@@ -469,7 +463,7 @@ class _InfoRow extends StatelessWidget {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: valueColor ?? AppColors.textPrimary,
+                color: AppColors.textPrimary,
               ),
             ),
           ),

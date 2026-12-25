@@ -89,7 +89,6 @@ class AppStrings {
   String get infoDifficulty => '难度';
   String get infoCognitive => '认知动作';
   String get infoPriority => '优先级';
-  String get infoFile => '源文件';
   String get relatedTitle => '相关实验';
   String get noRelated => '暂时没有同主题的推荐实验';
 
