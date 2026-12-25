@@ -25,6 +25,25 @@ check: analyze test
 run *args:
     flutter run {{args}}
 
+# 本地调试：Windows 启动 windows 调试，macOS 启动 macos 调试
+dev:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case "$(uname -s)" in
+      MINGW*|MSYS*|CYGWIN*|Windows_NT)
+        echo "启动 Windows 调试..."
+        flutter run -d windows
+        ;;
+      Darwin)
+        echo "启动 macOS 调试..."
+        flutter run -d macos
+        ;;
+      *)
+        echo "just dev 仅支持 Windows / macOS，当前系统：$(uname -s)" >&2
+        exit 1
+        ;;
+    esac
+
 # 重新生成 assets/catalog/tools.json
 gen:
     dart run tool/generate_catalog.dart

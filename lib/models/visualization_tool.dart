@@ -47,13 +47,14 @@ class VisualizationTool {
   }) {
     final stage =
         GradeStage.fromKey(json['stage'] as String?) ?? GradeStage.primary;
-    final name = (json['name'] as String? ?? '').trim();
+    final rawName = (json['name'] as String? ?? '').trim();
+    final name = rawName.isEmpty ? '未命名实验' : rawName;
     final heading = (json['heading'] as String? ?? '').trim();
     final subtitle = (json['subtitle'] as String? ?? '').trim();
     final description = (json['description'] as String? ?? '').trim();
     return VisualizationTool(
       id: json['id'] as String? ?? 'tool-$order',
-      name: name.isEmpty ? '未命名实验' : name,
+      name: name,
       heading: heading.isEmpty ? name : heading,
       subtitle: subtitle,
       description: description.isEmpty ? subtitle : description,

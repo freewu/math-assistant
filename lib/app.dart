@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'l10n/app_strings.dart';
 import 'models/visualization_tool.dart';
@@ -26,10 +27,14 @@ class MathAssistantApp extends StatefulWidget {
     this.initialQuery = '',
     this.initialThemeMode,
     this.initialToolId,
+    this.assetBundle,
   });
 
   final SettingsController? settings;
   final CatalogController? catalog;
+
+  /// 资源包，默认 [rootBundle]；测试可注入同步读取的实现。
+  final AssetBundle? assetBundle;
   final int initialTab;
   final GradeStage? initialStage;
   final String initialQuery;
@@ -60,6 +65,7 @@ class _MathAssistantAppState extends State<MathAssistantApp>
     _catalog =
         widget.catalog ??
         CatalogController(
+          bundle: widget.assetBundle,
           initialStage: widget.initialStage,
           initialQuery: widget.initialQuery,
         );
@@ -149,6 +155,7 @@ class _MathAssistantAppState extends State<MathAssistantApp>
             tool: tool,
             settings: _settings,
             catalog: _catalog,
+            assetBundle: widget.assetBundle,
           ),
         ),
       );
@@ -169,6 +176,7 @@ class _MathAssistantAppState extends State<MathAssistantApp>
         catalog: _catalog,
         settings: _settings,
         initialIndex: widget.initialTab,
+        assetBundle: widget.assetBundle,
       ),
     );
   }

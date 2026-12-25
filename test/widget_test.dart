@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,11 +12,32 @@ import 'package:math_assistant/services/memory_settings_store.dart';
 import 'package:math_assistant/state/catalog_controller.dart';
 import 'package:math_assistant/state/settings_controller.dart';
 import 'package:math_assistant/theme/app_theme.dart';
+import 'package:math_assistant/ui/tabs/settings_tab.dart';
 import 'package:math_assistant/ui/tool_viewer_page.dart';
 import 'package:math_assistant/ui/viewer/html_viewport.dart';
 
+/// 测试用资源包：从工程目录同步读取资源，避免 widget 测试的假时钟卡在
+/// rootBundle 的平台消息上。
+class _SyncFileBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) {
+    final bytes = File('build/unit_test_assets/$key').readAsBytesSync();
+    return SynchronousFuture<ByteData>(ByteData.view(bytes.buffer));
+  }
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) {
+    final text = File(
+      'build/unit_test_assets/$key',
+    ).readAsStringSync();
+    return SynchronousFuture<String>(text);
+  }
+}
+
+AssetBundle _testBundle() => _SyncFileBundle();
+
 Future<CatalogController> _loadCatalog() async {
-  final catalog = CatalogController();
+  final catalog = CatalogController(bundle: _testBundle());
   await catalog.load();
   expect(catalog.totalCount, 127);
   return catalog;
@@ -42,6 +64,7 @@ Future<void> _pumpApp(
     MathAssistantApp(
       settings: settings,
       catalog: catalog,
+      assetBundle: _testBundle(),
       initialTab: initialTab,
       initialStage: initialStage,
       initialQuery: initialQuery,
@@ -61,6 +84,17 @@ Future<void> _tapDestination(WidgetTester tester, String label) async {
     await tester.tap(find.descendant(of: rail, matching: find.text(label)));
   }
   await tester.pumpAndSettle();
+}
+
+/// 让出真实事件循环若干轮，等待文件读写等真实异步操作逐步完成。
+/// widget 测试运行在假时钟里，真实 IO 每完成一步都需要一次 pump 冲刷微任务。
+Future<void> _flushRealAsync(WidgetTester tester, {int turns = 10}) async {
+  for (var i = 0; i < turns; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 10)),
+    );
+    await tester.pump();
+  }
 }
 
 Future<void> _settleSnackBar(WidgetTester tester) async {
@@ -91,7 +125,13 @@ void main() {
     expect(find.text(t.goLibrary), findsOneWidget);
 
     await _tapDestination(tester, t.navSettings);
-    expect(find.text(t.settingsTitle), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(SettingsTab),
+        matching: find.text(t.settingsTitle),
+      ),
+      findsOneWidget,
+    );
     expect(find.byKey(const ValueKey('theme-system')), findsOneWidget);
     expect(find.byKey(const ValueKey('theme-light')), findsOneWidget);
     expect(find.byKey(const ValueKey('theme-dark')), findsOneWidget);
@@ -244,6 +284,9 @@ void main() {
     // 开始实验 → 运行页
     await tester.tap(find.text(t.startExperiment));
     await tester.pumpAndSettle();
+    // 写临时文件并调用浏览器打开属于真实 IO，需让出事件循环等待完成。
+    await _flushRealAsync(tester);
+    await tester.pumpAndSettle();
     expect(settings.recents.first, 'primary-01');
     expect(find.text(tool.name), findsOneWidget);
     expect(find.text(t.externalViewerTitle), findsOneWidget);
@@ -282,6 +325,7 @@ void main() {
         home: ToolViewerPage(
           tool: tool,
           settings: settings,
+          assetBundle: _testBundle(),
           viewportBuilder: (html, title) {
             builds++;
             receivedHtml = html;
@@ -453,14 +497,17 @@ void main() {
 
 class _FlakyBundle extends CachingAssetBundle {
   int _calls = 0;
+  final _SyncFileBundle _delegate = _SyncFileBundle();
 
   @override
-  Future<ByteData> load(String key) => rootBundle.load(key);
+  Future<ByteData> load(String key) => _delegate.load(key);
 
   @override
-  Future<String> loadString(String key, {bool cache = true}) async {
+  Future<String> loadString(String key, {bool cache = true}) {
     _calls++;
-    if (_calls == 1) throw StateError('temporary failure');
-    return rootBundle.loadString(key, cache: cache);
+    if (_calls == 1) {
+      return Future<String>.error(StateError('temporary failure'));
+    }
+    return _delegate.loadString(key);
   }
 }

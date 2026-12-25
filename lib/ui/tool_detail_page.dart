@@ -17,17 +17,23 @@ class ToolDetailPage extends StatelessWidget {
     required this.tool,
     required this.settings,
     required this.catalog,
+    this.assetBundle,
   });
 
   final VisualizationTool tool;
   final SettingsController settings;
   final CatalogController catalog;
+  final AssetBundle? assetBundle;
 
   void _openViewer(BuildContext context) {
     settings.recordRecent(tool.id);
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => ToolViewerPage(tool: tool, settings: settings),
+        builder: (_) => ToolViewerPage(
+          tool: tool,
+          settings: settings,
+          assetBundle: assetBundle,
+        ),
       ),
     );
   }
@@ -132,6 +138,7 @@ class ToolDetailPage extends StatelessWidget {
                                     tool: item,
                                     settings: settings,
                                     catalog: catalog,
+                                    assetBundle: assetBundle,
                                   ),
                                 ),
                               );

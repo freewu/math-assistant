@@ -21,11 +21,13 @@ class HomePage extends StatefulWidget {
     required this.catalog,
     required this.settings,
     this.initialIndex = 0,
+    this.assetBundle,
   });
 
   final CatalogController catalog;
   final SettingsController settings;
   final int initialIndex;
+  final AssetBundle? assetBundle;
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -49,6 +51,7 @@ class _HomePageState extends State<HomePage> with AppAppearanceAware {
           tool: tool,
           settings: widget.settings,
           catalog: widget.catalog,
+          assetBundle: widget.assetBundle,
         ),
       ),
     );

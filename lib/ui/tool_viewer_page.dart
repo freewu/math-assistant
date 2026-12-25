@@ -14,10 +14,14 @@ class ToolViewerPage extends StatefulWidget {
     required this.tool,
     required this.settings,
     this.viewportBuilder,
+    this.assetBundle,
   });
 
   final VisualizationTool tool;
   final SettingsController settings;
+
+  /// 资源包，默认 [rootBundle]；测试可注入同步读取的实现。
+  final AssetBundle? assetBundle;
 
   /// 测试可注入替身，避免在测试环境拉起真实浏览器 / WebView。
   final Widget Function(String html, String title)? viewportBuilder;
@@ -39,7 +43,7 @@ class _ToolViewerPageState extends State<ToolViewerPage>
   }
 
   Future<String> _loadHtml() =>
-      rootBundle.loadString(widget.tool.asset, cache: false);
+      (widget.assetBundle ?? rootBundle).loadString(widget.tool.asset);
 
   void _reload() {
     setState(() {

@@ -19,6 +19,7 @@
 | `just test` | 运行测试（`flutter test`） |
 | `just check` | 提交前检查：静态分析 + 测试 |
 | `just run [设备]` | 本地运行，如 `just run chrome` |
+| `just dev` | 本地调试：Windows 启动 windows 调试，macOS 启动 macos 调试 |
 | `just gen` | 重新生成演示目录 `assets/catalog/tools.json` |
 | `just build-<平台>` | 本地构建 win / linux / macos / android / ios / web |
 | `just commit "消息"` | 提交全部改动并推送到远程 |
