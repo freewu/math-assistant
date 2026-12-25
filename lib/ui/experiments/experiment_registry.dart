@@ -50,6 +50,9 @@ import 'junior_23_axial_symmetry_fold.dart';
 import 'senior_01_quadratic_inequality.dart';
 import 'senior_02_three_view_linker.dart';
 import 'senior_03_trig_parameter_lab.dart';
+import 'senior_04_trig_identity_transform.dart';
+import 'senior_05_binomial_theorem_expansion.dart';
+import 'senior_06_optimization_problem_simulator.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -155,6 +158,12 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Senior02ThreeViewLinker();
     case 'senior-03':
       return const Senior03TrigParameterLab();
+    case 'senior-04':
+      return const Senior04TrigIdentityTransform();
+    case 'senior-05':
+      return const Senior05BinomialTheoremExpansion();
+    case 'senior-06':
+      return const Senior06OptimizationProblemSimulator();
     default:
       return null;
   }
