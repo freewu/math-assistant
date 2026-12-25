@@ -52,8 +52,8 @@ class ToolDetailPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          '实验详情',
+        title: Text(
+          t.detailTitle,
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         actions: [
@@ -216,13 +216,13 @@ class _Header extends StatelessWidget {
           runSpacing: 8,
           children: [
             _Tag(
-              label: tool.stage.label,
+              label: t.stageLabel(tool.stage),
               color: accent,
               background: accent.withValues(alpha: 0.14),
               icon: StageStyle.icon(tool.stage),
             ),
             _Tag(
-              label: tool.topic,
+              label: t.topicLabel(tool.topic),
               color: AppColors.textPrimary,
               background: AppColors.surfaceHigh,
               icon: Icons.sell_outlined,
@@ -234,7 +234,7 @@ class _Header extends StatelessWidget {
               icon: Icons.speed_rounded,
             ),
             _Tag(
-              label: tool.cognitive,
+              label: t.cognitiveLabel(tool.cognitive),
               color: AppColors.textPrimary,
               background: AppColors.surfaceHigh,
               icon: Icons.psychology_outlined,
@@ -390,7 +390,7 @@ class _AboutCard extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  '实验页面内提供滑杆、按钮与画布，可直接拖动或点击体验变化过程。',
+                  t.aboutInteractionHint,
                   style: TextStyle(
                     fontSize: 12.5,
                     height: 1.5,
@@ -423,10 +423,13 @@ class _InfoCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          _InfoRow(label: t.infoStage, value: tool.stage.label),
-          _InfoRow(label: t.infoTopic, value: tool.topic),
+          _InfoRow(label: t.infoStage, value: t.stageLabel(tool.stage)),
+          _InfoRow(label: t.infoTopic, value: t.topicLabel(tool.topic)),
           _InfoRow(label: t.infoDifficulty, value: tool.difficulty),
-          _InfoRow(label: t.infoCognitive, value: tool.cognitive),
+          _InfoRow(
+            label: t.infoCognitive,
+            value: t.cognitiveLabel(tool.cognitive),
+          ),
           _InfoRow(
             label: t.infoPriority,
             value: t.priorityLabel(tool.priority),

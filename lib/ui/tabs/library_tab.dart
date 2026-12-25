@@ -157,7 +157,7 @@ class _LibraryTabState extends State<LibraryTab> {
                               for (final stage in GradeStage.values)
                                 _StageChip(
                                   key: ValueKey('stage-${stage.key}'),
-                                  label: stage.label,
+                                  label: t.stageLabel(stage),
                                   count: catalog.countOfStage(stage),
                                   selected: catalog.stage == stage,
                                   accent: StageStyle.color(stage),
@@ -169,25 +169,21 @@ class _LibraryTabState extends State<LibraryTab> {
                           ),
                         ),
                         const SizedBox(height: 10),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                catalog.loaded
-                                    ? t.searchResultCount(tools.length)
-                                    : t.viewerLoading,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.textSecondary,
-                                ),
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            final countText = Text(
+                              catalog.loaded
+                                  ? t.searchResultCount(tools.length)
+                                  : t.viewerLoading,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.textSecondary,
                               ),
-                            ),
-                            _SortMenu(catalog: catalog),
-                            const SizedBox(width: 8),
-                            OutlinedButton.icon(
+                            );
+                            final filterButton = OutlinedButton.icon(
                               key: const ValueKey('open-filters'),
                               onPressed: _openFilterSheet,
                               style: OutlinedButton.styleFrom(
@@ -206,8 +202,35 @@ class _LibraryTabState extends State<LibraryTab> {
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
-                            ),
-                          ],
+                            );
+                            if (constraints.maxWidth < 560) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Expanded(child: countText),
+                                      const SizedBox(width: 8),
+                                      _SortMenu(catalog: catalog),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Align(
+                                    alignment: Alignment.centerRight,
+                                    child: filterButton,
+                                  ),
+                                ],
+                              );
+                            }
+                            return Row(
+                              children: [
+                                Expanded(child: countText),
+                                _SortMenu(catalog: catalog),
+                                const SizedBox(width: 8),
+                                filterButton,
+                              ],
+                            );
+                          },
                         ),
                         if (catalog.activeFilterCount > 0) ...[
                           const SizedBox(height: 10),
@@ -235,7 +258,7 @@ class _LibraryTabState extends State<LibraryTab> {
     return [
       if (catalog.topic != null)
         _ActiveFilterChip(
-          label: '${t.filterTopic}: ${catalog.topic}',
+          label: '${t.filterTopic}: ${t.topicLabel(catalog.topic!)}',
           onDeleted: () => catalog.setTopic(null),
         ),
       if (catalog.difficulty != null)
@@ -247,7 +270,8 @@ class _LibraryTabState extends State<LibraryTab> {
         ),
       if (catalog.cognitive != null)
         _ActiveFilterChip(
-          label: '${t.filterCognitive}: ${catalog.cognitive}',
+          label:
+              '${t.filterCognitive}: ${t.cognitiveLabel(catalog.cognitive!)}',
           onDeleted: () => catalog.setCognitive(null),
         ),
       if (catalog.priority != null)
@@ -431,7 +455,10 @@ class _SortMenu extends StatelessWidget {
                       : AppColors.textSecondary,
                 ),
                 const SizedBox(width: 8),
-                Text(option.label, style: const TextStyle(fontSize: 13)),
+                Text(
+                  t.toolSortLabel(option.code),
+                  style: const TextStyle(fontSize: 13),
+                ),
               ],
             ),
           ),
@@ -453,7 +480,7 @@ class _SortMenu extends StatelessWidget {
             ),
             const SizedBox(width: 4),
             Text(
-              catalog.sort.label,
+              t.toolSortLabel(catalog.sort.code),
               style: const TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
@@ -545,7 +572,8 @@ class _FilterSheet extends StatelessWidget {
                             for (final entry in catalog.availableTopics)
                               _FilterOption(
                                 key: ValueKey('filter-topic-${entry.topic}'),
-                                label: '${entry.topic} · ${entry.count}',
+                                label:
+                                    '${t.topicLabel(entry.topic)} · ${entry.count}',
                                 selected: catalog.topic == entry.topic,
                                 onTap: () => catalog.setTopic(
                                   catalog.topic == entry.topic
@@ -577,7 +605,7 @@ class _FilterSheet extends StatelessWidget {
                             for (final value in catalog.availableCognitives)
                               _FilterOption(
                                 key: ValueKey('filter-cognitive-$value'),
-                                label: value,
+                                label: t.cognitiveLabel(value),
                                 selected: catalog.cognitive == value,
                                 onTap: () => catalog.setCognitive(
                                   catalog.cognitive == value ? null : value,

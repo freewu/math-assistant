@@ -369,7 +369,7 @@ class _HeroBanner extends StatelessWidget {
                     ),
                     _HeroStat(
                       icon: Icons.workspace_premium_outlined,
-                      label: '${catalog.priorityACount} 个 A 级',
+                      label: t.priorityCount(catalog.priorityACount),
                     ),
                   ],
                 ),
@@ -523,7 +523,7 @@ class _StageCard extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                stage.label,
+                t.stageLabel(stage),
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,

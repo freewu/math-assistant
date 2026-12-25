@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
+import '../l10n/app_strings.dart';
 import '../services/settings_store.dart';
 import '../theme/app_theme.dart';
 
@@ -37,6 +38,7 @@ class SettingsController extends ChangeNotifier {
   SettingsController({
     SettingsStore? store,
     this.themeMode = AppThemeMode.system,
+    this.language = AppLanguage.zh,
   }) : _store = store ?? defaultStore ?? const SettingsStore();
 
   /// 测试用：不显式传 `store` 时改用这个存储，免得读写开发机上的真实配置。
@@ -44,6 +46,7 @@ class SettingsController extends ChangeNotifier {
   static SettingsStore? defaultStore;
 
   static const String _themeKey = 'theme_mode';
+  static const String _languageKey = 'language';
   static const String _favoritesKey = 'favorites';
   static const String _recentsKey = 'recents';
 
@@ -54,6 +57,9 @@ class SettingsController extends ChangeNotifier {
 
   /// 当前主题模式，默认跟随系统。
   AppThemeMode themeMode;
+
+  /// 当前界面语言，默认简体中文。
+  AppLanguage language;
 
   /// 收藏的实验 id，最新收藏的排在最前。
   final List<String> favorites = <String>[];
@@ -69,6 +75,12 @@ class SettingsController extends ChangeNotifier {
     final storedMode = AppThemeMode.fromCode(values[_themeKey]);
     if (storedMode != null && storedMode != themeMode) {
       themeMode = storedMode;
+      changed = true;
+    }
+
+    final storedLanguage = AppLanguage.fromCode(values[_languageKey]);
+    if (storedLanguage != null && storedLanguage != language) {
+      language = storedLanguage;
       changed = true;
     }
 
@@ -99,6 +111,13 @@ class SettingsController extends ChangeNotifier {
       AppThemeMode.dark => true,
     };
     return dark ? kDarkPalette : kLightPalette;
+  }
+
+  void setLanguage(AppLanguage value) {
+    if (language == value) return;
+    language = value;
+    notifyListeners();
+    unawaited(_store.write(_languageKey, value.code));
   }
 
   /// 深链指定的主题优先显示，但不写回本地设置。
@@ -152,15 +171,17 @@ class SettingsController extends ChangeNotifier {
     unawaited(_writeList(_favoritesKey, favorites));
   }
 
-  /// 重置收藏、最近使用记录与主题。
+  /// 重置收藏、最近使用记录、主题与界面语言。
   void resetAll() {
     favorites.clear();
     recents.clear();
     themeMode = AppThemeMode.system;
+    language = AppLanguage.zh;
     notifyListeners();
     unawaited(_writeList(_favoritesKey, favorites));
     unawaited(_writeList(_recentsKey, recents));
     unawaited(_store.write(_themeKey, themeMode.code));
+    unawaited(_store.write(_languageKey, language.code));
   }
 
   Future<void> _writeList(String key, List<String> ids) =>

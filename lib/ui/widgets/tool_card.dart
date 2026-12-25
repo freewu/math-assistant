@@ -91,7 +91,8 @@ class ToolCard extends StatelessWidget {
                         children: [
                           Flexible(
                             child: _MetaPill(
-                              label: '${tool.stage.label} · ${tool.topic}',
+                              label:
+                                  '${t.stageLabel(tool.stage)} · ${t.topicLabel(tool.topic)}',
                               color: accent,
                               background: accent.withValues(alpha: 0.13),
                             ),

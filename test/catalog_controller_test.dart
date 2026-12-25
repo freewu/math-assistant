@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:math_assistant/l10n/app_strings.dart';
 import 'package:math_assistant/models/visualization_tool.dart';
 import 'package:math_assistant/services/memory_settings_store.dart';
 import 'package:math_assistant/state/catalog_controller.dart';
@@ -261,12 +262,14 @@ void main() {
   test('设置控制器加载与持久化', () async {
     final store = MemorySettingsStore({
       'theme_mode': 'dark',
+      'language': 'en',
       'favorites': jsonEncode(['primary-01', 'primary-02']),
       'recents': jsonEncode(['primary-03', 'primary-01']),
     });
     final settings = SettingsController(store: store);
     await settings.load();
     expect(settings.themeMode, AppThemeMode.dark);
+    expect(settings.language, AppLanguage.en);
     expect(settings.favorites, ['primary-01', 'primary-02']);
     expect(settings.recents, ['primary-03', 'primary-01']);
     expect(settings.paletteFor(Brightness.light).brightness, Brightness.dark);
@@ -284,12 +287,21 @@ void main() {
     }
     expect(settings.recents.length, SettingsController.recentLimit);
 
+    settings.setLanguage(AppLanguage.zh);
+    await Future<void>.delayed(Duration.zero);
+    expect(store.values['language'], 'zh');
+    settings.setLanguage(AppLanguage.en);
+    await Future<void>.delayed(Duration.zero);
+    expect(settings.language, AppLanguage.en);
+
     settings.resetAll();
     await Future<void>.delayed(Duration.zero);
     expect(settings.favorites, isEmpty);
     expect(settings.recents, isEmpty);
     expect(settings.themeMode, AppThemeMode.system);
+    expect(settings.language, AppLanguage.zh);
     expect(store.values['theme_mode'], 'system');
+    expect(store.values['language'], 'zh');
     settings.dispose();
   });
 }

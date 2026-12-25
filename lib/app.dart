@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import 'l10n/app_strings.dart';
 import 'models/visualization_tool.dart';
+import 'services/system_tray.dart';
 import 'state/app_appearance.dart';
 import 'state/catalog_controller.dart';
 import 'state/settings_controller.dart';
@@ -52,8 +53,9 @@ class _MathAssistantAppState extends State<MathAssistantApp>
   late final bool _ownsSettings;
   late final bool _ownsCatalog;
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
+  late final SystemTrayService _tray;
 
-  Brightness? _appliedBrightness;
+  String _appliedAppearanceKey = '';
   bool _handledInitialTool = false;
 
   @override
@@ -77,6 +79,7 @@ class _MathAssistantAppState extends State<MathAssistantApp>
 
     _syncGlobals();
     AppColors.apply(_resolvePalette());
+    _tray = SystemTrayService()..init(_settings);
 
     unawaited(_bootstrap());
   }
@@ -93,6 +96,7 @@ class _MathAssistantAppState extends State<MathAssistantApp>
 
   @override
   void dispose() {
+    _tray.dispose();
     if (currentSettings == _settings) currentSettings = null;
     WidgetsBinding.instance.removeObserver(this);
     _settings.removeListener(_onSettingsChanged);
@@ -118,8 +122,10 @@ class _MathAssistantAppState extends State<MathAssistantApp>
   void _syncGlobals() {
     final palette = _resolvePalette();
     AppColors.apply(palette);
-    if (_appliedBrightness != palette.brightness) {
-      _appliedBrightness = palette.brightness;
+    currentAppLanguage = _settings.language;
+    final key = '${palette.brightness.name}:${_settings.language.code}';
+    if (_appliedAppearanceKey != key) {
+      _appliedAppearanceKey = key;
       appAppearanceRevision.value++;
     }
   }

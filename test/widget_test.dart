@@ -520,6 +520,43 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('设置页切换界面语言、整站文案更新并持久化', (tester) async {
+    await _setSize(tester, const Size(430, 900));
+    addTearDown(() => currentAppLanguage = AppLanguage.zh);
+    final catalog = await _loadCatalog();
+    final store = MemorySettingsStore();
+    final settings = SettingsController(store: store);
+    await _pumpApp(tester, settings: settings, catalog: catalog, initialTab: 3);
+
+    expect(find.byKey(const ValueKey('language-zh')), findsOneWidget);
+    expect(find.byKey(const ValueKey('language-en')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('language-en')));
+    await tester.pumpAndSettle();
+    expect(settings.language, AppLanguage.en);
+    expect(store.values['language'], 'en');
+    expect(currentAppLanguage, AppLanguage.en);
+    expect(find.text('Settings'), findsWidgets);
+    expect(find.text('Appearance'), findsOneWidget);
+    expect(find.text('Language'), findsOneWidget);
+
+    expect(tester.takeException(), isNull, reason: '设置页英文布局不应溢出');
+    await _tapDestination(tester, 'Home');
+    expect(find.text('Turn math into hands-on experiments'), findsOneWidget);
+    expect(tester.takeException(), isNull, reason: '首页英文布局不应溢出');
+    await _tapDestination(tester, 'Library');
+    expect(find.text('Filter'), findsOneWidget);
+    expect(tester.takeException(), isNull, reason: '工具库英文布局不应溢出');
+
+    await _tapDestination(tester, 'Settings');
+    await tester.tap(find.byKey(const ValueKey('language-zh')));
+    await tester.pumpAndSettle();
+    expect(settings.language, AppLanguage.zh);
+    expect(store.values['language'], 'zh');
+    expect(find.text(t.settingsTitle), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('深链参数：主题、初始页签与详情跳转', (tester) async {
     await _setSize(tester, const Size(1280, 900));
     final settings = SettingsController(store: MemorySettingsStore());

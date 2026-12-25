@@ -109,6 +109,45 @@ class SettingsTab extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
                   _GroupLabel(
+                    icon: Icons.translate_rounded,
+                    title: t.languageSection,
+                  ),
+                  const SizedBox(height: 8),
+                  _Card(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _LanguageSelector(
+                          language: settings.language,
+                          onChanged: settings.setLanguage,
+                        ),
+                        const SizedBox(height: 12),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              Icons.info_outline_rounded,
+                              size: 15,
+                              color: AppColors.textSecondary,
+                            ),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: Text(
+                                t.languageHint,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  height: 1.5,
+                                  color: AppColors.textSecondary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  _GroupLabel(
                     icon: Icons.storage_outlined,
                     title: t.dataSection,
                   ),
@@ -120,14 +159,16 @@ class SettingsTab extends StatelessWidget {
                         _DataRow(
                           icon: Icons.star_outline_rounded,
                           label: t.dataFavoritesCount,
-                          value: '${settings.favorites.length} 个',
+                          value: t.favoriteCountValue(
+                            settings.favorites.length,
+                          ),
                           color: const Color(0xFFF59E0B),
                         ),
                         Divider(height: 20, color: AppColors.outline),
                         _DataRow(
                           icon: Icons.history_rounded,
                           label: t.dataRecentsCount,
-                          value: '${settings.recents.length} 条',
+                          value: t.recentCountValue(settings.recents.length),
                           color: AppColors.primary,
                         ),
                         const SizedBox(height: 14),
@@ -396,6 +437,93 @@ class _ThemeSelector extends StatelessWidget {
                                     ? FontWeight.w700
                                     : FontWeight.w500,
                                 color: mode == option.$1
+                                    ? AppColors.primary
+                                    : AppColors.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LanguageSelector extends StatelessWidget {
+  const _LanguageSelector({required this.language, required this.onChanged});
+
+  final AppLanguage language;
+  final ValueChanged<AppLanguage> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final options = <(AppLanguage, String, IconData)>[
+      (AppLanguage.zh, t.languageChinese, Icons.translate_rounded),
+      (AppLanguage.en, t.languageEnglish, Icons.language_rounded),
+    ];
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceHigh,
+        borderRadius: BorderRadius.circular(13),
+        border: Border.all(color: AppColors.outline),
+      ),
+      child: Row(
+        children: [
+          for (final option in options)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: Material(
+                  color: language == option.$1
+                      ? AppColors.surface
+                      : Colors.transparent,
+                  borderRadius: BorderRadius.circular(9),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    key: ValueKey('language-${option.$1.code}'),
+                    onTap: () => onChanged(option.$1),
+                    child: Container(
+                      height: 38,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(9),
+                        border: language == option.$1
+                            ? Border.all(
+                                color: AppColors.primary.withValues(
+                                  alpha: 0.45,
+                                ),
+                              )
+                            : null,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            option.$3,
+                            size: 16,
+                            color: language == option.$1
+                                ? AppColors.primary
+                                : AppColors.textSecondary,
+                          ),
+                          const SizedBox(width: 4),
+                          Flexible(
+                            child: Text(
+                              option.$2,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: language == option.$1
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: language == option.$1
                                     ? AppColors.primary
                                     : AppColors.textSecondary,
                               ),

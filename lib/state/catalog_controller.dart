@@ -7,13 +7,12 @@ import '../models/visualization_tool.dart';
 
 /// 工具库排序方式。
 enum ToolSort {
-  recommended('推荐优先', 'recommended'),
-  difficulty('难度从低到高', 'difficulty'),
-  name('按名称排序', 'name');
+  recommended('recommended'),
+  difficulty('difficulty'),
+  name('name');
 
-  const ToolSort(this.label, this.code);
+  const ToolSort(this.code);
 
-  final String label;
   final String code;
 }
 
