@@ -24,6 +24,9 @@ import 'primary_20_pattern_sequence.dart';
 import 'primary_21_angle_measurer.dart';
 import 'primary_22_vertical_carry_lab.dart';
 import 'primary_23_area_tiling_model.dart';
+import 'junior_01_linear_function_slider.dart';
+import 'junior_02_triangle_slope_lab.dart';
+import 'junior_03_inequality_number_line.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -77,6 +80,12 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Primary22VerticalCarryLab();
     case 'primary-23':
       return const Primary23AreaTilingModel();
+    case 'junior-01':
+      return const Junior01LinearFunctionSlider();
+    case 'junior-02':
+      return const Junior02TriangleSlopeLab();
+    case 'junior-03':
+      return const Junior03InequalityNumberLine();
     default:
       return null;
   }
