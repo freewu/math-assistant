@@ -33,6 +33,9 @@ import 'junior_06_congruent_triangle_drag.dart';
 import 'junior_07_surface_area_explorer.dart';
 import 'junior_08_pythagoras_puzzle_proof.dart';
 import 'junior_09_inverse_proportion.dart';
+import 'junior_10_combine_like_terms.dart';
+import 'junior_11_inscribed_angle_tangent.dart';
+import 'junior_12_balance_equation_model.dart';
 
 /// 已迁移为 Dart 原生实现的实验登记表。
 ///
@@ -104,6 +107,12 @@ Widget? buildNativeExperiment(VisualizationTool tool) {
       return const Junior08PythagorasPuzzleProof();
     case 'junior-09':
       return const Junior09InverseProportion();
+    case 'junior-10':
+      return const Junior10CombineLikeTerms();
+    case 'junior-11':
+      return const Junior11InscribedAngleTangent();
+    case 'junior-12':
+      return const Junior12BalanceEquationModel();
     default:
       return null;
   }
