@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 不等式数轴工具（初中 · 不等式 · 比较）。
 class Junior03InequalityNumberLine extends StatefulWidget {
@@ -43,7 +44,7 @@ class _Junior03InequalityNumberLineState
   String _addSign = '+';
   String _ineqSign = '<';
   _InequalitySolution? _solution;
-  String _solutionText = '解集：等待输入';
+  String _solutionText = expTr('解集：等待输入');
   bool _showSteps = false;
   bool _showFeedback = false;
 
@@ -76,7 +77,7 @@ class _Junior03InequalityNumberLineState
 
     if (a == 0) {
       setState(() {
-        _solutionText = bVal <= rhs ? '解集：所有实数' : ' 无解';
+        _solutionText = bVal <= rhs ? expTr('解集：所有实数') : expTr(' 无解');
       });
       return;
     }
@@ -101,7 +102,7 @@ class _Junior03InequalityNumberLineState
 
     setState(() {
       _solution = sol;
-      _solutionText = '解集：x $finalIneq ${_fmt(rounded)}';
+      _solutionText = expTrf('解集：x {0} {1}', [finalIneq, _fmt(rounded)]);
       _showSteps = true;
       _showFeedback = true;
     });
@@ -110,7 +111,7 @@ class _Junior03InequalityNumberLineState
   void _resetAll() {
     setState(() {
       _solution = null;
-      _solutionText = '解集：等待输入';
+      _solutionText = expTr('解集：等待输入');
       _showSteps = false;
       _showFeedback = false;
     });
@@ -124,15 +125,13 @@ class _Junior03InequalityNumberLineState
     String? fbText;
     if (sol != null) {
       final setDesc = switch (sol.sign) {
-        '<' => '小于 ${_fmt(sol.val)} 的所有实数',
-        '>' => '大于 ${_fmt(sol.val)} 的所有实数',
-        '<=' => '不超过 ${_fmt(sol.val)} 的所有实数',
-        _ => '不小于 ${_fmt(sol.val)} 的所有实数',
+        '<' => expTrf('小于 {0} 的所有实数', [_fmt(sol.val)]),
+        '>' => expTrf('大于 {0} 的所有实数', [_fmt(sol.val)]),
+        '<=' => expTrf('不超过 {0} 的所有实数', [_fmt(sol.val)]),
+        _ => expTrf('不小于 {0} 的所有实数', [_fmt(sol.val)]),
       };
       fbText =
-          '解集是：$setDesc，即数轴上 x ${sol.sign} ${_fmt(sol.val)} '
-          '的区间（${sol.inclusive ? '包含端点，用实心圆点' : '不包含端点，用空心圆点'}）。'
-          '${sol.a < 0 ? '\n⚠️ 注意：两边除以负数时，不等号方向必须改变！' : ''}';
+          expTrf('解集是：{0}，即数轴上 x {1} {2} 的区间（{3}）。{4}', [setDesc, sol.sign, _fmt(sol.val), sol.inclusive ? expTr('包含端点，用实心圆点') : expTr('不包含端点，用空心圆点'), sol.a < 0 ? expTr('\n⚠️ 注意：两边除以负数时，不等号方向必须改变！') : '']);
     }
 
     return ExperimentLayout(
@@ -142,7 +141,7 @@ class _Junior03InequalityNumberLineState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '输入一元一次不等式：',
+                expTr('输入一元一次不等式：'),
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -195,14 +194,14 @@ class _Junior03InequalityNumberLineState
                   Expanded(
                     child: FilledButton(
                       onPressed: _solve,
-                      child: const Text('求解不等式'),
+                      child: Text(expTr('求解不等式')),
                     ),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: OutlinedButton(
                       onPressed: _resetAll,
-                      child: const Text('重置'),
+                      child: Text(expTr('重置')),
                     ),
                   ),
                 ],
@@ -242,7 +241,7 @@ class _Junior03InequalityNumberLineState
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  '解题步骤：',
+                  expTr('解题步骤：'),
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -273,13 +272,13 @@ class _Junior03InequalityNumberLineState
     final ineqStr = _prettyIneq(sol.originalIneq);
     final finalStr = _prettyIneq(sol.sign);
     final subTerm = sol.bVal > 0 ? bValStr : '($bValStr)';
-    final divideNote = sol.a < 0 ? '两边除以负数，不等号方向改变' : '两边除以 $aStr';
+    final divideNote = sol.a < 0 ? expTr('两边除以负数，不等号方向改变') : expTrf('两边除以 {0}', [aStr]);
 
     return [
-      _StepRow(expr: '${aStr}x$bStr $ineqStr $rhsStr', note: '原不等式'),
+      _StepRow(expr: '${aStr}x$bStr $ineqStr $rhsStr', note: expTr('原不等式')),
       _StepRow(
         expr: '${aStr}x $ineqStr $rhsStr − $subTerm = ${_fmt(sol.step1rhs)}',
-        note: '两边减去 $bValStr',
+        note: expTrf('两边减去 {0}', [bValStr]),
       ),
       _StepRow(
         expr: 'x $finalStr ${_fmt(sol.step1rhs)} ÷ $aStr = ${_fmt(sol.val)}',
@@ -552,7 +551,7 @@ class _NumberLinePainter extends CustomPainter {
     );
     _text(
       canvas,
-      s.inclusive ? '（包含）' : '（不包含）',
+      s.inclusive ? expTr('（包含）') : expTr('（不包含）'),
       px,
       axisY - 10,
       color: _blue,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 全等三角形拖拽验证器（初中 · 三角形 · 变换）。
 class Junior06CongruentTriangleDrag extends StatefulWidget {
@@ -26,26 +27,26 @@ class _TriangleSpec {
   final String desc;
 }
 
-const Map<String, _TriangleSpec> _kTriangles = {
+final Map<String, _TriangleSpec> _kTriangles = {
   'SSS': _TriangleSpec(
     pts: [Offset(-60, -30), Offset(60, -30), Offset(0, 50)],
-    label: 'SSS：三边相等（a=b=c）',
-    desc: '三条边分别对应相等（a₁=a₂, b₁=b₂, c₁=c₂），可以唯一确定三角形的形状和大小。',
+    label: expTr('SSS：三边相等（a=b=c）'),
+    desc: expTr('三条边分别对应相等（a₁=a₂, b₁=b₂, c₁=c₂），可以唯一确定三角形的形状和大小。'),
   ),
   'SAS': _TriangleSpec(
     pts: [Offset(-70, -20), Offset(70, -20), Offset(20, 55)],
-    label: 'SAS：两边夹角相等',
-    desc: '两条边和夹角对应相等，夹角是两边之间的角。注意：SSA（角不是夹角）不能判定全等。',
+    label: expTr('SAS：两边夹角相等'),
+    desc: expTr('两条边和夹角对应相等，夹角是两边之间的角。注意：SSA（角不是夹角）不能判定全等。'),
   ),
   'ASA': _TriangleSpec(
     pts: [Offset(-60, -30), Offset(80, -30), Offset(-10, 50)],
-    label: 'ASA：两角夹边相等',
-    desc: '两个角和夹边对应相等，夹边是两角之间的边。',
+    label: expTr('ASA：两角夹边相等'),
+    desc: expTr('两个角和夹边对应相等，夹边是两角之间的边。'),
   ),
   'AAS': _TriangleSpec(
     pts: [Offset(-50, -30), Offset(70, -30), Offset(30, 60)],
-    label: 'AAS：两角一边相等',
-    desc: '两个角和一条边（非夹边）对应相等。由于三角形内角和=180°，AAS等价于ASA。',
+    label: expTr('AAS：两角一边相等'),
+    desc: expTr('两个角和一条边（非夹边）对应相等。由于三角形内角和=180°，AAS等价于ASA。'),
   ),
 };
 
@@ -63,7 +64,7 @@ class _Junior06CongruentTriangleDragState
   Offset? _dragStart;
   Offset? _animStart;
 
-  String _resultText = '拖动橙色三角形到蓝色三角形上方验证';
+  String _resultText = expTr('拖动橙色三角形到蓝色三角形上方验证');
   bool _resultYes = true;
 
   late final AnimationController _overlapCtrl;
@@ -123,7 +124,7 @@ class _Junior06CongruentTriangleDragState
     final dist = _currentDist();
     if (dist < 5) {
       setState(() {
-        _resultText = '✓ 完全重合！两三角形全等（$_cond条件）';
+        _resultText = expTrf('✓ 完全重合！两三角形全等（{0}条件）', [_cond]);
         _resultYes = true;
       });
     }
@@ -162,9 +163,7 @@ class _Junior06CongruentTriangleDragState
   Widget build(BuildContext context) {
     final spec = _kTriangles[_cond]!;
     final fb =
-        '${spec.label}：${spec.desc}\n'
-        '拖动橙色三角形到蓝色三角形上，或点击"动画叠合"自动重合。'
-        '当两三角形完全叠合时，验证了全等关系：△ABC ≅ △A\'B\'C\'。';
+        expTrf('{0}：{1}\n拖动橙色三角形到蓝色三角形上，或点击"动画叠合"自动重合。当两三角形完全叠合时，验证了全等关系：△ABC ≅ △A\'B\'C\'。', [spec.label, spec.desc]);
 
     return ExperimentLayout(
       children: [
@@ -173,7 +172,7 @@ class _Junior06CongruentTriangleDragState
             Expanded(
               child: _CondButton(
                 code: 'SSS',
-                desc: '三边相等',
+                desc: expTr('三边相等'),
                 active: _cond == 'SSS',
                 onTap: () => _setCond('SSS'),
               ),
@@ -182,7 +181,7 @@ class _Junior06CongruentTriangleDragState
             Expanded(
               child: _CondButton(
                 code: 'SAS',
-                desc: '两边夹角',
+                desc: expTr('两边夹角'),
                 active: _cond == 'SAS',
                 onTap: () => _setCond('SAS'),
               ),
@@ -191,7 +190,7 @@ class _Junior06CongruentTriangleDragState
             Expanded(
               child: _CondButton(
                 code: 'ASA',
-                desc: '两角夹边',
+                desc: expTr('两角夹边'),
                 active: _cond == 'ASA',
                 onTap: () => _setCond('ASA'),
               ),
@@ -200,7 +199,7 @@ class _Junior06CongruentTriangleDragState
             Expanded(
               child: _CondButton(
                 code: 'AAS',
-                desc: '两角一边',
+                desc: expTr('两角一边'),
                 active: _cond == 'AAS',
                 onTap: () => _setCond('AAS'),
               ),
@@ -246,12 +245,11 @@ class _Junior06CongruentTriangleDragState
                         _offsetX = next.dx;
                         _offsetY = next.dy;
                         if (dist < 15) {
-                          _resultText = '✓ 已重合！$_cond条件成立';
+                          _resultText = expTrf('✓ 已重合！{0}条件成立', [_cond]);
                           _resultYes = true;
                         } else {
                           _resultText =
-                              '继续拖动橙色三角形靠近蓝色三角形'
-                              '（距离：${dist.toStringAsFixed(0)}px）';
+                              expTrf('继续拖动橙色三角形靠近蓝色三角形（距离：{0}px）', [dist.toStringAsFixed(0)]);
                           _resultYes = false;
                         }
                       });
@@ -281,14 +279,14 @@ class _Junior06CongruentTriangleDragState
                   foregroundColor: Colors.white,
                 ),
                 onPressed: _animateOverlap,
-                child: const Text('▶ 动画叠合'),
+                child: Text(expTr('▶ 动画叠合')),
               ),
             ),
             const SizedBox(width: 8),
             Expanded(
               child: OutlinedButton(
                 onPressed: _reset,
-                child: const Text('↺ 重置位置'),
+                child: Text(expTr('↺ 重置位置')),
               ),
             ),
           ],
@@ -443,7 +441,7 @@ class _CongruencePainter extends CustomPainter {
 
     _text(
       canvas,
-      '△ABC（基准）',
+      expTr('△ABC（基准）'),
       bx,
       by - 60,
       color: _blue,
@@ -454,7 +452,7 @@ class _CongruencePainter extends CustomPainter {
     );
     _text(
       canvas,
-      "△A'B'C'（拖动）",
+      expTr('△A\'B\'C\'（拖动）'),
       ox,
       oy - 60,
       color: _amberD,
@@ -472,7 +470,7 @@ class _CongruencePainter extends CustomPainter {
       );
       _text(
         canvas,
-        '✓ 完全重合',
+        expTr('✓ 完全重合'),
         bx,
         by,
         color: _teal,
@@ -485,9 +483,7 @@ class _CongruencePainter extends CustomPainter {
 
     _text(
       canvas,
-      '偏移: (${offsetX.toStringAsFixed(0)}, '
-      '${offsetY.toStringAsFixed(0)}) | '
-      '距离: ${dist.toStringAsFixed(0)}px',
+      expTrf('偏移: ({0}, {1}) | 距离: {2}px', [offsetX.toStringAsFixed(0), offsetY.toStringAsFixed(0), dist.toStringAsFixed(0)]),
       w / 2,
       h - 15,
       color: _ink2,

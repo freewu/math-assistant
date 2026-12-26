@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 圆周角与切线定理（初中 · 圆 · 比较）。
 class Junior11InscribedAngleTangent extends StatefulWidget {
@@ -56,14 +57,8 @@ class _Junior11InscribedAngleTangentState
     final ratio = inscribedDeg > 0.1 ? centralDeg / inscribedDeg : 0.0;
     final inscribed = _mode == 'inscribed';
     final fb = inscribed
-        ? '圆心角 ∠AOB = ${centralDeg.toStringAsFixed(1)}°，'
-              '圆周角 ∠APB = ${inscribedDeg.toStringAsFixed(1)}°。\n'
-              '无论 P 在弧 AB 的哪个位置，比值始终等于 2'
-              '（圆周角 = 圆心角 / 2）。\n'
-              '圆周角定理：同弧上所有圆周角相等，且等于圆心角的一半。'
-        : '切线 ⊥ 半径：切线在切点 T 处与半径 OT 垂直（夹角 = 90°）。\n'
-              '拖动 P（切点）绕圆移动，切线方向也随之改变，但始终与半径垂直。\n'
-              '切线定理：切线与过切点的半径垂直。';
+        ? expTrf('圆心角 ∠AOB = {0}°，圆周角 ∠APB = {1}°。\n无论 P 在弧 AB 的哪个位置，比值始终等于 2（圆周角 = 圆心角 / 2）。\n圆周角定理：同弧上所有圆周角相等，且等于圆心角的一半。', [centralDeg.toStringAsFixed(1), inscribedDeg.toStringAsFixed(1)])
+        : expTr('切线 ⊥ 半径：切线在切点 T 处与半径 OT 垂直（夹角 = 90°）。\n拖动 P（切点）绕圆移动，切线方向也随之改变，但始终与半径垂直。\n切线定理：切线与过切点的半径垂直。');
 
     return ExperimentLayout(
       children: [
@@ -71,7 +66,7 @@ class _Junior11InscribedAngleTangentState
           children: [
             Expanded(
               child: _ModeButton(
-                label: '圆周角定理',
+                label: expTr('圆周角定理'),
                 active: inscribed,
                 onTap: () => setState(() => _mode = 'inscribed'),
               ),
@@ -79,7 +74,7 @@ class _Junior11InscribedAngleTangentState
             const SizedBox(width: 6),
             Expanded(
               child: _ModeButton(
-                label: '切线定理',
+                label: expTr('切线定理'),
                 active: !inscribed,
                 onTap: () => setState(() => _mode = 'tangent'),
               ),
@@ -91,7 +86,7 @@ class _Junior11InscribedAngleTangentState
           children: [
             Expanded(
               child: _StatCard(
-                label: '圆心角 ∠AOB',
+                label: expTr('圆心角 ∠AOB'),
                 value: inscribed ? '${centralDeg.toStringAsFixed(1)}°' : '—',
                 color: _blue,
               ),
@@ -99,7 +94,7 @@ class _Junior11InscribedAngleTangentState
             const SizedBox(width: 8),
             Expanded(
               child: _StatCard(
-                label: '圆周角 ∠APB',
+                label: expTr('圆周角 ∠APB'),
                 value: inscribed
                     ? '${inscribedDeg.toStringAsFixed(1)}°'
                     : '90°',
@@ -109,7 +104,7 @@ class _Junior11InscribedAngleTangentState
             const SizedBox(width: 8),
             Expanded(
               child: _StatCard(
-                label: '比值 ∠AOB/∠APB',
+                label: expTr('比值 ∠AOB/∠APB'),
                 value: inscribed ? ratio.toStringAsFixed(2) : '—',
                 color: _teal,
               ),
@@ -430,7 +425,7 @@ class _CircleTheoremPainter extends CustomPainter {
       _drawPoint(canvas, t, 'T', _amber);
       _text(
         canvas,
-        '切线',
+        expTr('切线'),
         t.dx + tanLen * 0.7 * tdx,
         t.dy + tanLen * 0.7 * tdy - 6,
         color: _teal,

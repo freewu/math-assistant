@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 方差与波动（初中 · 统计 · 比较）。
 class Junior17VarianceFluctuation extends StatefulWidget {
@@ -84,16 +85,16 @@ class _Junior17VarianceFluctuationState
           color: Color(0xFF1A1814),
         ),
         children: [
-          TextSpan(text: '均值 x̄ = ${mean.toStringAsFixed(1)}，方差 = '),
+          TextSpan(text: expTrf('均值 x̄ = {0}，方差 = ', [mean.toStringAsFixed(1)])),
           _bold('Σ(xᵢ-x̄)²/n'),
           TextSpan(
             text:
-                ' = ($devsq) / 8 = ${variance.toStringAsFixed(1)}。\n标准差 σ = √方差 = ',
+                expTrf(' = ({0}) / 8 = {1}。\n标准差 σ = √方差 = ', [devsq, variance.toStringAsFixed(1)]),
           ),
           _bold(std.toStringAsFixed(2)),
-          const TextSpan(text: '（与原数据单位相同，更直观）。方差越大，数据波动越'),
-          _bold(isLarge ? '大' : '小'),
-          TextSpan(text: isLarge ? '（离散）。' : '（集中）。'),
+          TextSpan(text: expTr('（与原数据单位相同，更直观）。方差越大，数据波动越')),
+          _bold(isLarge ? expTr('大') : expTr('小')),
+          TextSpan(text: isLarge ? expTr('（离散）。') : expTr('（集中）。')),
         ],
       ),
     );
@@ -110,7 +111,7 @@ class _Junior17VarianceFluctuationState
           children: [
             Expanded(
               child: _StatBox(
-                label: '均值 x̄',
+                label: expTr('均值 x̄'),
                 value: s.mean.toStringAsFixed(1),
                 color: _blue,
               ),
@@ -118,7 +119,7 @@ class _Junior17VarianceFluctuationState
             const SizedBox(width: 8),
             Expanded(
               child: _StatBox(
-                label: '方差 s²',
+                label: expTr('方差 s²'),
                 value: s.variance.toStringAsFixed(1),
                 color: _amber,
               ),
@@ -126,7 +127,7 @@ class _Junior17VarianceFluctuationState
             const SizedBox(width: 8),
             Expanded(
               child: _StatBox(
-                label: '标准差 s',
+                label: expTr('标准差 s'),
                 value: s.std.toStringAsFixed(2),
                 color: _teal,
               ),
@@ -134,7 +135,7 @@ class _Junior17VarianceFluctuationState
             const SizedBox(width: 8),
             Expanded(
               child: _StatBox(
-                label: '极差',
+                label: expTr('极差'),
                 value: s.range.toStringAsFixed(0),
                 color: _ink2,
               ),
@@ -216,12 +217,12 @@ class _Junior17VarianceFluctuationState
           spacing: 6,
           runSpacing: 6,
           children: [
-            for (final item in const [
-              ('equal', '所有相等（方差=0）'),
-              ('spread', '极端分散'),
-              ('cluster', '紧密聚集'),
-              ('outlier', '含异常值'),
-              ('random', '随机数据'),
+            for (final item in [
+              ('equal', expTr('所有相等（方差=0）')),
+              ('spread', expTr('极端分散')),
+              ('cluster', expTr('紧密聚集')),
+              ('outlier', expTr('含异常值')),
+              ('random', expTr('随机数据')),
             ])
               GestureDetector(
                 onTap: () => _loadPreset(item.$1),
@@ -379,7 +380,7 @@ class _VariancePainter extends CustomPainter {
     );
     _text(
       canvas,
-      '均值 x̄=${mean.toStringAsFixed(1)}',
+      expTrf('均值 x̄={0}', [mean.toStringAsFixed(1)]),
       marginLeft + 4,
       meanY - 3,
       color: _blue,

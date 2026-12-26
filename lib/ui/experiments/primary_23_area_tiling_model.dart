@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 面积铺砖模型（小学 · 面积 · 累积）。
 class Primary23AreaTilingModel extends StatefulWidget {
@@ -22,7 +23,7 @@ class _Primary23AreaTilingModelState extends State<Primary23AreaTilingModel> {
   bool _filling = false;
   bool _showFormula = false;
   bool _showFeedback = false;
-  String _formulaText = '5 × 4 = 20 个方格';
+  String _formulaText = expTr('5 × 4 = 20 个方格');
   Timer? _animTimer;
 
   int get _total => _cols * _rows;
@@ -74,7 +75,7 @@ class _Primary23AreaTilingModelState extends State<Primary23AreaTilingModel> {
     setState(() {
       _filling = false;
       _showFormula = true;
-      _formulaText = '$_cols × $_rows = $_total 个方格';
+      _formulaText = expTrf('{0} × {1} = {2} 个方格', [_cols, _rows, _total]);
       _showFeedback = true;
     });
   }
@@ -100,14 +101,12 @@ class _Primary23AreaTilingModelState extends State<Primary23AreaTilingModel> {
   @override
   Widget build(BuildContext context) {
     final buttonLabel = _filling
-        ? '铺砖中…'
+        ? expTr('铺砖中…')
         : _filled == _total
-        ? '重新铺砖'
-        : '▶ 开始铺砖';
+        ? expTr('重新铺砖')
+        : expTr('▶ 开始铺砖');
     final feedback =
-        '你刚刚铺了 $_rows 行，每行 $_cols 格，共 $_total 格。\n'
-        '这就是面积的本质：能容纳多少个单位正方形。\n'
-        '所以这个矩形的面积 = 长 $_cols × 宽 $_rows = $_total 平方单位。';
+        expTrf('你刚刚铺了 {0} 行，每行 {1} 格，共 {2} 格。\n这就是面积的本质：能容纳多少个单位正方形。\n所以这个矩形的面积 = 长 {3} × 宽 {4} = {5} 平方单位。', [_rows, _cols, _total, _cols, _rows, _total]);
 
     return ExperimentLayout(
       children: [
@@ -116,14 +115,14 @@ class _Primary23AreaTilingModelState extends State<Primary23AreaTilingModel> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final colField = ExperimentSliderField(
-                label: '长度（列数）',
+                label: expTr('长度（列数）'),
                 value: _cols,
                 min: 1,
                 max: 10,
                 onChanged: _onColsChanged,
               );
               final rowField = ExperimentSliderField(
-                label: '宽度（行数）',
+                label: expTr('宽度（行数）'),
                 value: _rows,
                 min: 1,
                 max: 8,
@@ -153,14 +152,14 @@ class _Primary23AreaTilingModelState extends State<Primary23AreaTilingModel> {
             children: [
               _CountBox(
                 value: _filled,
-                label: '已铺方格',
+                label: expTr('已铺方格'),
                 color: const Color(0xFF2A5C8F),
               ),
               Container(width: 2, height: 50, color: AppColors.outline),
               const SizedBox(width: 14),
               _CountBox(
                 value: _total,
-                label: '总格数',
+                label: expTr('总格数'),
                 color: const Color(0xFF0F6E56),
               ),
               const SizedBox(width: 12),
@@ -223,7 +222,7 @@ class _Primary23AreaTilingModelState extends State<Primary23AreaTilingModel> {
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
-                child: const Text('重置'),
+                child: Text(expTr('重置')),
               ),
             ),
           ],
@@ -306,7 +305,7 @@ class _TilingPainter extends CustomPainter {
 
     _text(
       canvas,
-      '← 长 $cols →',
+      expTrf('← 长 {0} →', [cols]),
       ox + gridW / 2,
       oy - 18,
       color: _blue,
@@ -320,7 +319,7 @@ class _TilingPainter extends CustomPainter {
     canvas.rotate(-math.pi / 2);
     _text(
       canvas,
-      '↑ 宽 $rows ↓',
+      expTrf('↑ 宽 {0} ↓', [rows]),
       0,
       0,
       color: _teal,
@@ -390,7 +389,7 @@ class _TilingPainter extends CustomPainter {
     if (completedRows > 0 && completedRows <= rows) {
       _text(
         canvas,
-        '$completedRows行 × $cols列 = ${completedRows * cols}格',
+        expTrf('{0}行 × {1}列 = {2}格', [completedRows, cols, completedRows * cols]),
         ox + gridW + 8,
         oy + completedRows * cellSize - cellSize / 2,
         color: _ink2,
@@ -403,7 +402,7 @@ class _TilingPainter extends CustomPainter {
     if (filled > 0 && filled < cols * rows) {
       _text(
         canvas,
-        '正在铺第 $filled 格……',
+        expTrf('正在铺第 {0} 格……', [filled]),
         w / 2,
         oy + gridH + 10,
         color: _teal.withValues(alpha: 0.667),

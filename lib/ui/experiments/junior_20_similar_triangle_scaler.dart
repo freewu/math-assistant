@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 相似三角形缩放器（初中 · 相似三角形 · 缩放）。
 class Junior20SimilarTriangleScaler extends StatefulWidget {
@@ -206,7 +207,7 @@ class _Junior20SimilarTriangleScalerState
                 SizedBox(
                   width: itemW,
                   child: _statBox(
-                    label: '缩放比 k',
+                    label: expTr('缩放比 k'),
                     value: k.toStringAsFixed(1),
                     color: _blue,
                   ),
@@ -214,7 +215,7 @@ class _Junior20SimilarTriangleScalerState
                 SizedBox(
                   width: itemW,
                   child: _statBox(
-                    label: '面积比 k²',
+                    label: expTr('面积比 k²'),
                     value: (k * k).toStringAsFixed(2),
                     color: _teal,
                   ),
@@ -222,7 +223,7 @@ class _Junior20SimilarTriangleScalerState
                 SizedBox(
                   width: itemW,
                   child: _statBox(
-                    label: '周长比',
+                    label: expTr('周长比'),
                     value: k.toStringAsFixed(1),
                     color: _amber,
                   ),
@@ -230,8 +231,8 @@ class _Junior20SimilarTriangleScalerState
                 SizedBox(
                   width: itemW,
                   child: _statBox(
-                    label: '角度',
-                    value: '不变',
+                    label: expTr('角度'),
+                    value: expTr('不变'),
                     color: const Color(0xFF6B6860),
                   ),
                 ),
@@ -278,7 +279,7 @@ class _Junior20SimilarTriangleScalerState
                   SizedBox(
                     width: itemW,
                     child: _sliderBlock(
-                      label: '缩放比例 k',
+                      label: expTr('缩放比例 k'),
                       value: Text(
                         k.toStringAsFixed(1),
                         style: const TextStyle(
@@ -299,7 +300,7 @@ class _Junior20SimilarTriangleScalerState
                   SizedBox(
                     width: itemW,
                     child: _sliderBlock(
-                      label: '原三角形顶角 α',
+                      label: expTr('原三角形顶角 α'),
                       value: Text(
                         '$_alpha°',
                         style: const TextStyle(
@@ -341,33 +342,33 @@ class _Junior20SimilarTriangleScalerState
                   ),
                   child: Row(
                     children: [
-                      Expanded(flex: 3, child: _headCell('边')),
+                      Expanded(flex: 3, child: _headCell(expTr('边'))),
                       Expanded(
                         flex: 2,
-                        child: _headCell('△ABC（原）', color: _blue),
+                        child: _headCell(expTr('△ABC（原）'), color: _blue),
                       ),
                       Expanded(
                         flex: 3,
-                        child: _headCell('△A\'B\'C\'（缩放）', color: _teal),
+                        child: _headCell(expTr('△A\'B\'C\'（缩放）'), color: _teal),
                       ),
-                      Expanded(flex: 2, child: _headCell('比值')),
+                      Expanded(flex: 2, child: _headCell(expTr('比值'))),
                     ],
                   ),
                 ),
                 _bodyRow(
-                  name: 'AB (底边)',
+                  name: expTr('AB (底边)'),
                   v1: sl1.ab.toStringAsFixed(1),
                   v2: sl2.ab.toStringAsFixed(1),
                   ratio: (sl2.ab / sl1.ab).toStringAsFixed(2),
                 ),
                 _bodyRow(
-                  name: 'BC (斜边)',
+                  name: expTr('BC (斜边)'),
                   v1: sl1.bc.toStringAsFixed(1),
                   v2: sl2.bc.toStringAsFixed(1),
                   ratio: (sl2.bc / sl1.bc).toStringAsFixed(2),
                 ),
                 _bodyRow(
-                  name: 'CA (左边)',
+                  name: expTr('CA (左边)'),
                   v1: sl1.ca.toStringAsFixed(1),
                   v2: sl2.ca.toStringAsFixed(1),
                   ratio: (sl2.ca / sl1.ca).toStringAsFixed(2),
@@ -392,14 +393,14 @@ class _Junior20SimilarTriangleScalerState
                 color: Color(0xFF1A1814),
               ),
               children: [
-                const TextSpan(text: '缩放比 k = '),
+                TextSpan(text: expTr('缩放比 k = ')),
                 _bold(k.toStringAsFixed(1)),
-                TextSpan(text: '：所有边长同时变为原来的 ${k.toStringAsFixed(1)} 倍，三个角度'),
-                _bold('完全不变'),
+                TextSpan(text: expTrf('：所有边长同时变为原来的 {0} 倍，三个角度', [k.toStringAsFixed(1)])),
+                _bold(expTr('完全不变')),
                 TextSpan(
-                  text: '。\n面积比 = k² = ${(k * k).toStringAsFixed(2)}。相似三角形的本质：',
+                  text: expTrf('。\n面积比 = k² = {0}。相似三角形的本质：', [(k * k).toStringAsFixed(2)]),
                 ),
-                _bold('形状相同（角相等），大小等比缩放'),
+                _bold(expTr('形状相同（角相等），大小等比缩放')),
                 const TextSpan(text: '。'),
               ],
             ),
@@ -473,7 +474,7 @@ class _SimilarTrianglePainter extends CustomPainter {
 
     _text(
       canvas,
-      '△ABC（原）',
+      expTr('△ABC（原）'),
       tri1cx,
       h * 0.04,
       color: _blue,

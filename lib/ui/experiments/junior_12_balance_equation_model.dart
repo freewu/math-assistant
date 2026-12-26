@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 天平方程模型（初中 · 方程 · 变换）。
 class Junior12BalanceEquationModel extends StatefulWidget {
@@ -110,11 +111,7 @@ class _Junior12BalanceEquationModelState
   void _showFeedback() {
     final ans = _rhs;
     _fbText =
-        '🎉 解出来了！x = $ans\n'
-        '你一步步对方程两边做了相同操作，天平始终保持平衡。\n'
-        '这就是解方程的核心：等式的两边可以同加、同减、同乘、同除同一个数，等式仍然成立。\n'
-        '验算：将 x=$ans 代回原式：${_prob.coeff}×$ans+${_prob.add} = '
-        '${_prob.coeff * ans + _prob.add} = ${_prob.rhs} ✓';
+        expTrf('🎉 解出来了！x = {0}\n你一步步对方程两边做了相同操作，天平始终保持平衡。\n这就是解方程的核心：等式的两边可以同加、同减、同乘、同除同一个数，等式仍然成立。\n验算：将 x={1} 代回原式：{2}×{3}+{4} = {5} = {6} ✓', [ans, ans, _prob.coeff, ans, _prob.add, _prob.coeff * ans + _prob.add, _prob.rhs]);
     _fbVisible = true;
   }
 
@@ -128,35 +125,35 @@ class _Junior12BalanceEquationModelState
       coeff = coeff;
       constant -= 3;
       rhs -= 3;
-      opDesc = '两边 −3';
+      opDesc = expTr('两边 −3');
     } else if (op == '+3') {
       constant += 3;
       rhs += 3;
-      opDesc = '两边 +3';
+      opDesc = expTr('两边 +3');
     } else if (op == '/2') {
       if (coeff % 2 != 0 || constant % 2 != 0 || rhs % 2 != 0) {
         final messenger = ScaffoldMessenger.maybeOf(context);
         messenger?.showSnackBar(
-          const SnackBar(content: Text('这步无法整除，请选择其他操作')),
+          SnackBar(content: Text(expTr('这步无法整除，请选择其他操作'))),
         );
         return;
       }
       coeff = coeff ~/ 2;
       constant = constant ~/ 2;
       rhs = rhs ~/ 2;
-      opDesc = '两边 ÷2';
+      opDesc = expTr('两边 ÷2');
     } else if (op == '*2') {
       coeff *= 2;
       constant *= 2;
       rhs *= 2;
-      opDesc = '两边 ×2';
+      opDesc = expTr('两边 ×2');
     } else {
       final numVal = int.tryParse(op) ?? double.tryParse(op);
       if (numVal == null) return;
       final int n = numVal is int ? numVal : numVal.toInt();
       constant += n;
       rhs += n;
-      opDesc = '两边 ${n > 0 ? '+' : ''}$n';
+      opDesc = expTrf('两边 {0}{1}', [n > 0 ? '+' : '', n]);
     }
 
     setState(() {
@@ -183,7 +180,7 @@ class _Junior12BalanceEquationModelState
       _coeff = (_coeff / d).floor();
       _constant = (_constant / d).floor();
       _rhs = (_rhs / d).floor();
-      _addStep(_stateToString(), '两边÷$d');
+      _addStep(_stateToString(), expTrf('两边÷{0}', [d]));
       if (_coeff == 1 && _constant == 0) {
         _isSolved = true;
         _showFeedback();
@@ -207,10 +204,10 @@ class _Junior12BalanceEquationModelState
     final ops = <({String? op, String? action, String label})>[];
     if (_constant != 0) {
       final v = -_constant;
-      ops.add((op: '$v', action: null, label: '两边 ${v > 0 ? '+' : ''}$v'));
+      ops.add((op: '$v', action: null, label: expTrf('两边 {0}{1}', [v > 0 ? '+' : '', v])));
     }
     if (_coeff > 1) {
-      ops.add((op: null, action: 'div$_coeff', label: '两边 ÷$_coeff'));
+      ops.add((op: null, action: 'div$_coeff', label: expTrf('两边 ÷{0}', [_coeff])));
     }
     if (ops.length < 4) {
       const adds = [-5, -3, -2, 3, 5, 10];
@@ -219,7 +216,7 @@ class _Junior12BalanceEquationModelState
         if (a == 0 || a == _constant) continue;
         final opStr = '$a';
         if (!ops.any((o) => o.op == opStr)) {
-          ops.add((op: opStr, action: null, label: '两边 ${a > 0 ? '+' : ''}$a'));
+          ops.add((op: opStr, action: null, label: expTrf('两边 {0}{1}', [a > 0 ? '+' : '', a])));
         }
       }
     }
@@ -285,15 +282,15 @@ class _Junior12BalanceEquationModelState
                     height: 1.6,
                   ),
                   children: [
-                    const TextSpan(text: '在方程'),
+                    TextSpan(text: expTr('在方程')),
                     TextSpan(
-                      text: '两边同时进行操作',
+                      text: expTr('两边同时进行操作'),
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         color: AppColors.textPrimary,
                       ),
                     ),
-                    const TextSpan(text: '（保持天平平衡）：'),
+                    TextSpan(text: expTr('（保持天平平衡）：')),
                   ],
                 ),
               ),
@@ -321,9 +318,9 @@ class _Junior12BalanceEquationModelState
                         SizedBox(
                           width: width,
                           child: _OpButton(
-                            label: '两边÷$_coeff',
+                            label: expTrf('两边÷{0}', [_coeff]),
                             onTap: () {
-                              _operate('divCoeff', '两边÷$_coeff');
+                              _operate('divCoeff', expTrf('两边÷{0}', [_coeff]));
                               _operateDiv(_coeff);
                             },
                           ),
@@ -362,7 +359,7 @@ class _Junior12BalanceEquationModelState
                           SizedBox(
                             width: 20,
                             child: Text(
-                              i == 0 ? '起始' : '$i',
+                              i == 0 ? expTr('起始') : '$i',
                               style: TextStyle(
                                 fontSize: 11,
                                 color: Color(0xFFA8A69F),
@@ -433,8 +430,8 @@ class _Junior12BalanceEquationModelState
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: const Text(
-                  '新题目',
+                child: Text(
+                  expTr('新题目'),
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
               ),
@@ -452,8 +449,8 @@ class _Junior12BalanceEquationModelState
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: const Text(
-                  '重置',
+                child: Text(
+                  expTr('重置'),
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
               ),
@@ -594,7 +591,7 @@ class _BalancePainter extends CustomPainter {
     );
     _text(
       canvas,
-      '左边（未知数）',
+      expTr('左边（未知数）'),
       -armLen,
       panY + 38,
       color: _ink2,
@@ -636,7 +633,7 @@ class _BalancePainter extends CustomPainter {
     );
     _text(
       canvas,
-      '右边（已知数）',
+      expTr('右边（已知数）'),
       armLen,
       panY + 38,
       color: _ink2,
@@ -648,11 +645,11 @@ class _BalancePainter extends CustomPainter {
     final balanced =
         (coeff == 0 || coeff * 4 + constant - rhs == 0) || isSolved;
     final balanceText = balanced
-        ? '⚖️ 天平平衡'
+        ? expTr('⚖️ 天平平衡')
         : t < 0
-        ? '← 左边重'
+        ? expTr('← 左边重')
         : t > 0
-        ? '右边重 →'
+        ? expTr('右边重 →')
         : '⚖️';
     _text(
       canvas,

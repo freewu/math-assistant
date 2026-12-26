@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 披萨分数实验室（小学 · 分数 · 分解）。
 class Primary12PizzaFraction extends StatefulWidget {
@@ -14,20 +15,20 @@ class Primary12PizzaFraction extends StatefulWidget {
 }
 
 class _Primary12PizzaFractionState extends State<Primary12PizzaFraction> {
-  static const _chineseNums = [
-    '零',
-    '一',
-    '二',
-    '三',
-    '四',
-    '五',
-    '六',
-    '七',
-    '八',
-    '九',
-    '十',
-    '十一',
-    '十二',
+  static final _chineseNums = [
+    expTr('零'),
+    expTr('一'),
+    expTr('二'),
+    expTr('三'),
+    expTr('四'),
+    expTr('五'),
+    expTr('六'),
+    expTr('七'),
+    expTr('八'),
+    expTr('九'),
+    expTr('十'),
+    expTr('十一'),
+    expTr('十二'),
   ];
 
   int _den = 8;
@@ -37,7 +38,7 @@ class _Primary12PizzaFractionState extends State<Primary12PizzaFraction> {
   int _gcd(int a, int b) => b == 0 ? a : _gcd(b, a % b);
 
   String _toChineseFrac(int n, int d) =>
-      '${_chineseNums[d]}分之${_chineseNums[n]}';
+      expTrf('{0}分之{1}', [_chineseNums[d], _chineseNums[n]]);
 
   void _setDen(int v) {
     setState(() {
@@ -58,20 +59,18 @@ class _Primary12PizzaFractionState extends State<Primary12PizzaFraction> {
     final val = (_num / _den * 100).toStringAsFixed(1);
     final chinese = _toChineseFrac(_num, _den);
     if (_num == 0) {
-      return '你一块都没吃！这是 0/$_den = 0。';
+      return expTrf('你一块都没吃！这是 0/{0} = 0。', [_den]);
     }
     if (_num == _den) {
-      return '你把整个披萨都吃完了！$_num/$_den = 1（一整个）。';
+      return expTrf('你把整个披萨都吃完了！{0}/{1} = 1（一整个）。', [_num, _den]);
     }
     final buffer = StringBuffer(
-      '把披萨切成 $_den 块（这是分母），你吃了 $_num 块（这是分子）。\n'
-      '所以你吃了整个披萨的 $_num/$_den（$chinese），约等于 $val%。',
+      expTrf('把披萨切成 {0} 块（这是分母），你吃了 {1} 块（这是分子）。\n所以你吃了整个披萨的 {2}/{3}（{4}），约等于 {5}%。', [_den, _num, _num, _den, chinese, val]),
     );
     final g = _gcd(_num, _den);
     if (g > 1) {
       buffer.write(
-        '\n注意：$_num/$_den 可以化简为 ${_num ~/ g}/${_den ~/ g}'
-        '（除以公因数 $g）。',
+        expTrf('\n注意：{0}/{1} 可以化简为 {2}/{3}（除以公因数 {4}）。', [_num, _den, _num ~/ g, _den ~/ g, g]),
       );
     }
     return buffer.toString();
@@ -87,7 +86,7 @@ class _Primary12PizzaFractionState extends State<Primary12PizzaFraction> {
           child: Column(
             children: [
               _PizzaSlider(
-                label: '切成几块（分母）',
+                label: expTr('切成几块（分母）'),
                 value: _den,
                 min: 2,
                 max: 12,
@@ -96,7 +95,7 @@ class _Primary12PizzaFractionState extends State<Primary12PizzaFraction> {
               ),
               const SizedBox(height: 8),
               _PizzaSlider(
-                label: '你吃几块（分子）',
+                label: expTr('你吃几块（分子）'),
                 value: _num,
                 min: 0,
                 max: _den,
@@ -155,14 +154,10 @@ class _Primary12PizzaFractionState extends State<Primary12PizzaFraction> {
         ExperimentFeedbackCard(text: _feedback),
         if (showInsight) ...[
           const SizedBox(height: 12),
-          const ExperimentFeedbackCard(
+          ExperimentFeedbackCard(
             insight: true,
             text:
-                '🔍 发现了吗？\n'
-                '• 分母越大，每块越小（切得越细）\n'
-                '• 分子越大，吃的越多\n'
-                '• 分数 = 几份中取几份，分母告诉你"总共分成几份"，'
-                '分子告诉你"取了几份"',
+                expTr('🔍 发现了吗？\n• 分母越大，每块越小（切得越细）\n• 分子越大，吃的越多\n• 分数 = 几份中取几份，分母告诉你"总共分成几份"，分子告诉你"取了几份"'),
           ),
         ],
       ],
@@ -302,7 +297,7 @@ class _PizzaPainter extends CustomPainter {
       final lr = r * 0.65;
       _text(
         canvas,
-        '吃',
+        expTr('吃'),
         cx + lr * math.cos(a),
         cy + lr * math.sin(a),
         color: Colors.white,
@@ -320,7 +315,7 @@ class _PizzaPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '吃 $num 块',
+      expTrf('吃 {0} 块', [num]),
       legendX + 12,
       20,
       color: AppColors.textSecondary,
@@ -330,7 +325,7 @@ class _PizzaPainter extends CustomPainter {
     canvas.drawCircle(Offset(legendX, 40), 8, Paint()..color = _pieceLeft);
     _text(
       canvas,
-      '剩 ${den - num} 块',
+      expTrf('剩 {0} 块', [den - num]),
       legendX + 12,
       40,
       color: AppColors.textSecondary,

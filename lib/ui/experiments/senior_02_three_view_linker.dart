@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 三视图联动器（高中 · 立体几何 · 变换）。
 class Senior02ThreeViewLinker extends StatefulWidget {
@@ -107,43 +108,43 @@ final Map<String, _ShapeDef> _shapes = () {
     'cube': _ShapeDef(
       verts: cubeVerts,
       edges: boxEdges,
-      desc: '正方体：六个面都是正方形，三视图都是正方形。',
+      desc: expTr('正方体：六个面都是正方形，三视图都是正方形。'),
     ),
     'rect': _ShapeDef(
       verts: rectVerts,
       edges: boxEdges,
-      desc: '长方体：三视图分别是不同尺寸的矩形，反映三个方向的尺寸。',
+      desc: expTr('长方体：三视图分别是不同尺寸的矩形，反映三个方向的尺寸。'),
     ),
     'prism': _ShapeDef(
       verts: prismVerts,
       edges: prismEdges,
-      desc: '三棱柱：正视图是矩形，侧视图是矩形，俯视图是三角形。',
+      desc: expTr('三棱柱：正视图是矩形，侧视图是矩形，俯视图是三角形。'),
     ),
     'pyramid': _ShapeDef(
       verts: pyramidVerts,
       edges: pyramidEdges,
-      desc: '四棱锥：正视图是三角形，侧视图是三角形，俯视图是带对角线的正方形。',
+      desc: expTr('四棱锥：正视图是三角形，侧视图是三角形，俯视图是带对角线的正方形。'),
     ),
-    'cylinder': const _ShapeDef(
+    'cylinder': _ShapeDef(
       verts: null,
       edges: null,
-      desc: '圆柱：正视图和侧视图是矩形，俯视图是圆形。',
+      desc: expTr('圆柱：正视图和侧视图是矩形，俯视图是圆形。'),
     ),
-    'cone': const _ShapeDef(
+    'cone': _ShapeDef(
       verts: null,
       edges: null,
-      desc: '圆锥：正视图和侧视图是三角形，俯视图是带圆心的圆。',
+      desc: expTr('圆锥：正视图和侧视图是三角形，俯视图是带圆心的圆。'),
     ),
   };
 }();
 
-const _shapeButtons = <(String, String)>[
-  ('cube', '正方体'),
-  ('rect', '长方体'),
-  ('prism', '三棱柱'),
-  ('pyramid', '四棱锥'),
-  ('cylinder', '圆柱'),
-  ('cone', '圆锥'),
+final _shapeButtons = <(String, String)>[
+  ('cube', expTr('正方体')),
+  ('rect', expTr('长方体')),
+  ('prism', expTr('三棱柱')),
+  ('pyramid', expTr('四棱锥')),
+  ('cylinder', expTr('圆柱')),
+  ('cone', expTr('圆锥')),
 ];
 
 class _Senior02ThreeViewLinkerState extends State<Senior02ThreeViewLinker> {
@@ -283,8 +284,8 @@ class _Senior02ThreeViewLinkerState extends State<Senior02ThreeViewLinker> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    '拖动旋转',
+                  Text(
+                    expTr('拖动旋转'),
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 11, color: _ink2),
                   ),
@@ -292,16 +293,16 @@ class _Senior02ThreeViewLinkerState extends State<Senior02ThreeViewLinker> {
               ),
             ),
             const SizedBox(width: 8),
-            Expanded(child: _viewCell('正视图（从正面看）', _ViewKind.front)),
+            Expanded(child: _viewCell(expTr('正视图（从正面看）'), _ViewKind.front)),
           ],
         ),
         const SizedBox(height: 10),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(child: _viewCell('侧视图（从右侧看）', _ViewKind.side)),
+            Expanded(child: _viewCell(expTr('侧视图（从右侧看）'), _ViewKind.side)),
             const SizedBox(width: 8),
-            Expanded(child: _viewCell('俯视图（从上方看）', _ViewKind.top)),
+            Expanded(child: _viewCell(expTr('俯视图（从上方看）'), _ViewKind.top)),
           ],
         ),
         const SizedBox(height: 10),
@@ -328,12 +329,12 @@ class _Senior02ThreeViewLinkerState extends State<Senior02ThreeViewLinker> {
                             color: Color(0xFF1A1814),
                           ),
                           children: [
-                            _bold('三视图'),
-                            const TextSpan(
-                              text: '：正视图（从正面沿y轴方向投影）、侧视图（从右侧沿x轴方向投影）、俯视图（从上方沿z轴方向投影）。\n',
+                            _bold(expTr('三视图')),
+                            TextSpan(
+                              text: expTr('：正视图（从正面沿y轴方向投影）、侧视图（从右侧沿x轴方向投影）、俯视图（从上方沿z轴方向投影）。\n'),
                             ),
                             TextSpan(text: '${def.desc}\n'),
-                            const TextSpan(text: '拖动3D图形旋转，三视图会实时更新以帮助理解投影关系。'),
+                            TextSpan(text: expTr('拖动3D图形旋转，三视图会实时更新以帮助理解投影关系。')),
                           ],
                         ),
                       ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 绝对值距离模型（初中 · 数轴与绝对值 · 变换）。
 class Junior21AbsoluteValueDistance extends StatefulWidget {
@@ -20,10 +21,10 @@ class _Junior21AbsoluteValueDistanceState
   static const _teal = Color(0xFF0F6E56);
   static const _amber = Color(0xFF854F0B);
 
-  static const _modeLabels = [
-    ('one', '|x| 单点'),
-    ('two', '|x-a| 两点距离'),
-    ('sum', '|x-a|+|x-b| 到两点距离和'),
+  static final _modeLabels = [
+    ('one', expTr('|x| 单点')),
+    ('two', expTr('|x-a| 两点距离')),
+    ('sum', expTr('|x-a|+|x-b| 到两点距离和')),
   ];
 
   String _mode = 'one';
@@ -140,11 +141,11 @@ class _Junior21AbsoluteValueDistanceState
             TextSpan(text: '（${_x >= 0 ? '正方向，原点右侧' : '负方向，原点左侧'}）。\n'),
             const TextSpan(text: '|x| = '),
             _bold(_f1(_x.abs())),
-            const TextSpan(text: '，这是点 x 到原点 0 的'),
-            _bold('距离'),
+            TextSpan(text: expTr('，这是点 x 到原点 0 的')),
+            _bold(expTr('距离')),
             const TextSpan(text: '。\n'),
-            _bold('绝对值去掉了方向信息，只保留距离大小。'),
-            const TextSpan(text: ' 无论 x 正负，|x| ≥ 0。'),
+            _bold(expTr('绝对值去掉了方向信息，只保留距离大小。')),
+            TextSpan(text: expTr(' 无论 x 正负，|x| ≥ 0。')),
           ],
         ),
       );
@@ -163,8 +164,8 @@ class _Junior21AbsoluteValueDistanceState
             TextSpan(text: '|x − a| = |${_f1(_x)} − ${_f1(_a)}| = '),
             _bold(_f1(dist)),
             const TextSpan(text: '。\n'),
-            _bold('|x − a| 表示数轴上 x 和 a 两点之间的距离。'),
-            const TextSpan(text: ' 它等于两数之差的绝对值，与谁减谁无关。'),
+            _bold(expTr('|x − a| 表示数轴上 x 和 a 两点之间的距离。')),
+            TextSpan(text: expTr(' 它等于两数之差的绝对值，与谁减谁无关。')),
           ],
         ),
       );
@@ -181,15 +182,15 @@ class _Junior21AbsoluteValueDistanceState
           TextSpan(text: '|x−a| + |x−b| = ${_f1(da)} + ${_f1(db)} = '),
           _bold(_f1(sum)),
           const TextSpan(text: '。\n'),
-          const TextSpan(text: '当 x 在 a 和 b '),
-          _bold('之间'),
-          const TextSpan(text: '时，两距离之和取得最小值 = |a−b| = '),
+          TextSpan(text: expTr('当 x 在 a 和 b ')),
+          _bold(expTr('之间')),
+          TextSpan(text: expTr('时，两距离之和取得最小值 = |a−b| = ')),
           _bold(_f1(minSum)),
           const TextSpan(text: '。\n'),
           if (isMin)
-            _bold('此时 x 在 a 和 b 之间，距离和已最小！✓')
+            _bold(expTr('此时 x 在 a 和 b 之间，距离和已最小！✓'))
           else
-            TextSpan(text: '把 x 拖到 a(${_f1(_a)}) 和 b(${_f1(_b)}) 之间，看看最小值。'),
+            TextSpan(text: expTrf('把 x 拖到 a({0}) 和 b({1}) 之间，看看最小值。', [_f1(_a), _f1(_b)])),
         ],
       ),
     );
@@ -209,15 +210,15 @@ class _Junior21AbsoluteValueDistanceState
       case 'two':
         exprLabel = '|x−a|';
         exprValue = _f1(da);
-        noteValue = 'x到a的距离';
+        noteValue = expTr('x到a的距离');
       case 'sum':
         exprLabel = '|x-a|+|x-b|';
         exprValue = _f1(sum);
-        noteValue = '最小值${_f1(minSum)}';
+        noteValue = expTrf('最小值{0}', [_f1(minSum)]);
       default:
         exprLabel = '|x|';
         exprValue = _f1(_x.abs());
-        noteValue = '到原点距离';
+        noteValue = expTr('到原点距离');
     }
 
     return ExperimentLayout(
@@ -276,7 +277,7 @@ class _Junior21AbsoluteValueDistanceState
             const SizedBox(width: 8),
             Expanded(
               child: _statBox(
-                label: '含义',
+                label: expTr('含义'),
                 value: noteValue,
                 color: _amber,
                 fontSize: 13,
@@ -436,7 +437,7 @@ class _AbsoluteValuePainter extends CustomPainter {
       canvas.drawCircle(Offset(p0, axY), 5, Paint()..color = _teal);
       _text(
         canvas,
-        '原点',
+        expTr('原点'),
         p0,
         axY + 12,
         color: _teal,

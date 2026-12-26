@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 二次函数参数实验室（初中 · 二次函数 · 变换）。
 class Junior05QuadraticParameterLab extends StatefulWidget {
@@ -86,18 +87,17 @@ class _Junior05QuadraticParameterLabState
     final delta = _b * _b - 4 * _a * _c;
 
     final openDir = _a > 0
-        ? '向上 (a>0)'
+        ? expTr('向上 (a>0)')
         : _a < 0
-        ? '向下 (a<0)'
-        : '直线(a=0)';
-    final axisVal = _a != 0 ? 'x = ${_num(_round2(axisX))}' : '无';
+        ? expTr('向下 (a<0)')
+        : expTr('直线(a=0)');
+    final axisVal = _a != 0 ? 'x = ${_num(_round2(axisX))}' : expTr('无');
     final vertexVal = _a != 0
         ? '(${_num(_round2(axisX))}, ${_num(_round2(vertY))})'
-        : '无';
+        : expTr('无');
     final yIntercept = _num(_c);
     final deltaVal =
-        '${_num(_round2(delta))} '
-        '(${delta > 0
+        '${_num(_round2(delta))} ''(${delta > 0
             ? '2个根'
             : delta == 0
             ? '1个根'
@@ -105,24 +105,24 @@ class _Junior05QuadraticParameterLabState
 
     final msgs = <String>[];
     if (_a > 0) {
-      msgs.add('a=${_num(_a)}>0：抛物线开口向上，有最小值');
+      msgs.add(expTrf('a={0}>0：抛物线开口向上，有最小值', [_num(_a)]));
     } else if (_a < 0) {
-      msgs.add('a=${_num(_a)}<0：抛物线开口向下，有最大值');
+      msgs.add(expTrf('a={0}<0：抛物线开口向下，有最大值', [_num(_a)]));
     }
     if (_a.abs() > 1) {
-      msgs.add('|a|=${_num(_a.abs())}>1：开口变窄');
+      msgs.add(expTrf('|a|={0}>1：开口变窄', [_num(_a.abs())]));
     } else if (_a.abs() < 1 && _a != 0) {
-      msgs.add('|a|=${_num(_a.abs())}<1：开口变宽');
+      msgs.add(expTrf('|a|={0}<1：开口变宽', [_num(_a.abs())]));
     }
     if (_b != 0 && _a != 0) {
-      msgs.add('b=${_num(_b)}≠0：对称轴 x=${_num(_round2(axisX))}（不在y轴上）');
+      msgs.add(expTrf('b={0}≠0：对称轴 x={1}（不在y轴上）', [_num(_b), _num(_round2(axisX))]));
     }
     if (_c != 0) {
-      msgs.add('c=${_num(_c)}：图像在y轴的截距为${_num(_c)}');
+      msgs.add(expTrf('c={0}：图像在y轴的截距为{1}', [_num(_c), _num(_c)]));
     }
     final fb = msgs.isNotEmpty
-        ? '${msgs.join('；')}。\n三个参数相互配合，完全决定了抛物线的形状和位置。'
-        : '调整参数观察抛物线变化。';
+        ? expTrf('{0}。\n三个参数相互配合，完全决定了抛物线的形状和位置。', [msgs.join('；')])
+        : expTr('调整参数观察抛物线变化。');
 
     return ExperimentLayout(
       children: [
@@ -144,7 +144,7 @@ class _Junior05QuadraticParameterLabState
           child: Column(
             children: [
               _ParamBlock(
-                label: 'a（开口与宽窄）',
+                label: expTr('a（开口与宽窄）'),
                 value: _a.toStringAsFixed(1),
                 accent: _blue,
                 sliderValue: _a,
@@ -154,7 +154,7 @@ class _Junior05QuadraticParameterLabState
                 onChanged: (v) => setState(() => _a = _round1(v)),
               ),
               _ParamBlock(
-                label: 'b（对称轴位置）',
+                label: expTr('b（对称轴位置）'),
                 value: _b.toStringAsFixed(1),
                 accent: _teal,
                 sliderValue: _b,
@@ -164,7 +164,7 @@ class _Junior05QuadraticParameterLabState
                 onChanged: (v) => setState(() => _b = _round1(v)),
               ),
               _ParamBlock(
-                label: 'c（y轴截距）',
+                label: expTr('c（y轴截距）'),
                 value: _c.toStringAsFixed(1),
                 accent: _amber,
                 sliderValue: _c,
@@ -182,7 +182,7 @@ class _Junior05QuadraticParameterLabState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '关键性质',
+                expTr('关键性质'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -190,18 +190,18 @@ class _Junior05QuadraticParameterLabState
                 ),
               ),
               const SizedBox(height: 8),
-              _InfoRow(label: '开口方向', value: openDir),
-              _InfoRow(label: '对称轴', value: axisVal),
-              _InfoRow(label: '顶点', value: vertexVal),
-              _InfoRow(label: 'y轴截距', value: yIntercept),
-              _InfoRow(label: '判别式Δ', value: deltaVal),
+              _InfoRow(label: expTr('开口方向'), value: openDir),
+              _InfoRow(label: expTr('对称轴'), value: axisVal),
+              _InfoRow(label: expTr('顶点'), value: vertexVal),
+              _InfoRow(label: expTr('y轴截距'), value: yIntercept),
+              _InfoRow(label: expTr('判别式Δ'), value: deltaVal),
             ],
           ),
         ),
         const SizedBox(height: 12),
         SizedBox(
           width: double.infinity,
-          child: FilledButton(onPressed: _resetParams, child: const Text('重置')),
+          child: FilledButton(onPressed: _resetParams, child: Text(expTr('重置'))),
         ),
         const SizedBox(height: 12),
         ExperimentPanel(
@@ -513,8 +513,7 @@ class _QuadraticPainter extends CustomPainter {
 
     _text(
       canvas,
-      'a=${a > 0 ? '+' : _num(a)}${_num(a)}: '
-      '${a > 0 ? '开口向上' : '开口向下'}',
+      'a=${a > 0 ? '+' : _num(a)}${_num(a)}: ''${a > 0 ? '开口向上' : '开口向下'}',
       w - 8,
       8,
       color: _blue.withValues(alpha: 0.6),

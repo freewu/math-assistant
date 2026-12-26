@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 乘法数组实验室（小学 · 乘法 · 比较）。
 ///
@@ -95,16 +96,14 @@ class _Primary01MultiplicationArrayState
   String get _feedbackText {
     final total = _rows * _cols;
     if (_rotated) {
-      return '旋转后变成了 $_cols 行 × $_rows 列，但总数还是 $total 个。\n'
-          '原来 $_rows × $_cols = $_cols × $_rows = $total！';
+      return expTrf('旋转后变成了 {0} 行 × {1} 列，但总数还是 {2} 个。\n原来 {3} × {4} = {5} × {6} = {7}！', [_cols, _rows, total, _rows, _cols, _cols, _rows, total]);
     }
-    return '转回来：$_rows 行 × $_cols 列 = $total，和旋转后一样！';
+    return expTrf('转回来：{0} 行 × {1} 列 = {2}，和旋转后一样！', [_rows, _cols, total]);
   }
 
   String get _insightText {
     final total = _rows * _cols;
-    return '🔍 你发现了乘法交换律：$_rows×$_cols = $_cols×$_rows = $total\n'
-        '无论怎么旋转点阵，点的总数永远不变。改变行列数再试试！';
+    return expTrf('🔍 你发现了乘法交换律：{0}×{1} = {2}×{3} = {4}\n无论怎么旋转点阵，点的总数永远不变。改变行列数再试试！', [_rows, _cols, _cols, _rows, total]);
   }
 
   @override
@@ -116,7 +115,7 @@ class _Primary01MultiplicationArrayState
             children: [
               Expanded(
                 child: ExperimentSliderField(
-                  label: '行数（几行）',
+                  label: expTr('行数（几行）'),
                   value: _rows,
                   min: 1,
                   max: 9,
@@ -126,7 +125,7 @@ class _Primary01MultiplicationArrayState
               const SizedBox(width: 18),
               Expanded(
                 child: ExperimentSliderField(
-                  label: '列数（每行几个）',
+                  label: expTr('列数（每行几个）'),
                   value: _cols,
                   min: 1,
                   max: 9,
@@ -154,7 +153,7 @@ class _Primary01MultiplicationArrayState
                 ),
               ),
               Text(
-                '（$_rows行，每行$_cols个）',
+                expTrf('（{0}行，每行{1}个）', [_rows, _cols]),
                 style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
             ],
@@ -193,14 +192,14 @@ class _Primary01MultiplicationArrayState
             Expanded(
               child: FilledButton(
                 onPressed: _toggleRotate,
-                child: const Text('↻ 旋转点阵（验证交换律）'),
+                child: Text(expTr('↻ 旋转点阵（验证交换律）')),
               ),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: OutlinedButton(
                 onPressed: _resetView,
-                child: const Text('重置'),
+                child: Text(expTr('重置')),
               ),
             ),
           ],
@@ -273,7 +272,7 @@ class _DotArrayPainter extends CustomPainter {
     if (t < 0.5) {
       _paintText(
         canvas,
-        '← $cols 列 →',
+        expTrf('← {0} 列 →', [cols]),
         Offset(cx, 8),
         color: AppColors.textSecondary,
         fontSize: 13,
@@ -284,7 +283,7 @@ class _DotArrayPainter extends CustomPainter {
       canvas.rotate(-math.pi / 2);
       _paintText(
         canvas,
-        '↑$rows行↓',
+        expTrf('↑{0}行↓', [rows]),
         Offset.zero,
         color: AppColors.textSecondary,
         fontSize: 13,
@@ -295,7 +294,7 @@ class _DotArrayPainter extends CustomPainter {
 
     _paintText(
       canvas,
-      '共 ${rows * cols} 个',
+      expTrf('共 {0} 个', [rows * cols]),
       Offset(size.width - 18, size.height - 22),
       color: AppColors.primary,
       fontSize: 15,

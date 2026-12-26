@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 平行线与角关系（初中 · 平行线 · 比较）。
 class Junior15ParallelLinesAngles extends StatefulWidget {
@@ -22,7 +23,7 @@ class _Junior15ParallelLinesAnglesState
   static const _purple = Color(0xFF7B3F9E);
 
   static const _modeColors = [_blue, _teal, _amber, _purple];
-  static const _modeLabels = ['同位角（相等）', '内错角（相等）', '同旁内角（互补）', '对顶角（相等）'];
+  static final _modeLabels = [expTr('同位角（相等）'), expTr('内错角（相等）'), expTr('同旁内角（互补）'), expTr('对顶角（相等）')];
 
   int _mode = 0;
   int _theta = 45;
@@ -39,50 +40,50 @@ class _Junior15ParallelLinesAnglesState
     if (_mode == 0) {
       spans.addAll([
         TextSpan(
-          text: '同位角',
+          text: expTr('同位角'),
           style: TextStyle(fontWeight: FontWeight.w700, color: color),
         ),
-        const TextSpan(text: '：在同一侧，上下对应位置的角。两平行线被截，同位角'),
-        _bold('相等'),
-        const TextSpan(text: '。当前角度：'),
+        TextSpan(text: expTr('：在同一侧，上下对应位置的角。两平行线被截，同位角')),
+        _bold(expTr('相等')),
+        TextSpan(text: expTr('。当前角度：')),
         _bold('$_theta°'),
-        const TextSpan(text: '。\n记忆方法：看起来像"F"形或"Z"形中相同位置的角。'),
+        TextSpan(text: expTr('。\n记忆方法：看起来像"F"形或"Z"形中相同位置的角。')),
       ]);
     } else if (_mode == 1) {
       spans.addAll([
         TextSpan(
-          text: '内错角',
+          text: expTr('内错角'),
           style: TextStyle(fontWeight: FontWeight.w700, color: color),
         ),
-        const TextSpan(text: '：在两平行线之间，截线两侧的角。两平行线被截，内错角'),
-        _bold('相等'),
-        const TextSpan(text: '。当前角度：'),
+        TextSpan(text: expTr('：在两平行线之间，截线两侧的角。两平行线被截，内错角')),
+        _bold(expTr('相等')),
+        TextSpan(text: expTr('。当前角度：')),
         _bold('$_theta°'),
-        const TextSpan(text: '。\n记忆方法：像"Z"字形中的两个角。'),
+        TextSpan(text: expTr('。\n记忆方法：像"Z"字形中的两个角。')),
       ]);
     } else if (_mode == 2) {
       spans.addAll([
         TextSpan(
-          text: '同旁内角',
+          text: expTr('同旁内角'),
           style: TextStyle(fontWeight: FontWeight.w700, color: color),
         ),
-        const TextSpan(text: '：在两平行线之间，截线同一侧的角。两平行线被截，同旁内角'),
-        _bold('互补'),
-        const TextSpan(text: '（相加 = 180°）。当前两角：'),
+        TextSpan(text: expTr('：在两平行线之间，截线同一侧的角。两平行线被截，同旁内角')),
+        _bold(expTr('互补')),
+        TextSpan(text: expTr('（相加 = 180°）。当前两角：')),
         _bold('$_theta° + ${180 - _theta}° = 180°'),
         const TextSpan(text: '。'),
       ]);
     } else {
       spans.addAll([
         TextSpan(
-          text: '对顶角',
+          text: expTr('对顶角'),
           style: TextStyle(fontWeight: FontWeight.w700, color: color),
         ),
-        const TextSpan(text: '：两直线相交时，对面的角（不需要平行线）。对顶角'),
-        _bold('恒相等'),
-        const TextSpan(text: '。当前角度：'),
+        TextSpan(text: expTr('：两直线相交时，对面的角（不需要平行线）。对顶角')),
+        _bold(expTr('恒相等')),
+        TextSpan(text: expTr('。当前角度：')),
         _bold('$_theta°'),
-        const TextSpan(text: '。\n对顶角是任意两直线相交时都成立的关系，与平行线无关。'),
+        TextSpan(text: expTr('。\n对顶角是任意两直线相交时都成立的关系，与平行线无关。')),
       ]);
     }
     return Text.rich(
@@ -99,7 +100,7 @@ class _Junior15ParallelLinesAnglesState
 
   @override
   Widget build(BuildContext context) {
-    final gapLabel = _gap < 80 ? '小' : (_gap < 120 ? '中等' : '大');
+    final gapLabel = _gap < 80 ? expTr('小') : (_gap < 120 ? expTr('中等') : expTr('大'));
     return ExperimentLayout(
       children: [
         Wrap(
@@ -158,7 +159,7 @@ class _Junior15ParallelLinesAnglesState
             builder: (context, constraints) {
               final oneCol = constraints.maxWidth <= 470;
               final thetaBlock = _SliderBlock(
-                label: '截线角度 θ',
+                label: expTr('截线角度 θ'),
                 value: '$_theta°',
                 valueColor: _blue,
                 slider: Slider(
@@ -171,7 +172,7 @@ class _Junior15ParallelLinesAnglesState
                 ),
               );
               final gapBlock = _SliderBlock(
-                label: '平行线间距',
+                label: expTr('平行线间距'),
                 value: gapLabel,
                 valueColor: _teal,
                 slider: Slider(

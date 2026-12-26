@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 有理数数轴实验室（初中 · 有理数 · 比较）。
 class Junior18RationalNumberLine extends StatefulWidget {
@@ -19,11 +20,11 @@ class _Junior18RationalNumberLineState
   static const _blue = Color(0xFF2A5C8F);
   static const _teal = Color(0xFF0F6E56);
   static const _amber = Color(0xFF854F0B);
-  static const _modeLabels = [
-    ('mark', '标注点'),
-    ('abs', '绝对值'),
-    ('opposite', '相反数'),
-    ('compare', '比较大小'),
+  static final _modeLabels = [
+    ('mark', expTr('标注点')),
+    ('abs', expTr('绝对值')),
+    ('opposite', expTr('相反数')),
+    ('compare', expTr('比较大小')),
   ];
 
   final TextEditingController _inputCtrl = TextEditingController();
@@ -46,7 +47,7 @@ class _Junior18RationalNumberLineState
     final v = double.tryParse(_inputCtrl.text.trim());
     if (v == null || v < -8 || v > 8) {
       ScaffoldMessenger.maybeOf(context)
-          ?.showSnackBar(const SnackBar(content: Text('请输入 -8 到 8 之间的数')));
+          ?.showSnackBar(SnackBar(content: Text(expTr('请输入 -8 到 8 之间的数'))));
       return;
     }
     setState(() {
@@ -81,11 +82,11 @@ class _Junior18RationalNumberLineState
             color: Color(0xFF1A1814),
           ),
           children: [
-            const TextSpan(text: '在数轴上，'),
-            _bold('正数'),
-            const TextSpan(text: '在0的右边，'),
-            _bold('负数'),
-            const TextSpan(text: '在0的左边。数越大，位置越靠右。'),
+            TextSpan(text: expTr('在数轴上，')),
+            _bold(expTr('正数')),
+            TextSpan(text: expTr('在0的右边，')),
+            _bold(expTr('负数')),
+            TextSpan(text: expTr('在0的左边。数越大，位置越靠右。')),
           ],
         ),
       );
@@ -96,17 +97,17 @@ class _Junior18RationalNumberLineState
     final List<InlineSpan> spans;
     if (_mode == 'abs') {
       spans = [
-        _bold('绝对值'),
-        TextSpan(text: '是点到原点0的距离。${_fmt(p)}到0的距离 = |${_fmt(p)}| = '),
+        _bold(expTr('绝对值')),
+        TextSpan(text: expTrf('是点到原点0的距离。{0}到0的距离 = |{1}| = ', [_fmt(p), _fmt(p)])),
         _bold(_fmt(absVal)),
-        const TextSpan(text: '，与符号无关。'),
+        TextSpan(text: expTr('，与符号无关。')),
       ];
     } else if (_mode == 'opposite') {
       spans = [
-        _bold('相反数'),
-        TextSpan(text: '是关于原点对称的点。${_fmt(p)}的相反数是 '),
+        _bold(expTr('相反数')),
+        TextSpan(text: expTrf('是关于原点对称的点。{0}的相反数是 ', [_fmt(p)])),
         _bold(_fmt(neg)),
-        const TextSpan(text: '，它们到0的距离相同，方向相反。'),
+        TextSpan(text: expTr('，它们到0的距离相同，方向相反。')),
       ];
     } else if (_mode == 'compare' && _points.length >= 2) {
       final sorted = [..._points]..sort();
@@ -117,16 +118,16 @@ class _Junior18RationalNumberLineState
           .map(_fmt)
           .join(', ');
       spans = [
-        const TextSpan(text: '在数轴上，越靠右的数越大。排序：'),
+        TextSpan(text: expTr('在数轴上，越靠右的数越大。排序：')),
         _bold(sorted.map(_fmt).join(' < ')),
-        TextSpan(text: '。负数之间，绝对值越大的反而越小（$negDesc从大到小）。'),
+        TextSpan(text: expTrf('。负数之间，绝对值越大的反而越小（{0}从大到小）。', [negDesc])),
       ];
     } else {
-      final posText = p > 0 ? '0的右边（正数）' : (p < 0 ? '0的左边（负数）' : '原点0处');
+      final posText = p > 0 ? expTr('0的右边（正数）') : (p < 0 ? expTr('0的左边（负数）') : expTr('原点0处'));
       spans = [
-        TextSpan(text: '${_fmt(p)} 在数轴上 '),
+        TextSpan(text: expTrf('{0} 在数轴上 ', [_fmt(p)])),
         _bold(posText),
-        TextSpan(text: '，|${_fmt(p)}| = ${_fmt(absVal)}，相反数 = ${_fmt(neg)}。'),
+        TextSpan(text: expTrf('，|{0}| = {1}，相反数 = {2}。', [_fmt(p), _fmt(absVal), _fmt(neg)])),
       ];
     }
     return Text.rich(
@@ -204,7 +205,7 @@ class _Junior18RationalNumberLineState
         (prefix: '|${_fmt(p)}| = ', value: _fmt(p.abs())),
     ];
     final oppRows = [
-      for (final p in _points) (prefix: '${_fmt(p)}的相反数 = ', value: _fmt(-p)),
+      for (final p in _points) (prefix: expTrf('{0}的相反数 = ', [_fmt(p)]), value: _fmt(-p)),
     ];
 
     return ExperimentLayout(
@@ -253,7 +254,7 @@ class _Junior18RationalNumberLineState
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
-                '模式：',
+                expTr('模式：'),
                 style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
               for (final m in _modeLabels)
@@ -305,7 +306,7 @@ class _Junior18RationalNumberLineState
                     fontFeatures: [FontFeature.tabularFigures()],
                   ),
                   decoration: InputDecoration(
-                    hintText: '输入数字，如 -3.5',
+                    hintText: expTr('输入数字，如 -3.5'),
                     hintStyle: TextStyle(
                       fontSize: 14,
                       color: const Color(0xFFA8A69F),
@@ -340,8 +341,8 @@ class _Junior18RationalNumberLineState
                   color: _blue,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Text(
-                  '添加到数轴',
+                child: Text(
+                  expTr('添加到数轴'),
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -356,10 +357,10 @@ class _Junior18RationalNumberLineState
         ExperimentPanel(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: _points.isEmpty
-              ? const Align(
+              ? Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    '点击数轴或输入数字添加点…',
+                    expTr('点击数轴或输入数字添加点…'),
                     style: TextStyle(fontSize: 13, color: Color(0xFFA8A69F)),
                   ),
                 )
@@ -419,9 +420,9 @@ class _Junior18RationalNumberLineState
               if (constraints.maxWidth <= 500) {
                 return Column(
                   children: [
-                    _infoCard(title: '绝对值（到原点距离）', rows: absRows),
+                    _infoCard(title: expTr('绝对值（到原点距离）'), rows: absRows),
                     const SizedBox(height: 10),
-                    _infoCard(title: '相反数（关于0对称）', rows: oppRows),
+                    _infoCard(title: expTr('相反数（关于0对称）'), rows: oppRows),
                   ],
                 );
               }
@@ -429,11 +430,11 @@ class _Junior18RationalNumberLineState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: _infoCard(title: '绝对值（到原点距离）', rows: absRows),
+                    child: _infoCard(title: expTr('绝对值（到原点距离）'), rows: absRows),
                   ),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: _infoCard(title: '相反数（关于0对称）', rows: oppRows),
+                    child: _infoCard(title: expTr('相反数（关于0对称）'), rows: oppRows),
                   ),
                 ],
               );
@@ -571,7 +572,7 @@ class _NumberLinePainter extends CustomPainter {
         );
         _text(
           canvas,
-          '对称中心 0',
+          expTr('对称中心 0'),
           (px + opx) / 2,
           axisY - 22,
           color: _teal,
@@ -630,7 +631,7 @@ class _NumberLinePainter extends CustomPainter {
       final sorted = [...points]..sort();
       _text(
         canvas,
-        '从小到大：${sorted.map(_fmt).join(' < ')}',
+        expTrf('从小到大：{0}', [sorted.map(_fmt).join(' < ')]),
         w / 2,
         axisY + 24,
         color: _ink2,

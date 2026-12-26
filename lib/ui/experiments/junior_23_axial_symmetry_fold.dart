@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 轴对称折叠（初中 · 轴对称 · 变换）。
 class Junior23AxialSymmetryFold extends StatefulWidget {
@@ -52,7 +53,7 @@ class _Junior23AxialSymmetryFoldState extends State<Junior23AxialSymmetryFold> {
   static const _blue = Color(0xFF2A5C8F);
   static const _teal = Color(0xFF0F6E56);
   static const _amber = Color(0xFF854F0B);
-  static const _shapeLabels = ['三角形', '字母 F', '五角星'];
+  static final _shapeLabels = [expTr('三角形'), expTr('字母 F'), expTr('五角星')];
 
   int _shapeIdx = 0;
   int _axDeg = 0;
@@ -65,7 +66,7 @@ class _Junior23AxialSymmetryFoldState extends State<Junior23AxialSymmetryFold> {
   }
 
   String _axPosLabel() {
-    if (_axOffset == 0) return '中心';
+    if (_axOffset == 0) return expTr('中心');
     if (_axOffset > 0) return '+${_jsNum(_axOffset)}';
     return _jsNum(_axOffset);
   }
@@ -162,15 +163,15 @@ class _Junior23AxialSymmetryFoldState extends State<Junior23AxialSymmetryFold> {
         Row(
           children: [
             Expanded(
-              child: _statBox(label: '对称轴角度', value: '$_axDeg°', color: _blue),
+              child: _statBox(label: expTr('对称轴角度'), value: '$_axDeg°', color: _blue),
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: _statBox(label: '对应点到轴距离', value: '相等', color: _teal),
+              child: _statBox(label: expTr('对应点到轴距离'), value: expTr('相等'), color: _teal),
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: _statBox(label: '连线与轴', value: '垂直', color: _amber),
+              child: _statBox(label: expTr('连线与轴'), value: expTr('垂直'), color: _amber),
             ),
           ],
         ),
@@ -207,7 +208,7 @@ class _Junior23AxialSymmetryFoldState extends State<Junior23AxialSymmetryFold> {
             children: [
               Expanded(
                 child: _sliderBlock(
-                  label: '对称轴角度',
+                  label: expTr('对称轴角度'),
                   value: Text(
                     '$_axDeg°',
                     style: const TextStyle(
@@ -227,7 +228,7 @@ class _Junior23AxialSymmetryFoldState extends State<Junior23AxialSymmetryFold> {
               const SizedBox(width: 12),
               Expanded(
                 child: _sliderBlock(
-                  label: '对称轴位置',
+                  label: expTr('对称轴位置'),
                   value: Text(
                     _axPosLabel(),
                     style: const TextStyle(
@@ -299,12 +300,12 @@ class _Junior23AxialSymmetryFoldState extends State<Junior23AxialSymmetryFold> {
                 color: Color(0xFF1A1814),
               ),
               children: [
-                _bold('轴对称'),
-                const TextSpan(
-                  text: '：蓝色图形关于对称轴（蓝色虚线）翻转得到绿色图形。\n橙色点是对应点连线的中点，都在对称轴上。',
+                _bold(expTr('轴对称')),
+                TextSpan(
+                  text: expTr('：蓝色图形关于对称轴（蓝色虚线）翻转得到绿色图形。\n橙色点是对应点连线的中点，都在对称轴上。'),
                 ),
-                _bold('对应点连线垂直于对称轴，且到轴距离相等。'),
-                const TextSpan(text: '\n旋转对称轴，感受不同方向的对称！'),
+                _bold(expTr('对应点连线垂直于对称轴，且到轴距离相等。')),
+                TextSpan(text: expTr('\n旋转对称轴，感受不同方向的对称！')),
               ],
             ),
           ),
@@ -376,7 +377,7 @@ class _AxialSymmetryPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '对称轴',
+      expTr('对称轴'),
       axPx + extend * 0.7 * axCos + 20,
       axPy - extend * 0.7 * axSin,
       color: _blue,

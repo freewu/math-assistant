@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 数数与数量对应（小学 · 数与运算 · 比较）。
 class Primary13CountingObjects extends StatefulWidget {
@@ -15,17 +16,17 @@ class Primary13CountingObjects extends StatefulWidget {
 }
 
 class _Primary13CountingObjectsState extends State<Primary13CountingObjects> {
-  static const _sets = [
-    (emoji: '🍎', name: '苹果'),
-    (emoji: '🐱', name: '小猫'),
-    (emoji: '⭐', name: '星星'),
-    (emoji: '🌸', name: '花朵'),
-    (emoji: '🐟', name: '小鱼'),
-    (emoji: '🍭', name: '糖果'),
-    (emoji: '🐶', name: '小狗'),
-    (emoji: '🎈', name: '气球'),
+  static final _sets = [
+    (emoji: '🍎', name: expTr('苹果')),
+    (emoji: '🐱', name: expTr('小猫')),
+    (emoji: '⭐', name: expTr('星星')),
+    (emoji: '🌸', name: expTr('花朵')),
+    (emoji: '🐟', name: expTr('小鱼')),
+    (emoji: '🍭', name: expTr('糖果')),
+    (emoji: '🐶', name: expTr('小狗')),
+    (emoji: '🎈', name: expTr('气球')),
   ];
-  static const _words = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  static final _words = [expTr('零'), expTr('一'), expTr('二'), expTr('三'), expTr('四'), expTr('五'), expTr('六'), expTr('七'), expTr('八'), expTr('九'), expTr('十')];
 
   final math.Random _rng = math.Random();
   int _setIdx = 0;
@@ -60,13 +61,12 @@ class _Primary13CountingObjectsState extends State<Primary13CountingObjects> {
   String get _feedback {
     final s = _sets[_setIdx];
     if (_counted == 0) {
-      return '一共有 $_total 个${s.name}，请从左到右逐个点击，点一个数一个。';
+      return expTrf('一共有 {0} 个{1}，请从左到右逐个点击，点一个数一个。', [_total, s.name]);
     }
     if (_counted < _total) {
-      return '已经数了 $_counted 个${s.name}，还剩 ${_total - _counted} 个没数。';
+      return expTrf('已经数了 {0} 个{1}，还剩 {2} 个没数。', [_counted, s.name, _total - _counted]);
     }
-    return '数完了！一共有 $_total 个${s.name}。'
-        '"$_total"这个数字就代表了这 $_total 个物体——这就是数字与数量的对应。';
+    return expTrf('数完了！一共有 {0} 个{1}。"{2}"这个数字就代表了这 {3} 个物体——这就是数字与数量的对应。', [_total, s.name, _total, _total]);
   }
 
   @override
@@ -88,7 +88,7 @@ class _Primary13CountingObjectsState extends State<Primary13CountingObjects> {
               ),
               const SizedBox(height: 2),
               Text(
-                _counted == 0 ? '（点击物体开始数）' : '第 ${_words[_counted]} 个',
+                _counted == 0 ? expTr('（点击物体开始数）') : expTrf('第 {0} 个', [_words[_counted]]),
                 style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 10),
@@ -125,7 +125,7 @@ class _Primary13CountingObjectsState extends State<Primary13CountingObjects> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '点击下面的物体，一个一个数清楚：',
+                expTr('点击下面的物体，一个一个数清楚：'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -156,18 +156,19 @@ class _Primary13CountingObjectsState extends State<Primary13CountingObjects> {
           ),
         ),
         const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 10,
+          runSpacing: 8,
           children: [
-            OutlinedButton(onPressed: _reset, child: const Text('重新数')),
-            const SizedBox(width: 10),
+            OutlinedButton(onPressed: _reset, child: Text(expTr('重新数'))),
             FilledButton(
               style: FilledButton.styleFrom(
                 backgroundColor: AppColors.warning,
                 foregroundColor: Colors.white,
               ),
               onPressed: _newSet,
-              child: const Text('换一批'),
+              child: Text(expTr('换一批')),
             ),
           ],
         ),

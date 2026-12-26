@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 三角恒等变换演示器（高中 · 三角函数 · 变换）。
 class Senior04TrigIdentityTransform extends StatefulWidget {
@@ -28,10 +29,10 @@ class _Senior04TrigIdentityTransformState
   int _alpha = 30;
   int _beta = 45;
 
-  static const _modes = [
-    ('add', 'sin/cos 加法公式'),
-    ('double', '二倍角公式'),
-    ('aux', '辅助角公式'),
+  static final _modes = [
+    ('add', expTr('sin/cos 加法公式')),
+    ('double', expTr('二倍角公式')),
+    ('aux', expTr('辅助角公式')),
   ];
 
   TextSpan _bold(String text) => TextSpan(
@@ -104,14 +105,14 @@ class _Senior04TrigIdentityTransformState
         mainAxisSize: MainAxisSize.min,
         children: [
           _sliderRow(
-            label: '角 α',
+            label: expTr('角 α'),
             valueText: '$_alpha°',
             value: _alpha,
             onChanged: (v) => setState(() => _alpha = v),
           ),
           if (_mode == 'add')
             _sliderRow(
-              label: '角 β',
+              label: expTr('角 β'),
               valueText: '$_beta°',
               value: _beta,
               onChanged: (v) => setState(() => _beta = v),
@@ -139,14 +140,12 @@ class _Senior04TrigIdentityTransformState
         _br(),
         TextSpan(
           text:
-              '= ${sa.toStringAsFixed(3)}×${cb.toStringAsFixed(3)} + '
-              '${ca.toStringAsFixed(3)}×${sb.toStringAsFixed(3)}',
+              '= ${sa.toStringAsFixed(3)}×${cb.toStringAsFixed(3)} + ''${ca.toStringAsFixed(3)}×${sb.toStringAsFixed(3)}',
         ),
         _br(),
         TextSpan(
           text:
-              '= ${(sa * cb).toStringAsFixed(3)} + '
-              '${(ca * sb).toStringAsFixed(3)} = ',
+              '= ${(sa * cb).toStringAsFixed(3)} + ''${(ca * sb).toStringAsFixed(3)} = ',
         ),
         _bold(sab.toStringAsFixed(3)),
         _br(),
@@ -155,8 +154,7 @@ class _Senior04TrigIdentityTransformState
         _br(),
         TextSpan(
           text:
-              '= ${ca.toStringAsFixed(3)}×${cb.toStringAsFixed(3)} − '
-              '${sa.toStringAsFixed(3)}×${sb.toStringAsFixed(3)} = ',
+              '= ${ca.toStringAsFixed(3)}×${cb.toStringAsFixed(3)} − ''${sa.toStringAsFixed(3)}×${sb.toStringAsFixed(3)} = ',
         ),
         _bold(cab.toStringAsFixed(3)),
       ];
@@ -176,8 +174,7 @@ class _Senior04TrigIdentityTransformState
         _br(),
         TextSpan(
           text:
-              '= ${(ca * ca).toStringAsFixed(3)} − '
-              '${(sa * sa).toStringAsFixed(3)} = ',
+              '= ${(ca * ca).toStringAsFixed(3)} − ''${(sa * sa).toStringAsFixed(3)} = ',
         ),
         _bold(c2a.toStringAsFixed(3)),
         _br(),
@@ -189,18 +186,18 @@ class _Senior04TrigIdentityTransformState
       ];
     }
     return [
-      _bold('辅助角公式'),
+      _bold(expTr('辅助角公式')),
       _br(),
       const TextSpan(text: 'a·sinx + b·cosx = R·sin(x+φ)'),
       _br(),
-      const TextSpan(text: '其中 R = √(a²+b²)，tan φ = b/a'),
+      TextSpan(text: expTr('其中 R = √(a²+b²)，tan φ = b/a')),
       _br(),
       _br(),
-      TextSpan(text: '当前 α=$_alpha°：'),
+      TextSpan(text: expTrf('当前 α={0}°：', [_alpha])),
       _br(),
-      TextSpan(text: 'sinα = ${sa.toStringAsFixed(3)}（纵投影）'),
+      TextSpan(text: expTrf('sinα = {0}（纵投影）', [sa.toStringAsFixed(3)])),
       _br(),
-      TextSpan(text: 'cosα = ${ca.toStringAsFixed(3)}（横投影）'),
+      TextSpan(text: expTrf('cosα = {0}（横投影）', [ca.toStringAsFixed(3)])),
       _br(),
       const TextSpan(text: 'R = √(sin²α+cos²α) = '),
       _bold('1'),
@@ -290,23 +287,19 @@ class _Senior04TrigIdentityTransformState
   (String, String) _feedbackParts() {
     if (_mode == 'add') {
       return (
-        '加法公式',
-        '：两角之和的正弦/余弦，等于单位圆上对应点的投影之和。'
-            '红线=sin(α+β)为纵坐标，棕线=cos(α+β)为横坐标。',
+        expTr('加法公式'),
+        expTr('：两角之和的正弦/余弦，等于单位圆上对应点的投影之和。红线=sin(α+β)为纵坐标，棕线=cos(α+β)为横坐标。'),
       );
     }
     if (_mode == 'double') {
       return (
-        '二倍角公式',
-        '：二倍角=将α在单位圆上"走两步"。'
-            'sin2α=2sinα cosα 可从加法公式令β=α直接推导。'
-            'cos2α有三种等价形式，都来自 cos²α+sin²α=1。',
+        expTr('二倍角公式'),
+        expTr('：二倍角=将α在单位圆上"走两步"。sin2α=2sinα cosα 可从加法公式令β=α直接推导。cos2α有三种等价形式，都来自 cos²α+sin²α=1。'),
       );
     }
     return (
-      '辅助角公式',
-      '：a·sinx + b·cosx 可用一个正弦波 R·sin(x+φ) 来表示。'
-          '红线是 sinα（纵分量），棕线是 cosα（横分量），两者构成直角三角形，斜边长=1（半径）。',
+      expTr('辅助角公式'),
+      expTr('：a·sinx + b·cosx 可用一个正弦波 R·sin(x+φ) 来表示。红线是 sinα（纵分量），棕线是 cosα（横分量），两者构成直角三角形，斜边长=1（半径）。'),
     );
   }
 

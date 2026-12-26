@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 三角函数坡度实验室（初中 · 三角函数 · 比较）。
 class Junior02TriangleSlopeLab extends StatefulWidget {
@@ -32,14 +33,7 @@ class _Junior02TriangleSlopeLabState extends State<Junior02TriangleSlopeLab> {
     final opp = hyp * sinT;
 
     final feedback =
-        'θ = $_theta°：\n'
-        'sin θ = 对边/斜边 = ${opp.toStringAsFixed(1)}/180 = '
-        '${sinT.toStringAsFixed(4)}（爬升高度占斜面的比例）\n'
-        'cos θ = 邻边/斜边 = ${adj.toStringAsFixed(1)}/180 = '
-        '${cosT.toStringAsFixed(4)}（水平延伸占斜面的比例）\n'
-        'tan θ = 对边/邻边 = ${opp.toStringAsFixed(1)}/'
-        '${adj.toStringAsFixed(1)} = '
-        '${tanT.toStringAsFixed(4)}（坡度，即纵横比）';
+        expTrf('θ = {0}°：\nsin θ = 对边/斜边 = {1}/180 = {2}（爬升高度占斜面的比例）\ncos θ = 邻边/斜边 = {3}/180 = {4}（水平延伸占斜面的比例）\ntan θ = 对边/邻边 = {5}/{6} = {7}（坡度，即纵横比）', [_theta, opp.toStringAsFixed(1), sinT.toStringAsFixed(4), adj.toStringAsFixed(1), cosT.toStringAsFixed(4), opp.toStringAsFixed(1), adj.toStringAsFixed(1), tanT.toStringAsFixed(4)]);
 
     return ExperimentLayout(
       children: [
@@ -50,19 +44,19 @@ class _Junior02TriangleSlopeLabState extends State<Junior02TriangleSlopeLab> {
             final gap = 8.0;
             final itemW = narrow ? (w - gap) / 2 : (w - gap * 3) / 4;
             final cards = [
-              _StatCard(label: '角度 θ', value: '$_theta°', color: blue),
+              _StatCard(label: expTr('角度 θ'), value: '$_theta°', color: blue),
               _StatCard(
-                label: 'sin θ = 对/斜',
+                label: expTr('sin θ = 对/斜'),
                 value: sinT.toStringAsFixed(3),
                 color: teal,
               ),
               _StatCard(
-                label: 'cos θ = 邻/斜',
+                label: expTr('cos θ = 邻/斜'),
                 value: cosT.toStringAsFixed(3),
                 color: amber,
               ),
               _StatCard(
-                label: 'tan θ = 对/邻',
+                label: expTr('tan θ = 对/邻'),
                 value: tanT > 99 ? '>99' : tanT.toStringAsFixed(3),
                 color: blue,
               ),
@@ -94,7 +88,7 @@ class _Junior02TriangleSlopeLabState extends State<Junior02TriangleSlopeLab> {
           child: Row(
             children: [
               Text(
-                '坡度角 θ',
+                expTr('坡度角 θ'),
                 style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
               Expanded(
@@ -245,7 +239,7 @@ class _TrianglePainter extends CustomPainter {
 
     _text(
       canvas,
-      '斜边c=${hyp.toInt()}',
+      expTrf('斜边c={0}', [hyp.toInt()]),
       (ox + cx2) / 2 - 18,
       (oy + cy2) / 2,
       color: _blue,
@@ -256,7 +250,7 @@ class _TrianglePainter extends CustomPainter {
     );
     _text(
       canvas,
-      '邻边b=${adj.toStringAsFixed(1)}',
+      expTrf('邻边b={0}', [adj.toStringAsFixed(1)]),
       ox + adj / 2,
       oy + 6,
       color: _amber,
@@ -265,7 +259,7 @@ class _TrianglePainter extends CustomPainter {
     );
     _text(
       canvas,
-      '对边a=${opp.toStringAsFixed(1)}',
+      expTrf('对边a={0}', [opp.toStringAsFixed(1)]),
       bx + 6,
       (oy + cy2) / 2,
       color: _teal,

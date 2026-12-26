@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 勾股定理拼图证明器（初中 · 几何 · 分解）。
 class Junior08PythagorasPuzzleProof extends StatefulWidget {
@@ -107,25 +108,17 @@ class _Junior08PythagorasPuzzleProofState
   String _feedbackText() {
     if (_stage == 4) {
       if (_arrangement == 1) {
-        return '排列一：把4个（黄色）三角形放在大正方形四角，\n'
-            '中间空出来的区域恰好是斜边的正方形 c²。\n\n'
-            '↑ 点击"排列二"，看同样4个三角形换一种摆法。';
+        return expTr('排列一：把4个（黄色）三角形放在大正方形四角，\n中间空出来的区域恰好是斜边的正方形 c²。\n\n↑ 点击"排列二"，看同样4个三角形换一种摆法。');
       }
-      return '排列二：同样4个三角形拼成两个矩形（上右+左下），\n'
-          '剩余空间变成了 a²（左上，蓝色）+ b²（右下，绿色）。\n\n'
-          '两次都是：大正方形 − 4个三角形\n'
-          '∴ c² = a² + b²，这就是为什么！';
+      return expTr('排列二：同样4个三角形拼成两个矩形（上右+左下），\n剩余空间变成了 a²（左上，蓝色）+ b²（右下，绿色）。\n\n两次都是：大正方形 − 4个三角形\n∴ c² = a² + b²，这就是为什么！');
     }
     switch (_stage) {
       case 1:
-        return '先看这个直角三角形。拖动滑杆改变 a（蓝）和 b（绿）的长度，'
-            '观察斜边 c 的变化。';
+        return expTr('先看这个直角三角形。拖动滑杆改变 a（蓝）和 b（绿）的长度，观察斜边 c 的变化。');
       case 2:
-        return '在三条边上各建一个正方形。蓝色=a²，绿色=b²，橙色=c²。'
-            '调整滑杆，再进入第3步。';
+        return expTr('在三条边上各建一个正方形。蓝色=a²，绿色=b²，橙色=c²。调整滑杆，再进入第3步。');
       default:
-        return '你看到了：数字上 a²＋b² = c²。但这只是验证了结果——'
-            '为什么会相等？点击第四步看证明。';
+        return expTr('你看到了：数字上 a²＋b² = c²。但这只是验证了结果——为什么会相等？点击第四步看证明。');
     }
   }
 
@@ -133,10 +126,10 @@ class _Junior08PythagorasPuzzleProofState
   Widget build(BuildContext context) {
     final stageLabels = [
       '',
-      '第一步：认识三角形',
-      '第二步：建立正方形',
-      '第三步：面积数字相等',
-      '第四步：拼图证明（为什么相等）',
+      expTr('第一步：认识三角形'),
+      expTr('第二步：建立正方形'),
+      expTr('第三步：面积数字相等'),
+      expTr('第四步：拼图证明（为什么相等）'),
     ];
     final a2 = _a * _a;
     final b2 = _b * _b;
@@ -184,13 +177,13 @@ class _Junior08PythagorasPuzzleProofState
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     _ArrangementButton(
-                      label: '排列一：露出 c²',
+                      label: expTr('排列一：露出 c²'),
                       active: _arrangement == 1,
                       onTap: () => _setArrangement(1),
                     ),
                     const SizedBox(width: 8),
                     _ArrangementButton(
-                      label: '排列二：露出 a²＋b²',
+                      label: expTr('排列二：露出 a²＋b²'),
                       active: _arrangement == 2,
                       onTap: () => _setArrangement(2),
                     ),
@@ -230,7 +223,7 @@ class _Junior08PythagorasPuzzleProofState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '调整直角三角形',
+                expTr('调整直角三角形'),
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
@@ -261,7 +254,7 @@ class _Junior08PythagorasPuzzleProofState
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  '面积验证',
+                  expTr('面积验证'),
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -314,7 +307,7 @@ class _Junior08PythagorasPuzzleProofState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '探索步骤',
+                expTr('探索步骤'),
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
@@ -325,7 +318,7 @@ class _Junior08PythagorasPuzzleProofState
               const SizedBox(height: 10),
               _StageButton(
                 numText: '1',
-                label: '认识直角三角形',
+                label: expTr('认识直角三角形'),
                 current: _stage == 1,
                 completed: _stage > 1,
                 why: false,
@@ -334,7 +327,7 @@ class _Junior08PythagorasPuzzleProofState
               const SizedBox(height: 7),
               _StageButton(
                 numText: '2',
-                label: '三边各建一个正方形',
+                label: expTr('三边各建一个正方形'),
                 current: _stage == 2,
                 completed: _stage > 2,
                 why: false,
@@ -343,7 +336,7 @@ class _Junior08PythagorasPuzzleProofState
               const SizedBox(height: 7),
               _StageButton(
                 numText: '3',
-                label: '面积数字相等了……',
+                label: expTr('面积数字相等了……'),
                 current: _stage == 3,
                 completed: _stage > 3,
                 why: false,
@@ -352,7 +345,7 @@ class _Junior08PythagorasPuzzleProofState
               const SizedBox(height: 7),
               _StageButton(
                 numText: '?',
-                label: '但为什么相等？（证明）',
+                label: expTr('但为什么相等？（证明）'),
                 current: _stage == 4,
                 completed: false,
                 why: true,
@@ -383,7 +376,7 @@ class _Junior08PythagorasPuzzleProofState
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '对所有直角三角形恒成立',
+                  expTr('对所有直角三角形恒成立'),
                   style: TextStyle(
                     fontSize: 11,
                     color: AppColors.textSecondary,
@@ -432,7 +425,7 @@ class _Junior08PythagorasPuzzleProofState
             ),
             foregroundColor: AppColors.textSecondary,
           ),
-          child: const Text('↺ 重置', style: TextStyle(fontSize: 12)),
+          child: Text(expTr('↺ 重置'), style: TextStyle(fontSize: 12)),
         ),
       ],
     );
@@ -1020,7 +1013,7 @@ class _PythagorasPainter extends CustomPainter {
 
     _text(
       canvas,
-      '大正方形 = (a+b)²',
+      expTr('大正方形 = (a+b)²'),
       ox + s * u / 2,
       oy - 4,
       color: const Color(0xFFA8A49C),

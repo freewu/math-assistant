@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 有余数除法（小学 · 除法 · 有余数）。
 class Primary17RemainderDivision extends StatefulWidget {
@@ -87,23 +88,20 @@ class _Primary17RemainderDivisionState
     _animating = false;
     _resultText = r == 0
         ? '$_total ÷ $_groupSize = $q'
-        : '$_total ÷ $_groupSize = $q ……余 $r';
+        : expTrf('{0} ÷ {1} = {2} ……余 {3}', [_total, _groupSize, q, r]);
     if (r == 0) {
       _feedbackText =
-          '正好分完！$_total 个积木分成 $q 组，每组 $_groupSize 个，没有剩余。\n'
-          '验算：$_groupSize × $q = $_total ✓';
+          expTrf('正好分完！{0} 个积木分成 {1} 组，每组 {2} 个，没有剩余。\n验算：{3} × {4} = {5} ✓', [_total, q, _groupSize, _groupSize, q, _total]);
     } else {
       _feedbackText =
-          '分成了 $q 组，每组 $_groupSize 个，还剩 $r 个分不下去，这就是余数。\n'
-          '验算：$_groupSize × $q + $r = ${_groupSize * q} + $r = $_total ✓\n'
-          '余数 $r < 除数 $_groupSize（余数一定比除数小！）';
+          expTrf('分成了 {0} 组，每组 {1} 个，还剩 {2} 个分不下去，这就是余数。\n验算：{3} × {4} + {5} = {6} + {7} = {8} ✓\n余数 {9} < 除数 {10}（余数一定比除数小！）', [q, _groupSize, r, _groupSize, q, r, _groupSize * q, r, _total, r, _groupSize]);
     }
   }
 
   String get _animLabel {
-    if (_animating) return '分组中…';
-    if (_placed >= _total) return '重新分组';
-    return '▶ 开始分组';
+    if (_animating) return expTr('分组中…');
+    if (_placed >= _total) return expTr('重新分组');
+    return expTr('▶ 开始分组');
   }
 
   @override
@@ -114,7 +112,7 @@ class _Primary17RemainderDivisionState
           child: Column(
             children: [
               ExperimentSliderField(
-                label: '🧱 积木总数',
+                label: expTr('🧱 积木总数'),
                 value: _total,
                 min: 3,
                 max: 30,
@@ -122,7 +120,7 @@ class _Primary17RemainderDivisionState
               ),
               const SizedBox(height: 8),
               ExperimentSliderField(
-                label: '📦 每组几个',
+                label: expTr('📦 每组几个'),
                 value: _groupSize,
                 min: 2,
                 max: 9,
@@ -165,15 +163,16 @@ class _Primary17RemainderDivisionState
           ),
         ),
         const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 10,
+          runSpacing: 8,
           children: [
             FilledButton(
               onPressed: _animating ? null : _startAnim,
               child: Text(_animLabel),
             ),
-            const SizedBox(width: 10),
-            OutlinedButton(onPressed: _resetAll, child: const Text('重置')),
+            OutlinedButton(onPressed: _resetAll, child: Text(expTr('重置'))),
           ],
         ),
         if (_resultText != null) ...[
@@ -257,7 +256,7 @@ class _DivisionPainter extends CustomPainter {
       );
       _text(
         canvas,
-        '第${g + 1}组',
+        expTrf('第{0}组', [g + 1]),
         gx + groupW / 2 - 6,
         groupY - 10,
         color: isComplete ? _blue : _ink3,
@@ -324,7 +323,7 @@ class _DivisionPainter extends CustomPainter {
       );
       _text(
         canvas,
-        '余数',
+        expTr('余数'),
         remX + (remainder * (_bs + _gap)) / 2 - _gap / 2,
         groupY - 10,
         color: _amber,
@@ -365,7 +364,7 @@ class _DivisionPainter extends CustomPainter {
     if (remaining > 0) {
       _text(
         canvas,
-        '待分配：$remaining 个',
+        expTrf('待分配：{0} 个', [remaining]),
         20,
         srcY - 4,
         color: _ink2,
@@ -409,7 +408,7 @@ class _DivisionPainter extends CustomPainter {
     if (placed > 0 && placed <= total) {
       _text(
         canvas,
-        '已分 $placed/$total',
+        expTrf('已分 {0}/{1}', [placed, total]),
         w / 2,
         h - 22,
         color: _blue,

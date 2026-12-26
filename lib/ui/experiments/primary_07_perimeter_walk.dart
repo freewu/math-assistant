@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 周长走边框（小学 · 周长 · 累积）。
 class Primary07PerimeterWalk extends StatefulWidget {
@@ -84,17 +85,17 @@ class _Primary07PerimeterWalkState extends State<Primary07PerimeterWalk>
   }
 
   String get _buttonLabel {
-    if (_walking) return '爬行中…';
-    if (_completed) return '重新出发';
-    return '🐛 出发！';
+    if (_walking) return expTr('爬行中…');
+    if (_completed) return expTr('重新出发');
+    return expTr('🐛 出发！');
   }
 
   String get _progressText {
-    if (_walkT <= 0) return '等待出发';
+    if (_walkT <= 0) return expTr('等待出发');
     final walked = _walkT * _perim;
     final pct = (_walkT * 100).round();
     final walkedLabel = (walked * 10).round() / 10;
-    return '已走 $walkedLabel / $_perim 步（$pct%）';
+    return expTrf('已走 {0} / {1} 步（{2}%）', [walkedLabel, _perim, pct]);
   }
 
   @override
@@ -107,7 +108,7 @@ class _Primary07PerimeterWalkState extends State<Primary07PerimeterWalk>
             children: [
               Expanded(
                 child: _DimSlider(
-                  label: '长度',
+                  label: expTr('长度'),
                   value: _len,
                   min: 2,
                   max: 10,
@@ -118,7 +119,7 @@ class _Primary07PerimeterWalkState extends State<Primary07PerimeterWalk>
               const SizedBox(width: 16),
               Expanded(
                 child: _DimSlider(
-                  label: '宽度',
+                  label: expTr('宽度'),
                   value: _wid,
                   min: 1,
                   max: 8,
@@ -135,7 +136,7 @@ class _Primary07PerimeterWalkState extends State<Primary07PerimeterWalk>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '行走进度：$_progressText',
+                expTrf('行走进度：{0}', [_progressText]),
                 style: TextStyle(
                   fontSize: 13,
                   color: AppColors.textSecondary,
@@ -191,7 +192,7 @@ class _Primary07PerimeterWalkState extends State<Primary07PerimeterWalk>
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: OutlinedButton(onPressed: _reset, child: const Text('重置')),
+              child: OutlinedButton(onPressed: _reset, child: Text(expTr('重置'))),
             ),
           ],
         ),
@@ -200,8 +201,7 @@ class _Primary07PerimeterWalkState extends State<Primary07PerimeterWalk>
           ExperimentPanel(
             child: Center(
               child: Text(
-                '周长 = $_len + $_wid + $_len + $_wid '
-                '= ($_len+$_wid)×2 = $_perim',
+                expTrf('周长 = {0} + {1} + {2} + {3} = ({4}+{5})×2 = {6}', [_len, _wid, _len, _wid, _len, _wid, _perim]),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 16,
@@ -215,10 +215,7 @@ class _Primary07PerimeterWalkState extends State<Primary07PerimeterWalk>
           const SizedBox(height: 12),
           ExperimentFeedbackCard(
             text:
-                '小虫绕矩形爬了一圈，一共走了 $_perim 步。\n'
-                '分解：上边 $_len + 右边 $_wid + 下边 $_len + 左边 $_wid = $_perim。\n'
-                '因为上下相等、左右相等，可以简写：($_len + $_wid) × 2 = $_perim。\n'
-                '这就是周长——绕图形一圈的总长度。',
+                expTrf('小虫绕矩形爬了一圈，一共走了 {0} 步。\n分解：上边 {1} + 右边 {2} + 下边 {3} + 左边 {4} = {5}。\n因为上下相等、左右相等，可以简写：({6} + {7}) × 2 = {8}。\n这就是周长——绕图形一圈的总长度。', [_perim, _len, _wid, _len, _wid, _perim, _len, _wid, _perim]),
           ),
         ],
       ],
@@ -227,7 +224,7 @@ class _Primary07PerimeterWalkState extends State<Primary07PerimeterWalk>
 
   List<Widget> _segTags() {
     final lengths = [_len, _wid, _len, _wid];
-    const names = ['上边', '右边', '下边', '左边'];
+    final names = [expTr('上边'), expTr('右边'), expTr('下边'), expTr('左边')];
     final colors = [
       AppColors.primary,
       AppColors.secondary,
@@ -420,7 +417,7 @@ class _PerimeterWalkPainter extends CustomPainter {
     // 尺寸标注
     _label(
       canvas,
-      '长 = $len',
+      expTrf('长 = {0}', [len]),
       cx + rw / 2,
       cy - 10,
       color: AppColors.primary,
@@ -429,7 +426,7 @@ class _PerimeterWalkPainter extends CustomPainter {
     );
     _label(
       canvas,
-      '宽 = $wid',
+      expTrf('宽 = {0}', [wid]),
       cx + rw + 8,
       cy + rh / 2,
       color: AppColors.secondary,
@@ -481,7 +478,7 @@ class _PerimeterWalkPainter extends CustomPainter {
       final walked = (walkT * perim * 10).round() / 10;
       _label(
         canvas,
-        '已走 $walked 步',
+        expTrf('已走 {0} 步', [walked]),
         w / 2,
         h - 8,
         color: AppColors.textPrimary,

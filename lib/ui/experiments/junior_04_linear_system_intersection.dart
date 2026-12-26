@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 二元一次方程组交点（初中 · 方程组 · 比较）。
 class Junior04LinearSystemIntersection extends StatefulWidget {
@@ -58,8 +59,8 @@ class _Junior04LinearSystemIntersectionState
   Widget build(BuildContext context) {
     final sol = _solve();
     final inRange = sol != null && sol.x.abs() <= 12 && sol.y.abs() <= 12;
-    final solX = inRange ? fmtNum(sol.x) : '无';
-    final solY = inRange ? fmtNum(sol.y) : '无';
+    final solX = inRange ? fmtNum(sol.x) : expTr('无');
+    final solY = inRange ? fmtNum(sol.y) : expTr('无');
 
     String fb;
     if (sol != null && inRange) {
@@ -68,14 +69,11 @@ class _Junior04LinearSystemIntersectionState
       final v1 = _sub6(fmtNum(_k1 * sol.x + _b1));
       final v2 = _sub6(fmtNum(_k2 * sol.x + _b2));
       fb =
-          '交点 ($fx, $fy) 同时满足两个方程：\n'
-          '① $fy = ${fmtNum(_k1)}×$fx + ${fmtNum(_b1)} = $v1 ✓\n'
-          '② $fy = ${fmtNum(_k2)}×$fx + ${fmtNum(_b2)} = $v2 ✓\n'
-          '这就是方程组的解！';
+          expTrf('交点 ({0}, {1}) 同时满足两个方程：\n① {2} = {3}×{4} + {5} = {6} ✓\n② {7} = {8}×{9} + {10} = {11} ✓\n这就是方程组的解！', [fx, fy, fy, fmtNum(_k1), fx, fmtNum(_b1), v1, fy, fmtNum(_k2), fx, fmtNum(_b2), v2]);
     } else if (sol == null) {
-      fb = '两直线平行（斜率相同，截距不同），方程组无解。两线永远不相交！';
+      fb = expTr('两直线平行（斜率相同，截距不同），方程组无解。两线永远不相交！');
     } else {
-      fb = '交点在显示范围之外。调整参数让交点进入图形区域。';
+      fb = expTr('交点在显示范围之外。调整参数让交点进入图形区域。');
     }
 
     return ExperimentLayout(
@@ -85,7 +83,7 @@ class _Junior04LinearSystemIntersectionState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '直线①（蓝）',
+                expTr('直线①（蓝）'),
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -127,7 +125,7 @@ class _Junior04LinearSystemIntersectionState
               Divider(color: AppColors.outline, height: 1),
               const SizedBox(height: 12),
               Text(
-                '直线②（橙）',
+                expTr('直线②（橙）'),
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -169,11 +167,11 @@ class _Junior04LinearSystemIntersectionState
               Row(
                 children: [
                   Expanded(
-                    child: _InfoCard(title: '交点 x', value: solX),
+                    child: _InfoCard(title: expTr('交点 x'), value: solX),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: _InfoCard(title: '交点 y', value: solY),
+                    child: _InfoCard(title: expTr('交点 y'), value: solY),
                   ),
                 ],
               ),

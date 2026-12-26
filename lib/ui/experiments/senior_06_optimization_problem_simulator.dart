@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 优化问题模拟器（高中 · 导数应用 · 逼近）。
 class Senior06OptimizationProblemSimulator extends StatefulWidget {
@@ -46,42 +47,39 @@ class _OptScene {
 final Map<String, _OptScene> _scenes = {
   'fence': _OptScene(
     key: 'fence',
-    name: '围栏最大面积',
+    name: expTr('围栏最大面积'),
     desc:
-        '总围栏长度 L = 40m，围成一个矩形，宽为 x，则长为 (L/2 - x)。\n'
-        '面积 A(x) = x × (20 - x)，在 x ∈ [0, 20]。',
+        expTr('总围栏长度 L = 40m，围成一个矩形，宽为 x，则长为 (L/2 - x)。\n面积 A(x) = x × (20 - x)，在 x ∈ [0, 20]。'),
     xMin: 0.5,
     xMax: 19.5,
     xOpt: 10,
     f: (x) => x * (20 - x),
     df: (x) => 20 - 2 * x,
-    yLabel: '面积 A (m²)',
-    xLabel: '宽 x (m)',
+    yLabel: expTr('面积 A (m²)'),
+    xLabel: expTr('宽 x (m)'),
     formula: "A(x) = x(20-x) = 20x - x²，A'(x) = 20-2x = 0 → x = 10",
     optLabel: 'A_max = 100 m²',
   ),
   'profit': _OptScene(
     key: 'profit',
-    name: '利润最大化',
+    name: expTr('利润最大化'),
     desc:
-        '商品定价 p 元，需求量 q = 100 - 2p（件）。成本 c = 10 元/件。\n'
-        '利润 π(p) = (p-10)(100-2p)，在 p ∈ [10, 50]。',
+        expTr('商品定价 p 元，需求量 q = 100 - 2p（件）。成本 c = 10 元/件。\n利润 π(p) = (p-10)(100-2p)，在 p ∈ [10, 50]。'),
     xMin: 11,
     xMax: 49,
     xOpt: 30,
     f: (p) => (p - 10) * (100 - 2 * p),
     df: (p) => (100 - 2 * p) + (p - 10) * (-2),
-    yLabel: '利润 π (元)',
-    xLabel: '价格 p (元)',
+    yLabel: expTr('利润 π (元)'),
+    xLabel: expTr('价格 p (元)'),
     formula: "π(p) = (p-10)(100-2p)，π'(p) = 80-4p = 0 → p = 30",
-    optLabel: 'π_max = 800 元',
+    optLabel: expTr('π_max = 800 元'),
   ),
   'box': _OptScene(
     key: 'box',
-    name: '剪角折盒最大体积',
+    name: expTr('剪角折盒最大体积'),
     desc:
-        '正方形纸板边长 12cm，四角各剪去边长 x 的小正方形后折叠成盒子。\n'
-        '体积 V(x) = x(12-2x)²，在 x ∈ [0, 6]。',
+        expTr('正方形纸板边长 12cm，四角各剪去边长 x 的小正方形后折叠成盒子。\n体积 V(x) = x(12-2x)²，在 x ∈ [0, 6]。'),
     xMin: 0.2,
     xMax: 5.8,
     xOpt: 2,
@@ -89,8 +87,8 @@ final Map<String, _OptScene> _scenes = {
     df: (x) =>
         math.pow(12 - 2 * x, 2).toDouble() +
         x * 2 * (12 - 2 * x) * (-2),
-    yLabel: '体积 V (cm³)',
-    xLabel: '剪角边长 x (cm)',
+    yLabel: expTr('体积 V (cm³)'),
+    xLabel: expTr('剪角边长 x (cm)'),
     formula: "V(x) = x(12-2x)²，V'(x) = (12-2x)(12-6x) = 0 → x = 2",
     optLabel: 'V_max = 128 cm³',
   ),
@@ -105,10 +103,10 @@ class _Senior06OptimizationProblemSimulatorState
   static const _ink2 = Color(0xFF6B6860);
   static const _border = Color(0xFFE4E2DA);
 
-  static const _sceneButtons = [
-    ('fence', '🏠 围栏最大面积'),
-    ('profit', '📈 利润最大化'),
-    ('box', '📦 剪角折盒最大体积'),
+  static final _sceneButtons = [
+    ('fence', expTr('🏠 围栏最大面积')),
+    ('profit', expTr('📈 利润最大化')),
+    ('box', expTr('📦 剪角折盒最大体积')),
   ];
 
   String _scene = 'fence';
@@ -134,21 +132,21 @@ class _Senior06OptimizationProblemSimulatorState
     final List<InlineSpan> msg;
     if (dy.abs() < 0.5) {
       msg = [
-        const TextSpan(text: "当前 f'(x) ≈ 0，"),
-        _bold('这正是极值点附近'),
-        const TextSpan(text: '！切线水平，函数到达最高/最低点。'),
+        TextSpan(text: expTr('当前 f\'(x) ≈ 0，')),
+        _bold(expTr('这正是极值点附近')),
+        TextSpan(text: expTr('！切线水平，函数到达最高/最低点。')),
       ];
     } else if (dy > 0) {
       msg = [
-        TextSpan(text: "当前 f'(x) = ${dy.toStringAsFixed(2)} > 0，函数"),
-        _bold('仍在上升'),
-        const TextSpan(text: '，向右移动可以增大目标值。'),
+        TextSpan(text: expTrf('当前 f\'(x) = {0} > 0，函数', [dy.toStringAsFixed(2)])),
+        _bold(expTr('仍在上升')),
+        TextSpan(text: expTr('，向右移动可以增大目标值。')),
       ];
     } else {
       msg = [
-        TextSpan(text: "当前 f'(x) = ${dy.toStringAsFixed(2)} < 0，函数"),
-        _bold('已在下降'),
-        const TextSpan(text: '，向左移动可以增大目标值。'),
+        TextSpan(text: expTrf('当前 f\'(x) = {0} < 0，函数', [dy.toStringAsFixed(2)])),
+        _bold(expTr('已在下降')),
+        TextSpan(text: expTr('，向左移动可以增大目标值。')),
       ];
     }
     return [
@@ -158,7 +156,7 @@ class _Senior06OptimizationProblemSimulatorState
       const TextSpan(text: '\n'),
       TextSpan(text: sc.formula),
       const TextSpan(text: '\n'),
-      _bold('最优值：${sc.optLabel}'),
+      _bold(expTrf('最优值：{0}', [sc.optLabel])),
     ];
   }
 
@@ -449,7 +447,7 @@ class _OptimizationPainter extends CustomPainter {
     canvas.drawCircle(Offset(xOptPx, yOptPx), 6, Paint()..color = _teal);
     _text(
       canvas,
-      '最大值 ${yOpt.toStringAsFixed(1)}（x=${_jsNum(xOpt)}）',
+      expTrf('最大值 {0}（x={1}）', [yOpt.toStringAsFixed(1), _jsNum(xOpt)]),
       xOptPx + 8,
       yOptPx - 2,
       color: _teal,
@@ -504,8 +502,7 @@ class _OptimizationPainter extends CustomPainter {
     // 导数数值标签
     _text(
       canvas,
-      'x=${xc.toStringAsFixed(2)}, f(x)=${yCur.toStringAsFixed(1)}, '
-          "f'(x)=${slope.toStringAsFixed(2)}",
+      'x=${xc.toStringAsFixed(2)}, f(x)=${yCur.toStringAsFixed(1)}, '"f'(x)=${slope.toStringAsFixed(2)}",
       _padL + 4,
       chartTop + 2,
       color: _amber,
@@ -581,7 +578,7 @@ class _OptimizationPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '宽 = ${x.toStringAsFixed(1)}m',
+      expTrf('宽 = {0}m', [x.toStringAsFixed(1)]),
       cx,
       ry - 2,
       color: _ink,
@@ -591,7 +588,7 @@ class _OptimizationPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '长 = ${len.toStringAsFixed(1)}m',
+      expTrf('长 = {0}m', [len.toStringAsFixed(1)]),
       rx + rw + 6,
       cy,
       color: _ink,
@@ -612,7 +609,7 @@ class _OptimizationPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '← 拖动图表调整宽度 →',
+      expTr('← 拖动图表调整宽度 →'),
       cx,
       sceneH - 8,
       color: _ink2,
@@ -654,7 +651,7 @@ class _OptimizationPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '定价 = ${p.toStringAsFixed(0)}元',
+      expTrf('定价 = {0}元', [p.toStringAsFixed(0)]),
       cx,
       cy - profit * scale - 4,
       color: _ink,
@@ -665,7 +662,7 @@ class _OptimizationPainter extends CustomPainter {
     final qShow = math.max(0.0, q);
     _text(
       canvas,
-      '需求 = ${qShow.toStringAsFixed(0)}件',
+      expTrf('需求 = {0}件', [qShow.toStringAsFixed(0)]),
       cx,
       cy + 8,
       color: _ink,
@@ -675,7 +672,7 @@ class _OptimizationPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '利润 = ${profit.toStringAsFixed(0)}元',
+      expTrf('利润 = {0}元', [profit.toStringAsFixed(0)]),
       cx + barW / 2 + 8,
       cy - profit * scale / 2,
       color: barColor,
@@ -735,8 +732,7 @@ class _OptimizationPainter extends CustomPainter {
     }
     _text(
       canvas,
-      'V = ${vol.toStringAsFixed(1)} cm³  '
-      '(x=${x.toStringAsFixed(2)}, 边长=${side.toStringAsFixed(2)})',
+      expTrf('V = {0} cm³  (x={1}, 边长={2})', [vol.toStringAsFixed(1), x.toStringAsFixed(2), side.toStringAsFixed(2)]),
       cx,
       ry + s + 6,
       color: _blue,

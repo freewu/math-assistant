@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 平均分与除法（小学 · 除法 · 分解）。
 class Primary10EqualSharingDivision extends StatefulWidget {
@@ -52,9 +53,9 @@ class _Primary10EqualSharingDivisionState
   }
 
   String get _buttonLabel {
-    if (_running) return '分配中…';
-    if (_completed) return '重新分配';
-    return '▶ 开始分糖果';
+    if (_running) return expTr('分配中…');
+    if (_completed) return expTr('重新分配');
+    return expTr('▶ 开始分糖果');
   }
 
   int get _delayMs {
@@ -147,7 +148,7 @@ class _Primary10EqualSharingDivisionState
             children: [
               Expanded(
                 child: ExperimentSliderField(
-                  label: '🍬 糖果总数',
+                  label: expTr('🍬 糖果总数'),
                   value: _total,
                   min: 2,
                   max: 24,
@@ -157,7 +158,7 @@ class _Primary10EqualSharingDivisionState
               const SizedBox(width: 14),
               Expanded(
                 child: ExperimentSliderField(
-                  label: '👧 小朋友人数',
+                  label: expTr('👧 小朋友人数'),
                   value: _groups,
                   min: 2,
                   max: 6,
@@ -214,7 +215,7 @@ class _Primary10EqualSharingDivisionState
             ),
             const SizedBox(width: 8),
             Expanded(
-              child: OutlinedButton(onPressed: _reset, child: const Text('重置')),
+              child: OutlinedButton(onPressed: _reset, child: Text(expTr('重置'))),
             ),
           ],
         ),
@@ -225,7 +226,7 @@ class _Primary10EqualSharingDivisionState
               child: Text(
                 rem == 0
                     ? '$_total ÷ $_groups = $quo'
-                    : '$_total ÷ $_groups = $quo ……余 $rem',
+                    : expTrf('{0} ÷ {1} = {2} ……余 {3}', [_total, _groups, quo, rem]),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 18,
@@ -239,13 +240,8 @@ class _Primary10EqualSharingDivisionState
           const SizedBox(height: 12),
           ExperimentFeedbackCard(
             text: rem == 0
-                ? '你把 $_total 颗糖平均分给了 $_groups 人，每人得到 $quo 颗。\n'
-                      '除法的含义就是：把总量平均分成几份，每份是多少。\n'
-                      '$_total ÷ $_groups = $quo，可以用乘法验算：'
-                      '$_groups × $quo = $_total。'
-                : '你把 $_total 颗糖尽量平均分给了 $_groups 人，'
-                      '每人得到 $quo 颗，还剩 $rem 颗分不下去（这叫余数）。\n'
-                      '$_total ÷ $_groups = $quo 余 $rem',
+                ? expTrf('你把 {0} 颗糖平均分给了 {1} 人，每人得到 {2} 颗。\n除法的含义就是：把总量平均分成几份，每份是多少。\n{3} ÷ {4} = {5}，可以用乘法验算：{6} × {7} = {8}。', [_total, _groups, quo, _total, _groups, quo, _groups, quo, _total])
+                : expTrf('你把 {0} 颗糖尽量平均分给了 {1} 人，每人得到 {2} 颗，还剩 {3} 颗分不下去（这叫余数）。\n{4} ÷ {5} = {6} 余 {7}', [_total, _groups, quo, rem, _total, _groups, quo, rem]),
           ),
         ],
       ],
@@ -303,13 +299,13 @@ class _SharingPainter extends CustomPainter {
     // 标题
     String title;
     if (distributed == 0) {
-      title = '糖果堆好了，点"开始分糖果"';
+      title = expTr('糖果堆好了，点"开始分糖果"');
     } else if (distributed < total) {
       final round = (distributed - 1) ~/ groups + 1;
       final totalRounds = (total / groups).ceil();
-      title = '第 $round/$totalRounds 轮分配';
+      title = expTrf('第 {0}/{1} 轮分配', [round, totalRounds]);
     } else {
-      title = '全部分完！';
+      title = expTr('全部分完！');
     }
     _label(
       canvas,
@@ -328,7 +324,7 @@ class _SharingPainter extends CustomPainter {
       final pileY = src.dy + 20;
       _label(
         canvas,
-        '剩余 $remaining 颗',
+        expTrf('剩余 {0} 颗', [remaining]),
         pileX,
         pileY - 5,
         color: AppColors.textSecondary,
@@ -472,7 +468,7 @@ class _SharingPainter extends CustomPainter {
     );
     _label(
       canvas,
-      '第${idx + 1}人',
+      expTrf('第{0}人', [idx + 1]),
       x,
       y + 35,
       color: AppColors.textSecondary,

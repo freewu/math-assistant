@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 几何体表面积探索器（初中 · 立体几何 · 变换）。
 class Junior07SurfaceAreaExplorer extends StatefulWidget {
@@ -55,16 +56,16 @@ class _Junior07SurfaceAreaExplorerState
   String _quizFeedback = '';
   int _quizFeedbackKind = 0;
 
-  static const _defs = {
-    'cuboid': [('l', '长 l', 1, 10), ('w', '宽 w', 1, 10), ('h', '高 h', 1, 10)],
-    'cylinder': [('r', '半径 r', 1, 8), ('h2', '高 h', 1, 10)],
-    'cone': [('rc', '底面半径 r', 1, 8), ('hc', '高 h', 1, 10)],
+  static final _defs = {
+    'cuboid': [('l', expTr('长 l'), 1, 10), ('w', expTr('宽 w'), 1, 10), ('h', expTr('高 h'), 1, 10)],
+    'cylinder': [('r', expTr('半径 r'), 1, 8), ('h2', expTr('高 h'), 1, 10)],
+    'cone': [('rc', expTr('底面半径 r'), 1, 8), ('hc', expTr('高 h'), 1, 10)],
   };
 
-  static const _hints = {
-    'cuboid': '长方体有6个面：顶面、底面、前面、后面、左面、右面。每对相对的面面积相等。',
-    'cylinder': '圆柱体侧面展开后是一个矩形，长 = 2πr（底面周长），宽 = h（高）。',
-    'cone': '圆锥体侧面展开后是一个扇形，母线 l = √(r²+h²) 是扇形的半径。',
+  static final _hints = {
+    'cuboid': expTr('长方体有6个面：顶面、底面、前面、后面、左面、右面。每对相对的面面积相等。'),
+    'cylinder': expTr('圆柱体侧面展开后是一个矩形，长 = 2πr（底面周长），宽 = h（高）。'),
+    'cone': expTr('圆锥体侧面展开后是一个扇形，母线 l = √(r²+h²) 是扇形的半径。'),
   };
 
   @override
@@ -145,34 +146,34 @@ class _Junior07SurfaceAreaExplorerState
       final h = _randInt(2, 8);
       final pick = _rng.nextInt(3);
       if (pick == 0) {
-        q = '一个长方体，长$l、宽$w、高$h，表面积是多少？';
+        q = expTrf('一个长方体，长{0}、宽{1}、高{2}，表面积是多少？', [l, w, h]);
         a = (2 * (l * w + l * h + w * h)).toDouble();
-        ps = [('长', '$l'), ('宽', '$w'), ('高', '$h')];
+        ps = [(expTr('长'), '$l'), (expTr('宽'), '$w'), (expTr('高'), '$h')];
       } else if (pick == 1) {
-        q = '长方体前面和后面的面积之和是多少？';
+        q = expTr('长方体前面和后面的面积之和是多少？');
         a = (2 * l * h).toDouble();
-        ps = [('长', '$l'), ('高', '$h')];
+        ps = [(expTr('长'), '$l'), (expTr('高'), '$h')];
       } else {
-        q = '长方体顶面和底面的面积之和是多少？';
+        q = expTr('长方体顶面和底面的面积之和是多少？');
         a = (2 * l * w).toDouble();
-        ps = [('长', '$l'), ('宽', '$w')];
+        ps = [(expTr('长'), '$l'), (expTr('宽'), '$w')];
       }
     } else if (qShape == 'cylinder') {
       final r = _randInt(2, 6);
       final h2 = _randInt(3, 8);
       final pick = _rng.nextInt(3);
       if (pick == 0) {
-        q = '一个圆柱体，半径$r、高$h2，侧面展开面积是多少？（π≈3.14，答案保留1位小数）';
+        q = expTrf('一个圆柱体，半径{0}、高{1}，侧面展开面积是多少？（π≈3.14，答案保留1位小数）', [r, h2]);
         a = _parse1(2 * 3.14 * r * h2);
-        ps = [('半径r', '$r'), ('高h', '$h2')];
+        ps = [(expTr('半径r'), '$r'), (expTr('高h'), '$h2')];
       } else if (pick == 1) {
-        q = '圆柱体底面圆的面积是多少？（π≈3.14，保留1位小数）';
+        q = expTr('圆柱体底面圆的面积是多少？（π≈3.14，保留1位小数）');
         a = _parse1(3.14 * r * r);
-        ps = [('半径r', '$r')];
+        ps = [(expTr('半径r'), '$r')];
       } else {
-        q = '圆柱体总表面积是多少？（π≈3.14，保留1位小数）';
+        q = expTr('圆柱体总表面积是多少？（π≈3.14，保留1位小数）');
         a = _parse1(2 * 3.14 * r * r + 2 * 3.14 * r * h2);
-        ps = [('半径r', '$r'), ('高h', '$h2')];
+        ps = [(expTr('半径r'), '$r'), (expTr('高h'), '$h2')];
       }
     } else {
       final rc = _randInt(2, 5);
@@ -180,17 +181,17 @@ class _Junior07SurfaceAreaExplorerState
       final l = math.sqrt(rc * rc + hc * hc);
       final pick = _rng.nextInt(3);
       if (pick == 0) {
-        q = '圆锥体侧面积是多少？（π≈3.14，母线l=√(r²+h²)，保留1位小数）';
+        q = expTr('圆锥体侧面积是多少？（π≈3.14，母线l=√(r²+h²)，保留1位小数）');
         a = _parse1(3.14 * rc * l);
-        ps = [('底面半径r', '$rc'), ('高h', '$hc'), ('母线l', l.toStringAsFixed(2))];
+        ps = [(expTr('底面半径r'), '$rc'), (expTr('高h'), '$hc'), (expTr('母线l'), l.toStringAsFixed(2))];
       } else if (pick == 1) {
-        q = '圆锥体总表面积是多少？（π≈3.14，保留1位小数）';
+        q = expTr('圆锥体总表面积是多少？（π≈3.14，保留1位小数）');
         a = _parse1(3.14 * rc * rc + 3.14 * rc * l);
-        ps = [('底面半径r', '$rc'), ('高h', '$hc'), ('母线l', l.toStringAsFixed(2))];
+        ps = [(expTr('底面半径r'), '$rc'), (expTr('高h'), '$hc'), (expTr('母线l'), l.toStringAsFixed(2))];
       } else {
-        q = '圆锥体底面圆的面积是多少？（π≈3.14，保留1位小数）';
+        q = expTr('圆锥体底面圆的面积是多少？（π≈3.14，保留1位小数）');
         a = _parse1(3.14 * rc * rc);
-        ps = [('底面半径r', '$rc')];
+        ps = [(expTr('底面半径r'), '$rc')];
       }
     }
     _quizAnswer = a;
@@ -216,7 +217,7 @@ class _Junior07SurfaceAreaExplorerState
     final userVal = double.tryParse(raw);
     if (userVal == null || userVal.isNaN) {
       setState(() {
-        _quizFeedback = '请输入一个数字。';
+        _quizFeedback = expTr('请输入一个数字。');
         _quizFeedbackKind = 0;
       });
       return;
@@ -226,11 +227,11 @@ class _Junior07SurfaceAreaExplorerState
     setState(() {
       if (diff <= tol) {
         _quizInputState = 'correct';
-        _quizFeedback = '正确！换一题试试？点击右上角 ↻';
+        _quizFeedback = expTr('正确！换一题试试？点击右上角 ↻');
         _quizFeedbackKind = 1;
       } else {
         _quizInputState = 'wrong';
-        _quizFeedback = '还差一点，正确答案是 ${_fmtAnswer(_quizAnswer)}。再想想公式？';
+        _quizFeedback = expTrf('还差一点，正确答案是 {0}。再想想公式？', [_fmtAnswer(_quizAnswer)]);
         _quizFeedbackKind = 2;
       }
     });
@@ -249,7 +250,7 @@ class _Junior07SurfaceAreaExplorerState
     final rc = _params['rc']!;
     final hc = _params['hc']!;
     final l = math.sqrt(rc * rc + hc * hc);
-    return '母线 l = √(r²+h²) ≈ ${l.toStringAsFixed(2)}';
+    return expTrf('母线 l = √(r²+h²) ≈ {0}', [l.toStringAsFixed(2)]);
   }
 
   List<(String, String, int)> _formulaParts() {
@@ -258,26 +259,26 @@ class _Junior07SurfaceAreaExplorerState
       final w = _params['w']!;
       final h = _params['h']!;
       return [
-        ('顶面 + 底面', '2×$l×$w = ${2 * l * w}', 0),
-        ('前面 + 后面', '2×$l×$h = ${2 * l * h}', 1),
-        ('左面 + 右面', '2×$w×$h = ${2 * w * h}', 2),
+        (expTr('顶面 + 底面'), '2×$l×$w = ${2 * l * w}', 0),
+        (expTr('前面 + 后面'), '2×$l×$h = ${2 * l * h}', 1),
+        (expTr('左面 + 右面'), '2×$w×$h = ${2 * w * h}', 2),
       ];
     }
     if (_shape == 'cylinder') {
       final r = _params['r']!;
       final h2 = _params['h2']!;
       return [
-        ('顶面 + 底面', '2π×$r² ≈ ${_piStr(2 * math.pi * r * r)}', 0),
-        ('侧面（矩形）', '2π×$r×$h2 ≈ ${_piStr(2 * math.pi * r * h2)}', 1),
+        (expTr('顶面 + 底面'), '2π×$r² ≈ ${_piStr(2 * math.pi * r * r)}', 0),
+        (expTr('侧面（矩形）'), '2π×$r×$h2 ≈ ${_piStr(2 * math.pi * r * h2)}', 1),
       ];
     }
     final rc = _params['rc']!;
     final hc = _params['hc']!;
     final l = math.sqrt(rc * rc + hc * hc);
     return [
-      ('底面', 'π×$rc² ≈ ${_piStr(math.pi * rc * rc)}', 0),
+      (expTr('底面'), 'π×$rc² ≈ ${_piStr(math.pi * rc * rc)}', 0),
       (
-        '侧面（扇形）',
+        expTr('侧面（扇形）'),
         'π×$rc×${l.toStringAsFixed(2)} ≈ ${_piStr(math.pi * rc * l)}',
         1,
       ),
@@ -313,7 +314,7 @@ class _Junior07SurfaceAreaExplorerState
           children: [
             Expanded(
               child: _ShapeTab(
-                label: '长方体',
+                label: expTr('长方体'),
                 active: _shape == 'cuboid',
                 onTap: () => _setShape('cuboid'),
               ),
@@ -321,7 +322,7 @@ class _Junior07SurfaceAreaExplorerState
             const SizedBox(width: 6),
             Expanded(
               child: _ShapeTab(
-                label: '圆柱体',
+                label: expTr('圆柱体'),
                 active: _shape == 'cylinder',
                 onTap: () => _setShape('cylinder'),
               ),
@@ -329,7 +330,7 @@ class _Junior07SurfaceAreaExplorerState
             const SizedBox(width: 6),
             Expanded(
               child: _ShapeTab(
-                label: '圆锥体',
+                label: expTr('圆锥体'),
                 active: _shape == 'cone',
                 onTap: () => _setShape('cone'),
               ),
@@ -341,7 +342,7 @@ class _Junior07SurfaceAreaExplorerState
           children: [
             Expanded(
               child: _ModeTab(
-                label: '立体图',
+                label: expTr('立体图'),
                 active: _mode == '3d',
                 onTap: () => _setMode('3d'),
               ),
@@ -349,7 +350,7 @@ class _Junior07SurfaceAreaExplorerState
             const SizedBox(width: 6),
             Expanded(
               child: _ModeTab(
-                label: '展开图',
+                label: expTr('展开图'),
                 active: _mode == 'net',
                 onTap: () => _setMode('net'),
               ),
@@ -375,7 +376,7 @@ class _Junior07SurfaceAreaExplorerState
                     right: 0,
                     child: IgnorePointer(
                       child: Text(
-                        _mode == '3d' ? '拖动旋转 · 滚轮缩放' : '拖动平移 · 滚轮缩放',
+                        _mode == '3d' ? expTr('拖动旋转 · 滚轮缩放') : expTr('拖动平移 · 滚轮缩放'),
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 11,
@@ -396,7 +397,7 @@ class _Junior07SurfaceAreaExplorerState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '参数调整',
+                expTr('参数调整'),
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -417,7 +418,7 @@ class _Junior07SurfaceAreaExplorerState
               Divider(color: AppColors.outline, height: 1),
               const SizedBox(height: 10),
               Text(
-                '提示',
+                expTr('提示'),
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -443,7 +444,7 @@ class _Junior07SurfaceAreaExplorerState
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '表面积公式',
+                expTr('表面积公式'),
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -486,7 +487,7 @@ class _Junior07SurfaceAreaExplorerState
                   children: [
                     Expanded(
                       child: Text(
-                        '表面积 S =',
+                        expTr('表面积 S ='),
                         style: TextStyle(
                           fontSize: 13,
                           color: AppColors.textSecondary,
@@ -517,7 +518,7 @@ class _Junior07SurfaceAreaExplorerState
                 children: [
                   Expanded(
                     child: Text(
-                      '随堂测验',
+                      expTr('随堂测验'),
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -527,7 +528,7 @@ class _Junior07SurfaceAreaExplorerState
                     ),
                   ),
                   IconButton(
-                    tooltip: '换一题',
+                    tooltip: expTr('换一题'),
                     visualDensity: VisualDensity.compact,
                     onPressed: _newQuiz,
                     icon: Icon(
@@ -603,7 +604,7 @@ class _Junior07SurfaceAreaExplorerState
                       ],
                       onSubmitted: (_) => _checkQuiz(),
                       decoration: InputDecoration(
-                        hintText: '输入答案',
+                        hintText: expTr('输入答案'),
                         isDense: true,
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 12,
@@ -635,7 +636,7 @@ class _Junior07SurfaceAreaExplorerState
                     ),
                   ),
                   const SizedBox(width: 8),
-                  FilledButton(onPressed: _checkQuiz, child: const Text('检查')),
+                  FilledButton(onPressed: _checkQuiz, child: Text(expTr('检查'))),
                 ],
               ),
               if (_quizFeedback.isNotEmpty) ...[
@@ -1079,7 +1080,7 @@ class _Solid3DPainter extends CustomPainter {
         const Color(0xFFE1F5EE),
         const Color(0xFF0F6E56),
         const Color(0xFF085041),
-        '前面',
+        expTr('前面'),
         '$l×$h=${l * h}',
       ),
       (
@@ -1087,7 +1088,7 @@ class _Solid3DPainter extends CustomPainter {
         const Color(0xFFE1F5EE),
         const Color(0xFF0F6E56),
         const Color(0xFF085041),
-        '后面',
+        expTr('后面'),
         '$l×$h=${l * h}',
       ),
       (
@@ -1095,7 +1096,7 @@ class _Solid3DPainter extends CustomPainter {
         const Color(0xFFFAEEDA),
         const Color(0xFF854F0B),
         const Color(0xFF633806),
-        '底面',
+        expTr('底面'),
         '$l×$w=${l * w}',
       ),
       (
@@ -1103,7 +1104,7 @@ class _Solid3DPainter extends CustomPainter {
         const Color(0xFFE6F1FB),
         const Color(0xFF185FA5),
         const Color(0xFF0C447C),
-        '顶面',
+        expTr('顶面'),
         '$l×$w=${l * w}',
       ),
       (
@@ -1111,7 +1112,7 @@ class _Solid3DPainter extends CustomPainter {
         const Color(0xFFF5E8FB),
         const Color(0xFF7040A0),
         const Color(0xFF4A2080),
-        '左面',
+        expTr('左面'),
         '$w×$h=${w * h}',
       ),
       (
@@ -1119,7 +1120,7 @@ class _Solid3DPainter extends CustomPainter {
         const Color(0xFFF5E8FB),
         const Color(0xFF7040A0),
         const Color(0xFF4A2080),
-        '右面',
+        expTr('右面'),
         '$w×$h=${w * h}',
       ),
     ];
@@ -1177,7 +1178,7 @@ class _Solid3DPainter extends CustomPainter {
     final bc = _avg(projBot);
     _text(
       canvas,
-      '底面',
+      expTr('底面'),
       bc.dx,
       bc.dy - 6,
       color: const Color(0xFF633806),
@@ -1214,7 +1215,7 @@ class _Solid3DPainter extends CustomPainter {
     final sc = _avg([lBot, lTop, rTop, rBot]);
     _text(
       canvas,
-      '侧面',
+      expTr('侧面'),
       sc.dx,
       sc.dy - 6,
       color: const Color(0xFF085041),
@@ -1247,7 +1248,7 @@ class _Solid3DPainter extends CustomPainter {
     final tc = _avg(projTop);
     _text(
       canvas,
-      '顶面',
+      expTr('顶面'),
       tc.dx,
       tc.dy - 6,
       color: const Color(0xFF0C447C),
@@ -1296,7 +1297,7 @@ class _Solid3DPainter extends CustomPainter {
     final bc = _avg(projBase);
     _text(
       canvas,
-      '底面',
+      expTr('底面'),
       bc.dx,
       bc.dy,
       color: const Color(0xFF633806),
@@ -1333,7 +1334,7 @@ class _Solid3DPainter extends CustomPainter {
     final scy = (projApex.y + projL.y + projR.y) / 3 - 10;
     _text(
       canvas,
-      '侧面',
+      expTr('侧面'),
       scx,
       scy,
       color: const Color(0xFF085041),
@@ -1554,7 +1555,7 @@ class _NetPainter extends CustomPainter {
             const Color(0xFFE6F1FB),
             const Color(0xFF185FA5),
             const Color(0xFF0C447C),
-            '顶面',
+            expTr('顶面'),
             '$l×$w=${l * w}',
           ),
           (
@@ -1565,7 +1566,7 @@ class _NetPainter extends CustomPainter {
             const Color(0xFFE1F5EE),
             const Color(0xFF0F6E56),
             const Color(0xFF085041),
-            '前面',
+            expTr('前面'),
             '$l×$h=${l * h}',
           ),
           (
@@ -1576,7 +1577,7 @@ class _NetPainter extends CustomPainter {
             const Color(0xFFFAEEDA),
             const Color(0xFF854F0B),
             const Color(0xFF633806),
-            '底面',
+            expTr('底面'),
             '$l×$w=${l * w}',
           ),
           (
@@ -1587,7 +1588,7 @@ class _NetPainter extends CustomPainter {
             const Color(0xFFF5E8FB),
             const Color(0xFF7040A0),
             const Color(0xFF4A2080),
-            '左面',
+            expTr('左面'),
             '$w×$h=${w * h}',
           ),
           (
@@ -1598,7 +1599,7 @@ class _NetPainter extends CustomPainter {
             const Color(0xFFF5E8FB),
             const Color(0xFF7040A0),
             const Color(0xFF4A2080),
-            '右面',
+            expTr('右面'),
             '$w×$h=${w * h}',
           ),
           (
@@ -1609,7 +1610,7 @@ class _NetPainter extends CustomPainter {
             const Color(0xFFE1F5EE),
             const Color(0xFF0F6E56),
             const Color(0xFF085041),
-            '后面',
+            expTr('后面'),
             '$l×$h=${l * h}',
           ),
         ];
@@ -1646,7 +1647,7 @@ class _NetPainter extends CustomPainter {
     final op2 = p > 0.3 ? (p - 0.3) / 0.7 : 0.0;
     _text(
       canvas,
-      '侧面（展开矩形）',
+      expTr('侧面（展开矩形）'),
       0,
       0,
       color: const Color(0xFF085041),
@@ -1674,7 +1675,7 @@ class _NetPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '顶面',
+      expTr('顶面'),
       0,
       topCurY - 6,
       color: const Color(0xFF0C447C),
@@ -1703,7 +1704,7 @@ class _NetPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '底面',
+      expTr('底面'),
       0,
       botCurY - 6,
       color: const Color(0xFF633806),
@@ -1759,7 +1760,7 @@ class _NetPainter extends CustomPainter {
     final op = p > 0.4 ? (p - 0.4) / 0.6 : 0.0;
     _text(
       canvas,
-      '侧面（扇形）',
+      expTr('侧面（扇形）'),
       0,
       scy + rBig * 0.45,
       color: const Color(0xFF085041),
@@ -1791,7 +1792,7 @@ class _NetPainter extends CustomPainter {
     final opBot = p > 0.5 ? (p - 0.5) * 2 : 0.0;
     _text(
       canvas,
-      '底面',
+      expTr('底面'),
       0,
       botCY - 6,
       color: const Color(0xFF633806),

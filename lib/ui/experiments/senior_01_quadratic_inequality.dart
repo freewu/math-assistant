@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 一元二次不等式图像解题器（高中 · 不等式 · 变换）。
 class Senior01QuadraticInequality extends StatefulWidget {
@@ -48,27 +49,27 @@ _SolutionResult _getSolution(double a, double b, double c, String op) {
   if (delta < 0) {
     final fSign = a > 0 ? 1 : -1;
     if ((gt && fSign > 0) || (!gt && fSign < 0)) {
-      return const _SolutionResult('all', '(-∞, +∞)（全体实数）');
+      return _SolutionResult('all', expTr('(-∞, +∞)（全体实数）'));
     }
-    return const _SolutionResult('empty', '∅（空集）');
+    return _SolutionResult('empty', expTr('∅（空集）'));
   }
   if (delta.abs() < 1e-9) {
     final x0 = roots[0];
     final xs = x0.toStringAsFixed(2);
     if (gt) {
-      return _SolutionResult('point_excl', 'x ≠ $xs（即 (-∞,$xs) ∪ ($xs,+∞)）');
+      return _SolutionResult('point_excl', expTrf('x ≠ {0}（即 (-∞,{1}) ∪ ({2},+∞)）', [xs, xs, xs]));
     }
     if (incl && !gt) {
       return _SolutionResult('point', 'x = $xs');
     }
     if (!incl && !gt) {
-      return const _SolutionResult('empty', '∅（空集）');
+      return _SolutionResult('empty', expTr('∅（空集）'));
     }
-    return const _SolutionResult('all', '(-∞, +∞)（全体实数）');
+    return _SolutionResult('all', expTr('(-∞, +∞)（全体实数）'));
   }
   final x1 = roots[0].toStringAsFixed(2);
   final x2 = roots[1].toStringAsFixed(2);
-  final outerText = 'x < $x1 或 x > $x2${incl ? '（含端点）' : ''}';
+  final outerText = expTrf('x < {0} 或 x > {1}{2}', [x1, x2, incl ? expTr('（含端点）') : '']);
   final innerText = '${incl ? '[' : '('}$x1, $x2${incl ? ']' : ')'}';
   if (a > 0) {
     if (gt) return _SolutionResult('outer', outerText);
@@ -177,21 +178,21 @@ class _Senior01QuadraticInequalityState
     final List<InlineSpan> spans;
     if (delta < 0 && a > 0) {
       spans = [
-        const TextSpan(text: 'Δ < 0 且 a > 0：抛物线'),
-        _bold('整体在 x 轴上方'),
-        const TextSpan(text: '，f(x) > 0 对所有 x 成立，f(x) < 0 无解。'),
+        TextSpan(text: expTr('Δ < 0 且 a > 0：抛物线')),
+        _bold(expTr('整体在 x 轴上方')),
+        TextSpan(text: expTr('，f(x) > 0 对所有 x 成立，f(x) < 0 无解。')),
       ];
     } else if (delta < 0 && a < 0) {
       spans = [
-        const TextSpan(text: 'Δ < 0 且 a < 0：抛物线'),
-        _bold('整体在 x 轴下方'),
-        const TextSpan(text: '，f(x) < 0 对所有 x 成立，f(x) > 0 无解。'),
+        TextSpan(text: expTr('Δ < 0 且 a < 0：抛物线')),
+        _bold(expTr('整体在 x 轴下方')),
+        TextSpan(text: expTr('，f(x) < 0 对所有 x 成立，f(x) > 0 无解。')),
       ];
     } else if (delta.abs() < 1e-9) {
       spans = [
-        const TextSpan(text: 'Δ = 0：抛物线与 x 轴'),
-        _bold('相切'),
-        const TextSpan(text: '（只有一个根），f(x) ≥ 0 或 ≤ 0 时端点要区别对待。'),
+        TextSpan(text: expTr('Δ = 0：抛物线与 x 轴')),
+        _bold(expTr('相切')),
+        TextSpan(text: expTr('（只有一个根），f(x) ≥ 0 或 ≤ 0 时端点要区别对待。')),
       ];
     } else if (a > 0) {
       final opStr = _op
@@ -200,22 +201,22 @@ class _Senior01QuadraticInequalityState
           .replaceAll('<0', '< 0')
           .replaceAll('≤0', '≤ 0');
       spans = [
-        const TextSpan(text: 'Δ > 0 且 a > 0（开口向上）：'),
-        _bold('两根之间 f(x) < 0'),
-        TextSpan(text: '，两根之外 f(x) > 0。\n蓝色高亮区域即当前不等式 f(x) $opStr 的解集。'),
+        TextSpan(text: expTr('Δ > 0 且 a > 0（开口向上）：')),
+        _bold(expTr('两根之间 f(x) < 0')),
+        TextSpan(text: expTrf('，两根之外 f(x) > 0。\n蓝色高亮区域即当前不等式 f(x) {0} 的解集。', [opStr])),
       ];
     } else {
       spans = [
-        const TextSpan(text: 'Δ > 0 且 a < 0（开口向下）：'),
-        _bold('两根之间 f(x) > 0'),
-        const TextSpan(text: '，两根之外 f(x) < 0。\n规律与 a > 0 相反！注意开口方向决定解集形状。'),
+        TextSpan(text: expTr('Δ > 0 且 a < 0（开口向下）：')),
+        _bold(expTr('两根之间 f(x) > 0')),
+        TextSpan(text: expTr('，两根之外 f(x) < 0。\n规律与 a > 0 相反！注意开口方向决定解集形状。')),
       ];
     }
     return Text.rich(
       TextSpan(
         style: style,
         children: [
-          _bold('数形结合解题法'),
+          _bold(expTr('数形结合解题法')),
           const TextSpan(text: '：'),
           ...spans,
         ],
@@ -237,7 +238,7 @@ class _Senior01QuadraticInequalityState
           children: [
             Expanded(
               child: _sliderBox(
-                label: 'a（开口方向）',
+                label: expTr('a（开口方向）'),
                 valueText: 'a = ${_jsNum(a)}',
                 sliderValue: _rawA,
                 min: -3,
@@ -353,7 +354,7 @@ class _Senior01QuadraticInequalityState
             border: Border.all(color: _blue, width: 2),
           ),
           child: Text(
-            '解集：${sol.text}',
+            expTrf('解集：{0}', [sol.text]),
             textAlign: TextAlign.center,
             style: const TextStyle(
               fontSize: 16,
@@ -583,10 +584,10 @@ class _QuadraticInequalityPainter extends CustomPainter {
       baseline: 'top',
     );
     final deltaText = delta < 0
-        ? 'Δ < 0（无实根）'
+        ? expTr('Δ < 0（无实根）')
         : (delta == 0
-              ? 'Δ = 0（重根）'
-              : 'Δ = ${delta.toStringAsFixed(2)} > 0（两根）');
+              ? expTr('Δ = 0（重根）')
+              : expTrf('Δ = {0} > 0（两根）', [delta.toStringAsFixed(2)]));
     _text(
       canvas,
       deltaText,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 角关系动态观察器（初中 · 角 · 比较）。
 class Junior22AngleRelationships extends StatefulWidget {
@@ -20,11 +21,11 @@ class _Junior22AngleRelationshipsState
   static const _teal = Color(0xFF0F6E56);
   static const _amber = Color(0xFF854F0B);
 
-  static const _modeLabels = [
-    ('vertical', '对顶角', '相等'),
-    ('supp', '补角', '和=180°'),
-    ('comp', '余角', '和=90°'),
-    ('all', '综合', '四个角'),
+  static final _modeLabels = [
+    ('vertical', expTr('对顶角'), expTr('相等')),
+    ('supp', expTr('补角'), expTr('和=180°')),
+    ('comp', expTr('余角'), expTr('和=90°')),
+    ('all', expTr('综合'), expTr('四个角')),
   ];
 
   String _mode = 'vertical';
@@ -84,33 +85,33 @@ class _Junior22AngleRelationshipsState
         chips = [
           _chip('∠α = ${alpha.toStringAsFixed(1)}°', color: _blue),
           _chip('∠β = ${(180 - alpha).toStringAsFixed(1)}°', color: _amber),
-          _chip('和 = 180.0°'),
+          _chip(expTr('和 = 180.0°')),
         ];
         fbSpans = [
-          _bold('互补'),
+          _bold(expTr('互补')),
           TextSpan(
             text:
-                '：两角之和为180°。\n∠α=${alpha.toStringAsFixed(1)}°，∠β=${(180 - alpha).toStringAsFixed(1)}°，∠α+∠β=180°。拖动射线，两角始终互补。',
+                expTrf('：两角之和为180°。\n∠α={0}°，∠β={1}°，∠α+∠β=180°。拖动射线，两角始终互补。', [alpha.toStringAsFixed(1), (180 - alpha).toStringAsFixed(1)]),
           ),
         ];
       case 'comp':
         chips = [
           _chip('∠α = ${cl.toStringAsFixed(1)}°', color: _blue),
           _chip('∠β = ${(90 - cl).toStringAsFixed(1)}°', color: _amber),
-          _chip('和 = 90°'),
+          _chip(expTr('和 = 90°')),
         ];
         fbSpans = [
-          _bold('互余'),
+          _bold(expTr('互余')),
           TextSpan(
             text:
-                '：两角之和为90°。\n∠α=${cl.toStringAsFixed(1)}°，∠β=${(90 - cl).toStringAsFixed(1)}°，∠α+∠β=90°。拖动射线，两角始终互余。',
+                expTrf('：两角之和为90°。\n∠α={0}°，∠β={1}°，∠α+∠β=90°。拖动射线，两角始终互余。', [cl.toStringAsFixed(1), (90 - cl).toStringAsFixed(1)]),
           ),
         ];
       case 'all':
-        chips = [_chip('对顶角相等'), _chip('相邻角互补')];
+        chips = [_chip(expTr('对顶角相等')), _chip(expTr('相邻角互补'))];
         fbSpans = [
-          _bold('综合关系'),
-          const TextSpan(text: '：两直线相交形成4个角：对顶角相等（蓝色），相邻角互补（蓝+橙=180°）。'),
+          _bold(expTr('综合关系')),
+          TextSpan(text: expTr('：两直线相交形成4个角：对顶角相等（蓝色），相邻角互补（蓝+橙=180°）。')),
         ];
       default:
         final a1 = ((alpha % 90) + 90) % 90;
@@ -121,9 +122,9 @@ class _Junior22AngleRelationshipsState
           _chip('∠1+∠2 = 180°'),
         ];
         fbSpans = [
-          _bold('对顶角相等定理'),
-          const TextSpan(
-            text: '：两直线相交所得的对顶角相等。\n无论怎么旋转，蓝色的∠1始终等于∠3，橙色的∠2始终等于∠4——这就是"动中不变"的几何量。',
+          _bold(expTr('对顶角相等定理')),
+          TextSpan(
+            text: expTr('：两直线相交所得的对顶角相等。\n无论怎么旋转，蓝色的∠1始终等于∠3，橙色的∠2始终等于∠4——这就是"动中不变"的几何量。'),
           ),
         ];
     }
@@ -286,7 +287,7 @@ class _AnglePainter extends CustomPainter {
       _labelAng(canvas, cx, cy, 50, alpha + 270, alpha + 360, '∠4', _amber);
       _text(
         canvas,
-        '蓝色=对顶角（∠1=∠3），橙色=对顶角（∠2=∠4）',
+        expTr('蓝色=对顶角（∠1=∠3），橙色=对顶角（∠2=∠4）'),
         w / 2,
         8,
         color: _blue,
@@ -304,7 +305,7 @@ class _AnglePainter extends CustomPainter {
       _labelAng(canvas, cx, cy, 65, 360 - alpha, 360, '∠β', _amber);
       _text(
         canvas,
-        '补角：∠α + ∠β = 180°',
+        expTr('补角：∠α + ∠β = 180°'),
         w / 2,
         8,
         color: _ink,
@@ -331,7 +332,7 @@ class _AnglePainter extends CustomPainter {
       _labelAng(canvas, cx, cy2, 60, 270 + cl, 360, '∠β', _amber);
       _text(
         canvas,
-        '余角：∠α + ∠β = 90°',
+        expTr('余角：∠α + ∠β = 90°'),
         w / 2,
         8,
         color: _ink,
@@ -402,7 +403,7 @@ class _AnglePainter extends CustomPainter {
     canvas.drawCircle(Offset(cx, cy), 4, Paint()..color = _ink);
     _text(
       canvas,
-      '拖动旋转',
+      expTr('拖动旋转'),
       w / 2,
       h - 4,
       color: _ink2,

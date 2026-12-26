@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 条形图生成器（小学 · 统计与图表 · 比较）。
 class Primary18BarChartGenerator extends StatefulWidget {
@@ -17,27 +18,27 @@ class Primary18BarChartGenerator extends StatefulWidget {
 
 class _Primary18BarChartGeneratorState
     extends State<Primary18BarChartGenerator> {
-  static const _presets =
+  static final _presets =
       <String, ({List<String> labels, List<int> values, String title})>{
         'fruit': (
-          labels: ['苹果', '香蕉', '橙子', '葡萄', '草莓'],
+          labels: [expTr('苹果'), expTr('香蕉'), expTr('橙子'), expTr('葡萄'), expTr('草莓')],
           values: [12, 8, 15, 6, 10],
-          title: '水果销售量（个）',
+          title: expTr('水果销售量（个）'),
         ),
         'score': (
-          labels: ['语文', '数学', '英语', '科学', '美术'],
+          labels: [expTr('语文'), expTr('数学'), expTr('英语'), expTr('科学'), expTr('美术')],
           values: [88, 95, 82, 90, 78],
-          title: '各科测试成绩（分）',
+          title: expTr('各科测试成绩（分）'),
         ),
         'weather': (
-          labels: ['周一', '周二', '周三', '周四', '周五'],
+          labels: [expTr('周一'), expTr('周二'), expTr('周三'), expTr('周四'), expTr('周五')],
           values: [18, 22, 25, 20, 16],
-          title: '本周气温（℃）',
+          title: expTr('本周气温（℃）'),
         ),
         'hobby': (
-          labels: ['画画', '唱歌', '跑步', '读书', '游戏'],
+          labels: [expTr('画画'), expTr('唱歌'), expTr('跑步'), expTr('读书'), expTr('游戏')],
           values: [5, 8, 12, 7, 15],
-          title: '同学兴趣人数',
+          title: expTr('同学兴趣人数'),
         ),
       };
 
@@ -111,10 +112,7 @@ class _Primary18BarChartGeneratorState
         minIdx = i;
       }
     }
-    return '最多：${_labels[maxIdx]}（$maxVal），'
-        '最少：${_labels[minIdx]}（$minVal），总计：$sum。\n'
-        '条形越高代表数量越多，条形的高度由数据决定。'
-        '通过比较条形的长短，可以一眼看出各类别的大小关系。';
+    return expTrf('最多：{0}（{1}），最少：{2}（{3}），总计：{4}。\n条形越高代表数量越多，条形的高度由数据决定。通过比较条形的长短，可以一眼看出各类别的大小关系。', [_labels[maxIdx], maxVal, _labels[minIdx], minVal, sum]);
   }
 
   @override
@@ -126,7 +124,7 @@ class _Primary18BarChartGeneratorState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '数据输入（修改数字，图表同步更新）',
+                expTr('数据输入（修改数字，图表同步更新）'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -213,7 +211,7 @@ class _Primary18BarChartGeneratorState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '场景预设',
+                expTr('场景预设'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -226,19 +224,19 @@ class _Primary18BarChartGeneratorState
                 runSpacing: 6,
                 children: [
                   _PresetButton(
-                    label: '🍎水果销售',
+                    label: expTr('🍎水果销售'),
                     onTap: () => _loadPreset('fruit'),
                   ),
                   _PresetButton(
-                    label: '📝各科成绩',
+                    label: expTr('📝各科成绩'),
                     onTap: () => _loadPreset('score'),
                   ),
                   _PresetButton(
-                    label: '🌤每日气温',
+                    label: expTr('🌤每日气温'),
                     onTap: () => _loadPreset('weather'),
                   ),
                   _PresetButton(
-                    label: '🎮兴趣爱好',
+                    label: expTr('🎮兴趣爱好'),
                     onTap: () => _loadPreset('hobby'),
                   ),
                 ],

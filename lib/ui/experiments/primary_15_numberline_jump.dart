@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 数轴跳跃加减法（小学 · 数与运算 · 变换）。
 class Primary15NumberlineJump extends StatefulWidget {
@@ -68,11 +69,10 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
       _animating = false;
       _currentPos = _animResult;
       _equationResult(_animStart, _animSteps, _animOp, _animResult);
-      final dir = _animOp == 'add' ? '向右' : '向左';
+      final dir = _animOp == 'add' ? expTr('向右') : expTr('向左');
       final sym = _animOp == 'add' ? '+' : '−';
       _feedbackText =
-          '你$dir跳了 $_animSteps 格，从 $_animStart 到达了 $_animResult。'
-          '所以 $_animStart $sym $_animSteps = $_animResult。';
+          expTrf('你{0}跳了 {1} 格，从 {2} 到达了 {3}。所以 {4} {5} {6} = {7}。', [dir, _animSteps, _animStart, _animResult, _animStart, sym, _animSteps, _animResult]);
       _feedbackKind = _animOp;
       _feedbackVisible = true;
       _history.insert(0, (
@@ -146,7 +146,7 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
     final result = _op == 'add' ? _start + _steps : _start - _steps;
     if (result < _minVal || result > _maxVal) {
       setState(() {
-        _feedbackText = '结果超出数轴范围，请调整数字再试！';
+        _feedbackText = expTr('结果超出数轴范围，请调整数字再试！');
         _feedbackKind = 'neutral';
         _feedbackVisible = true;
         _equationVisible = false;
@@ -180,7 +180,7 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const _CardTitle('数轴'),
+              _CardTitle(expTr('数轴')),
               ClipRRect(
                 borderRadius: BorderRadius.circular(10),
                 child: SizedBox(
@@ -286,12 +286,12 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const _CardTitle('设置计算'),
+              _CardTitle(expTr('设置计算')),
               Row(
                 children: [
                   Expanded(
                     child: _NumberStepper(
-                      label: '起始数字',
+                      label: expTr('起始数字'),
                       value: _start,
                       enabled: enabled,
                       onChanged: _onStartChanged,
@@ -300,7 +300,7 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
                   const SizedBox(width: 12),
                   Expanded(
                     child: _NumberStepper(
-                      label: '跳跃步数',
+                      label: expTr('跳跃步数'),
                       value: _steps,
                       enabled: enabled,
                       onChanged: _onStepsChanged,
@@ -310,7 +310,7 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
               ),
               const SizedBox(height: 14),
               Text(
-                '运算符',
+                expTr('运算符'),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -322,7 +322,7 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
                 children: [
                   Expanded(
                     child: _OpButton(
-                      label: '＋ 加法',
+                      label: expTr('＋ 加法'),
                       selected: _op == 'add',
                       selectedColor: AppColors.secondary,
                       onTap: () => _setOp('add'),
@@ -331,7 +331,7 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
                   const SizedBox(width: 8),
                   Expanded(
                     child: _OpButton(
-                      label: '－ 减法',
+                      label: expTr('－ 减法'),
                       selected: _op == 'sub',
                       selectedColor: const Color(0xFFC83020),
                       onTap: () => _setOp('sub'),
@@ -349,8 +349,8 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 13),
                   ),
-                  child: const Text(
-                    '🐸 出发跳跃！',
+                  child: Text(
+                    expTr('🐸 出发跳跃！'),
                     style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -363,7 +363,7 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
                   style: OutlinedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 11),
                   ),
-                  child: const Text('↺ 重置'),
+                  child: Text(expTr('↺ 重置')),
                 ),
               ),
             ],
@@ -376,7 +376,7 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const _CardTitle('你发现了什么？'),
+              _CardTitle(expTr('你发现了什么？')),
               if (_feedbackVisible)
                 _FeedbackBox(text: _feedbackText, kind: _feedbackKind)
               else
@@ -392,7 +392,7 @@ class _Primary15NumberlineJumpState extends State<Primary15NumberlineJump>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const _CardTitle('计算记录'),
+                _CardTitle(expTr('计算记录')),
                 for (final h in _history)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 3),

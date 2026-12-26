@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 数的分解与组成（小学 · 数与运算 · 分解）。
 class Primary14NumberDecomposition extends StatefulWidget {
@@ -34,19 +35,18 @@ class _Primary14NumberDecompositionState
 
   String get _feedback {
     if (_splitAt == 0 || _splitAt == _target) {
-      return '把分割线移到中间，把方块分成两组！';
+      return expTr('把分割线移到中间，把方块分成两组！');
     }
     final n = _triedWays.length;
     if (n == 1) {
-      return '你把 $_target 分成了 $_splitAt 和 ${_target - _splitAt}。再试试其他分法。';
+      return expTrf('你把 {0} 分成了 {1} 和 {2}。再试试其他分法。', [_target, _splitAt, _target - _splitAt]);
     }
     if (n < _target ~/ 2) {
-      return '你已经试了 $n 种分法。不管怎么分，左边+右边总是等于 $_target。';
+      return expTrf('你已经试了 {0} 种分法。不管怎么分，左边+右边总是等于 {1}。', [n, _target]);
     }
     // 达到足够探索时进入第 2 阶段
     _stage = 2;
-    return '✨ 你探索了 $n 种分法！无论把 $_target 分成哪两部分，'
-        '加起来永远是 $_target。这就是"数的守恒"。';
+    return expTrf('✨ 你探索了 {0} 种分法！无论把 {1} 分成哪两部分，加起来永远是 {2}。这就是"数的守恒"。', [n, _target, _target]);
   }
 
   void _updateSplit(int newSplit) {
@@ -77,7 +77,7 @@ class _Primary14NumberDecompositionState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _CardLabel('选一个数'),
+              _CardLabel(expTr('选一个数')),
               Wrap(
                 spacing: 7,
                 runSpacing: 7,
@@ -98,7 +98,7 @@ class _Primary14NumberDecompositionState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _CardLabel('拖动中间的分割线，把方块分成两组'),
+              _CardLabel(expTr('拖动中间的分割线，把方块分成两组')),
               SizedBox(
                 height: 110,
                 width: double.infinity,
@@ -173,12 +173,12 @@ class _Primary14NumberDecompositionState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _CardLabel('探索步骤'),
+              _CardLabel(expTr('探索步骤')),
               Row(
                 children: [
                   Expanded(
                     child: _StageButton(
-                      label: '① 拖动分割',
+                      label: expTr('① 拖动分割'),
                       current: _stage == 1,
                       onTap: () => setState(() => _stage = 1),
                     ),
@@ -186,7 +186,7 @@ class _Primary14NumberDecompositionState
                   const SizedBox(width: 8),
                   Expanded(
                     child: _StageButton(
-                      label: '② 看所有分法',
+                      label: expTr('② 看所有分法'),
                       current: _stage == 2,
                       onTap: () {
                         if (_touched) setState(() => _stage = 2);
@@ -204,7 +204,7 @@ class _Primary14NumberDecompositionState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _CardLabel('你试过的分法'),
+                _CardLabel(expTr('你试过的分法')),
                 Wrap(
                   spacing: 7,
                   runSpacing: 7,

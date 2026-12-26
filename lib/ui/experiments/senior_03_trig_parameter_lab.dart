@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 三角函数参数变化实验室（高中 · 三角函数 · 变换）。
 class Senior03TrigParameterLab extends StatefulWidget {
@@ -193,17 +194,17 @@ class _Senior03TrigParameterLabState extends State<Senior03TrigParameterLab> {
                       ),
                       children: [
                         _bold('A = ${_jsNum(_a)}'),
-                        const TextSpan(text: '：振幅，波峰到中线的距离（越大波越高）。\n'),
+                        TextSpan(text: expTr('：振幅，波峰到中线的距离（越大波越高）。\n')),
                         _bold('ω = ${_jsNum(_omega)}'),
-                        const TextSpan(text: '：角频率，周期 T = 2π/ω = '),
+                        TextSpan(text: expTr('：角频率，周期 T = 2π/ω = ')),
                         _bold(period.toStringAsFixed(3)),
-                        const TextSpan(text: '（越大波越密）。\n'),
+                        TextSpan(text: expTr('（越大波越密）。\n')),
                         _bold('φ = ${_phiStr(_phiSteps)}'),
-                        const TextSpan(
-                          text: '：初相，图像向左平移 φ/ω（φ>0 左移，φ<0 右移）。\n',
+                        TextSpan(
+                          text: expTr('：初相，图像向左平移 φ/ω（φ>0 左移，φ<0 右移）。\n'),
                         ),
                         _bold('b = ${_jsNum(_b)}'),
-                        const TextSpan(text: '：中线，整体上下平移。四个参数相互独立，各司其职。'),
+                        TextSpan(text: expTr('：中线，整体上下平移。四个参数相互独立，各司其职。')),
                       ],
                     ),
                   ),
@@ -229,13 +230,13 @@ class _Senior03TrigParameterLabState extends State<Senior03TrigParameterLab> {
       children: [
         Row(
           children: [
-            Expanded(child: _statBox('振幅 A', _a.toStringAsFixed(1), _blue)),
+            Expanded(child: _statBox(expTr('振幅 A'), _a.toStringAsFixed(1), _blue)),
             const SizedBox(width: 8),
-            Expanded(child: _statBox('周期 T', statPeriod, _teal)),
+            Expanded(child: _statBox(expTr('周期 T'), statPeriod, _teal)),
             const SizedBox(width: 8),
-            Expanded(child: _statBox('初相 φ', phiLabel, _amber)),
+            Expanded(child: _statBox(expTr('初相 φ'), phiLabel, _amber)),
             const SizedBox(width: 8),
-            Expanded(child: _statBox('中线 b', _b.toStringAsFixed(1), _ink2)),
+            Expanded(child: _statBox(expTr('中线 b'), _b.toStringAsFixed(1), _ink2)),
           ],
         ),
         const SizedBox(height: 12),
@@ -279,7 +280,7 @@ class _Senior03TrigParameterLabState extends State<Senior03TrigParameterLab> {
               final twoCols = constraints.maxWidth > 500;
               final fields = [
                 _slider(
-                  label: 'A 振幅（波峰高度）',
+                  label: expTr('A 振幅（波峰高度）'),
                   valueText: _a.toStringAsFixed(1),
                   valueColor: _blue,
                   value: _a,
@@ -289,7 +290,7 @@ class _Senior03TrigParameterLabState extends State<Senior03TrigParameterLab> {
                   onChanged: (v) => setState(() => _a = (v * 2).round() / 2),
                 ),
                 _slider(
-                  label: 'ω 角频率（影响周期）',
+                  label: expTr('ω 角频率（影响周期）'),
                   valueText: _omega.toStringAsFixed(1),
                   valueColor: _teal,
                   value: _omega,
@@ -300,7 +301,7 @@ class _Senior03TrigParameterLabState extends State<Senior03TrigParameterLab> {
                       setState(() => _omega = (v * 2).round() / 2),
                 ),
                 _slider(
-                  label: 'φ 初相（水平移动）',
+                  label: expTr('φ 初相（水平移动）'),
                   valueText: phiLabel,
                   valueColor: _amber,
                   value: _phiSteps.toDouble(),
@@ -310,7 +311,7 @@ class _Senior03TrigParameterLabState extends State<Senior03TrigParameterLab> {
                   onChanged: (v) => setState(() => _phiSteps = v.round()),
                 ),
                 _slider(
-                  label: 'b 中线（上下平移）',
+                  label: expTr('b 中线（上下平移）'),
                   valueText: _b.toStringAsFixed(1),
                   valueColor: _ink2,
                   value: _b,
@@ -364,12 +365,12 @@ class _Senior03TrigParameterLabState extends State<Senior03TrigParameterLab> {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               _checkItem(
-                '显示参考 sin(x)',
+                expTr('显示参考 sin(x)'),
                 _showRef,
                 (v) => setState(() => _showRef = v),
               ),
               _checkItem(
-                '显示网格',
+                expTr('显示网格'),
                 _showGrid,
                 (v) => setState(() => _showGrid = v),
               ),

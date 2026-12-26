@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 位值系统积木（小学 · 数与运算 · 分解）。
 class Primary03PlaceValueBlocks extends StatefulWidget {
@@ -43,13 +44,11 @@ class _Primary03PlaceValueBlocksState extends State<Primary03PlaceValueBlocks> {
 
   String get _feedback {
     final parts = <String>[];
-    if (_h > 0) parts.add('百位的 $_h 表示 $_h个百 = ${_h * 100}');
-    if (_t > 0) parts.add('十位的 $_t 表示 $_t个十 = ${_t * 10}');
-    if (_o > 0) parts.add('个位的 $_o 表示 $_o个一 = $_o');
-    if (parts.isEmpty) return '所有位都是0，总数是0。';
-    return '${parts.join('，')}。\n'
-        '加起来：${_h * 100}+${_t * 10}+$_o = $_total。'
-        '这就是"位值"的意义——同一个数字在不同位置，大小相差10倍！';
+    if (_h > 0) parts.add(expTrf('百位的 {0} 表示 {1}个百 = {2}', [_h, _h, _h * 100]));
+    if (_t > 0) parts.add(expTrf('十位的 {0} 表示 {1}个十 = {2}', [_t, _t, _t * 10]));
+    if (_o > 0) parts.add(expTrf('个位的 {0} 表示 {1}个一 = {2}', [_o, _o, _o]));
+    if (parts.isEmpty) return expTr('所有位都是0，总数是0。');
+    return expTrf('{0}。\n加起来：{1}+{2}+{3} = {4}。这就是"位值"的意义——同一个数字在不同位置，大小相差10倍！', [parts.join('，'), _h * 100, _t * 10, _o, _total]);
   }
 
   @override
@@ -62,21 +61,21 @@ class _Primary03PlaceValueBlocksState extends State<Primary03PlaceValueBlocks> {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              _DigitSlot(value: '$_h', label: '百位', color: AppColors.warning),
+              _DigitSlot(value: '$_h', label: expTr('百位'), color: AppColors.warning),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 10),
                 child: Text('，', style: TextStyle(fontSize: 20)),
               ),
-              _DigitSlot(value: '$_t', label: '十位', color: AppColors.secondary),
+              _DigitSlot(value: '$_t', label: expTr('十位'), color: AppColors.secondary),
               const SizedBox(width: 16),
-              _DigitSlot(value: '$_o', label: '个位', color: AppColors.primary),
+              _DigitSlot(value: '$_o', label: expTr('个位'), color: AppColors.primary),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12),
                 child: Text('=', style: TextStyle(fontSize: 22)),
               ),
               _DigitSlot(
                 value: '$_total',
-                label: '总数',
+                label: expTr('总数'),
                 color: AppColors.textPrimary,
               ),
             ],
@@ -101,7 +100,7 @@ class _Primary03PlaceValueBlocksState extends State<Primary03PlaceValueBlocks> {
           children: [
             Expanded(
               child: _PlaceControl(
-                title: '百位',
+                title: expTr('百位'),
                 value: _h,
                 color: AppColors.warning,
                 onMinus: () => _change('h', -1),
@@ -111,7 +110,7 @@ class _Primary03PlaceValueBlocksState extends State<Primary03PlaceValueBlocks> {
             const SizedBox(width: 10),
             Expanded(
               child: _PlaceControl(
-                title: '十位',
+                title: expTr('十位'),
                 value: _t,
                 color: AppColors.secondary,
                 onMinus: () => _change('t', -1),
@@ -121,7 +120,7 @@ class _Primary03PlaceValueBlocksState extends State<Primary03PlaceValueBlocks> {
             const SizedBox(width: 10),
             Expanded(
               child: _PlaceControl(
-                title: '个位',
+                title: expTr('个位'),
                 value: _o,
                 color: AppColors.primary,
                 onMinus: () => _change('o', -1),
@@ -283,9 +282,9 @@ class _PlaceBlocksPainter extends CustomPainter {
     final baseY = size.height - 20;
 
     final cols = [
-      ('百位（×100）', h, AppColors.warning, '${h * 100}'),
-      ('十位（×10）', t, AppColors.secondary, '${t * 10}'),
-      ('个位（×1）', o, AppColors.primary, '$o'),
+      (expTr('百位（×100）'), h, AppColors.warning, '${h * 100}'),
+      (expTr('十位（×10）'), t, AppColors.secondary, '${t * 10}'),
+      (expTr('个位（×1）'), o, AppColors.primary, '$o'),
     ];
 
     for (var i = 0; i < cols.length; i++) {

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 角度测量器（小学 · 几何 · 变换）。
 class Primary21AngleMeasurer extends StatefulWidget {
@@ -18,11 +19,11 @@ class _Primary21AngleMeasurerState extends State<Primary21AngleMeasurer> {
   bool _dragging = false;
 
   ({String name, Color color}) _angleType(int deg) {
-    if (deg < 90) return (name: '锐角', color: const Color(0xFF2A5C8F));
-    if (deg == 90) return (name: '直角', color: const Color(0xFF0F6E56));
-    if (deg < 180) return (name: '钝角', color: const Color(0xFF854F0B));
-    if (deg == 180) return (name: '平角', color: const Color(0xFF6B6860));
-    return (name: '优角', color: const Color(0xFF7B3FA0));
+    if (deg < 90) return (name: expTr('锐角'), color: const Color(0xFF2A5C8F));
+    if (deg == 90) return (name: expTr('直角'), color: const Color(0xFF0F6E56));
+    if (deg < 180) return (name: expTr('钝角'), color: const Color(0xFF854F0B));
+    if (deg == 180) return (name: expTr('平角'), color: const Color(0xFF6B6860));
+    return (name: expTr('优角'), color: const Color(0xFF7B3FA0));
   }
 
   void _setAngle(int deg) {
@@ -56,20 +57,18 @@ class _Primary21AngleMeasurerState extends State<Primary21AngleMeasurer> {
     final t = _angleType(_angleDeg);
     final String desc;
     if (_angleDeg < 90) {
-      desc = '锐角：0° < 角度 < 90°，开口比直角小。';
+      desc = expTr('锐角：0° < 角度 < 90°，开口比直角小。');
     } else if (_angleDeg == 90) {
-      desc = '直角：恰好是 90°，两条边垂直，用小方块标记。';
+      desc = expTr('直角：恰好是 90°，两条边垂直，用小方块标记。');
     } else if (_angleDeg < 180) {
-      desc = '钝角：90° < 角度 < 180°，开口比直角大。';
+      desc = expTr('钝角：90° < 角度 < 180°，开口比直角大。');
     } else if (_angleDeg == 180) {
-      desc = '平角：180°，两条边在一条直线上。';
+      desc = expTr('平角：180°，两条边在一条直线上。');
     } else {
-      desc = '优角';
+      desc = expTr('优角');
     }
     final feedback =
-        '角度 = $_angleDeg°，这是一个${t.name}。\n'
-        '$desc\n'
-        '角的大小 = 一条边从另一边旋转过的旋转量，与边的长度无关。';
+        expTrf('角度 = {0}°，这是一个{1}。\n{2}\n角的大小 = 一条边从另一边旋转过的旋转量，与边的长度无关。', [_angleDeg, t.name, desc]);
 
     return ExperimentLayout(
       children: [
@@ -93,7 +92,7 @@ class _Primary21AngleMeasurerState extends State<Primary21AngleMeasurer> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '度°',
+                    expTr('度°'),
                     style: TextStyle(
                       fontSize: 16,
                       color: AppColors.textSecondary,
@@ -145,11 +144,11 @@ class _Primary21AngleMeasurerState extends State<Primary21AngleMeasurer> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final e in const [
-              (30, '30° 锐角'),
-              (90, '90° 直角'),
-              (120, '120° 钝角'),
-              (180, '180° 平角'),
+            for (final e in [
+              (30, expTr('30° 锐角')),
+              (90, expTr('90° 直角')),
+              (120, expTr('120° 钝角')),
+              (180, expTr('180° 平角')),
             ])
               OutlinedButton(
                 onPressed: () => _setAngle(e.$1),
@@ -273,11 +272,11 @@ class _AnglePainter extends CustomPainter {
     canvas.drawCircle(Offset(mx, my), 3, Paint()..color = Colors.white);
 
     canvas.drawCircle(Offset(cx, cy), 5, Paint()..color = _ink);
-    _text(canvas, '顶点', cx, cy + 8, color: _ink2, size: 12);
+    _text(canvas, expTr('顶点'), cx, cy + 8, color: _ink2, size: 12);
 
     _text(
       canvas,
-      '← 拖动绿点调整角度 →',
+      expTr('← 拖动绿点调整角度 →'),
       cx,
       cy - r - 24,
       color: _teal.withValues(alpha: 0.667),

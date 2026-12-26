@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 掷骰子抽球概率模拟器（初中 · 概率 · 模拟）。
 class Junior16ProbabilitySimulator extends StatefulWidget {
@@ -41,36 +42,36 @@ class _ExpData {
 
 final List<_ExpData> _exps = [
   _ExpData(
-    name: '掷骰子',
+    name: expTr('掷骰子'),
     outcomes: const ['1', '2', '3', '4', '5', '6'],
     probs: const [1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6],
-    target: '点数≤3',
+    target: expTr('点数≤3'),
     targetFn: (o) => int.parse(o) <= 3,
     theory: 0.5,
   ),
   _ExpData(
-    name: '抽彩球',
-    outcomes: const ['红', '红', '红', '白', '白', '蓝'],
+    name: expTr('抽彩球'),
+    outcomes: [expTr('红'), expTr('红'), expTr('红'), expTr('白'), expTr('白'), expTr('蓝')],
     probs: const [3 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6, 1 / 6],
-    target: '红球',
-    targetFn: (o) => o == '红',
+    target: expTr('红球'),
+    targetFn: (o) => o == expTr('红'),
     theory: 3 / 6,
-    uniqueOutcomes: const ['红', '白', '蓝'],
+    uniqueOutcomes: [expTr('红'), expTr('白'), expTr('蓝')],
     uniqueProbs: const [3 / 6, 2 / 6, 1 / 6],
   ),
   _ExpData(
-    name: '抛硬币',
-    outcomes: const ['正', '反'],
+    name: expTr('抛硬币'),
+    outcomes: [expTr('正'), expTr('反')],
     probs: const [0.5, 0.5],
-    target: '正面',
-    targetFn: (o) => o == '正',
+    target: expTr('正面'),
+    targetFn: (o) => o == expTr('正'),
     theory: 0.5,
   ),
   _ExpData(
-    name: '抽牌花色',
+    name: expTr('抽牌花色'),
     outcomes: const ['♠', '♥', '♦', '♣'],
     probs: const [0.25, 0.25, 0.25, 0.25],
-    target: '红色(♥♦)',
+    target: expTr('红色(♥♦)'),
     targetFn: (o) => o == '♥' || o == '♦',
     theory: 0.5,
   ),
@@ -166,25 +167,24 @@ class _Junior16ProbabilitySimulatorState
   }) {
     final freqStr = _total > 0 ? '${(freq * 100).toStringAsFixed(2)}%' : '—';
     final diffStr = _total > 0
-        ? '偏差 = ${(diff * 100).toStringAsFixed(2)}%。'
-        : '尚未开始实验。';
+        ? expTrf('偏差 = {0}%。', [(diff * 100).toStringAsFixed(2)])
+        : expTr('尚未开始实验。');
     return Text.rich(
       TextSpan(
         style: const TextStyle(fontSize: 14, height: 1.7, color: _ink),
         children: [
           TextSpan(
             text:
-                '目标事件"${_exp.target}"，理论概率 = '
-                '${(theory * 100).toStringAsFixed(1)}%。\n当前 $_total 次实验，频率 = ',
+                expTrf('目标事件"{0}"，理论概率 = {1}%。\n当前 {2} 次实验，频率 = ', [_exp.target, (theory * 100).toStringAsFixed(1), _total]),
           ),
           _bold(freqStr),
           TextSpan(text: '，$diffStr\n'),
-          _bold('频率稳定性：'),
-          const TextSpan(text: '实验次数越多，频率越接近理论概率——这是概率的统计定义基础。\n'),
+          _bold(expTr('频率稳定性：')),
+          TextSpan(text: expTr('实验次数越多，频率越接近理论概率——这是概率的统计定义基础。\n')),
           TextSpan(
             text: _total >= 100
-                ? '次数已足够多，频率开始稳定。继续增加看收敛效果。'
-                : '建议先掷100次，再掷1000次，对比频率的稳定性。',
+                ? expTr('次数已足够多，频率开始稳定。继续增加看收敛效果。')
+                : expTr('建议先掷100次，再掷1000次，对比频率的稳定性。'),
           ),
         ],
       ),
@@ -207,11 +207,11 @@ class _Junior16ProbabilitySimulatorState
           builder: (context, constraints) {
             final w = constraints.maxWidth;
             final cols = math.max(1, math.min(4, ((w + 6) / 106).floor()));
-            const labels = [
-              '🎲 掷骰子（1~6）',
-              '🔴 抽彩球（红白蓝）',
-              '🪙 抛硬币（正反）',
-              '🃏 抽牌（花色）',
+            final labels = [
+              expTr('🎲 掷骰子（1~6）'),
+              expTr('🔴 抽彩球（红白蓝）'),
+              expTr('🪙 抛硬币（正反）'),
+              expTr('🃏 抽牌（花色）'),
             ];
             final rows = <Widget>[];
             for (var start = 0; start < 4; start += cols) {
@@ -241,12 +241,12 @@ class _Junior16ProbabilitySimulatorState
         Row(
           children: [
             Expanded(
-              child: _StatBox(label: '总次数', value: '$_total', color: _blue),
+              child: _StatBox(label: expTr('总次数'), value: '$_total', color: _blue),
             ),
             const SizedBox(width: 8),
             Expanded(
               child: _StatBox(
-                label: '目标事件',
+                label: expTr('目标事件'),
                 value: '$targetCount',
                 color: _teal,
               ),
@@ -254,7 +254,7 @@ class _Junior16ProbabilitySimulatorState
             const SizedBox(width: 8),
             Expanded(
               child: _StatBox(
-                label: '实验频率',
+                label: expTr('实验频率'),
                 value: _total > 0 ? '${(freq * 100).toStringAsFixed(1)}%' : '—',
                 color: _amber,
               ),
@@ -262,7 +262,7 @@ class _Junior16ProbabilitySimulatorState
             const SizedBox(width: 8),
             Expanded(
               child: _StatBox(
-                label: '理论概率',
+                label: expTr('理论概率'),
                 value: '${(theory * 100).toStringAsFixed(1)}%',
                 color: _ink,
               ),
@@ -296,11 +296,11 @@ class _Junior16ProbabilitySimulatorState
           children: [
             for (final n in [1, 10, 100, 1000])
               _ActionButton(
-                label: '掷 $n 次',
+                label: expTrf('掷 {0} 次', [n]),
                 outline: false,
                 onTap: () => _runN(n),
               ),
-            _ActionButton(label: '重置', outline: true, onTap: _reset),
+            _ActionButton(label: expTr('重置'), outline: true, onTap: _reset),
           ],
         ),
         const SizedBox(height: 12),
@@ -594,7 +594,7 @@ class _ProbabilityPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '各结果频率（实际 vs 理论）',
+      expTr('各结果频率（实际 vs 理论）'),
       marginLeft + barW / 2,
       marginTop - 18,
       color: _ink2,
@@ -632,7 +632,7 @@ class _ProbabilityPainter extends CustomPainter {
     _dashedLine(canvas, Offset(lx, ty), Offset(lx + lw, ty), theoryPaint, 6, 4);
     _text(
       canvas,
-      '理论${(theory * 100).toStringAsFixed(0)}%',
+      expTrf('理论{0}%', [(theory * 100).toStringAsFixed(0)]),
       lx + lw,
       ty - 10,
       color: _ink2,
@@ -669,7 +669,7 @@ class _ProbabilityPainter extends CustomPainter {
 
     _text(
       canvas,
-      '"${e.target}"频率变化',
+      expTrf('"{0}"频率变化', [e.target]),
       lx + lw / 2,
       marginTop - 18,
       color: _blue,
@@ -680,7 +680,7 @@ class _ProbabilityPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '次数增加→',
+      expTr('次数增加→'),
       lx + lw / 2,
       marginTop + lh + 4,
       color: _ink3,

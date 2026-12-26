@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 时间与钟表（小学 · 时间 · 变换）。
 class Primary16ClockTime extends StatefulWidget {
@@ -14,20 +15,20 @@ class Primary16ClockTime extends StatefulWidget {
 }
 
 class _Primary16ClockTimeState extends State<Primary16ClockTime> {
-  static const _hourWords = [
-    '十二',
-    '一',
-    '二',
-    '三',
-    '四',
-    '五',
-    '六',
-    '七',
-    '八',
-    '九',
-    '十',
-    '十一',
-    '十二',
+  static final _hourWords = [
+    expTr('十二'),
+    expTr('一'),
+    expTr('二'),
+    expTr('三'),
+    expTr('四'),
+    expTr('五'),
+    expTr('六'),
+    expTr('七'),
+    expTr('八'),
+    expTr('九'),
+    expTr('十'),
+    expTr('十一'),
+    expTr('十二'),
   ];
 
   int _hour = 8;
@@ -54,31 +55,31 @@ class _Primary16ClockTimeState extends State<Primary16ClockTime> {
 
   String get _timeLabel {
     final hw = _hourWords[_hour % 12];
-    if (_minute == 0) return '$hw点整';
-    if (_minute == 15) return '$hw点一刻（$hw点15分）';
-    if (_minute == 30) return '$hw点半（$hw点30分）';
-    if (_minute == 45) return '$hw点三刻（$hw点45分）';
-    return '$hw点$_minute分';
+    if (_minute == 0) return expTrf('{0}点整', [hw]);
+    if (_minute == 15) return expTrf('{0}点一刻（{1}点15分）', [hw, hw]);
+    if (_minute == 30) return expTrf('{0}点半（{1}点30分）', [hw, hw]);
+    if (_minute == 45) return expTrf('{0}点三刻（{1}点45分）', [hw, hw]);
+    return expTrf('{0}点{1}分', [hw, _minute]);
   }
 
   ({String lead, String rest}) get _feedback {
     final hw = _hourWords[_hour % 12];
     final nextHw = _hourWords[(_hour % 12) + 1];
     if (_minute == 0) {
-      return (lead: '整点', rest: '：分针指向12，时针指向数字$hw。');
+      return (lead: expTr('整点'), rest: expTrf('：分针指向12，时针指向数字{0}。', [hw]));
     }
     if (_minute == 15) {
-      return (lead: '一刻钟', rest: '：分针走了15分钟，转了四分之一圈，指向3。');
+      return (lead: expTr('一刻钟'), rest: expTr('：分针走了15分钟，转了四分之一圈，指向3。'));
     }
     if (_minute == 30) {
-      return (lead: '半小时', rest: '：分针走了30分钟，转了半圈，指向6。');
+      return (lead: expTr('半小时'), rest: expTr('：分针走了30分钟，转了半圈，指向6。'));
     }
     if (_minute == 45) {
-      return (lead: '三刻钟', rest: '：分针走了45分钟，转了四分之三圈，指向9。');
+      return (lead: expTr('三刻钟'), rest: expTr('：分针走了45分钟，转了四分之三圈，指向9。'));
     }
     return (
       lead: '$_minute',
-      rest: ' 分钟：分针走了 $_minute 分钟，时针介于 $hw 和 $nextHw 之间。',
+      rest: expTrf(' 分钟：分针走了 {0} 分钟，时针介于 {1} 和 {2} 之间。', [_minute, hw, nextHw]),
     );
   }
 
@@ -124,7 +125,7 @@ class _Primary16ClockTimeState extends State<Primary16ClockTime> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '快速设置时刻（练习）：',
+                expTr('快速设置时刻（练习）：'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -184,7 +185,7 @@ class _Primary16ClockTimeState extends State<Primary16ClockTime> {
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   TextSpan(text: fb.rest),
-                  const TextSpan(text: '\n时针走一圈=12小时；分针走一圈=60分钟=1小时。'),
+                  TextSpan(text: expTr('\n时针走一圈=12小时；分针走一圈=60分钟=1小时。')),
                 ],
               ),
             ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 平行四边形/三角形面积剪拼（小学 · 面积 · 分解）。
 class Primary11AreaCutPaste extends StatefulWidget {
@@ -63,29 +64,23 @@ class _Primary11AreaCutPasteState extends State<Primary11AreaCutPaste>
   }
 
   String get _stepLabel {
-    if (_t <= 0) return '第1步：观察原图形';
-    if (_t < 0.5) return '第2步：剪切三角形';
-    return _mode == 'para' ? '第3步：拼成长方形' : '第3步：拼成平行四边形';
+    if (_t <= 0) return expTr('第1步：观察原图形');
+    if (_t < 0.5) return expTr('第2步：剪切三角形');
+    return _mode == 'para' ? expTr('第3步：拼成长方形') : expTr('第3步：拼成平行四边形');
   }
 
   String get _formula {
-    if (!_completed) return '面积 = 底 × 高';
+    if (!_completed) return expTr('面积 = 底 × 高');
     return _mode == 'para'
-        ? 'S平行四边形 = 底 × 高 = b × h'
-        : 'S三角形 = ½ × 底 × 高 = ½bh';
+        ? expTr('S平行四边形 = 底 × 高 = b × h')
+        : expTr('S三角形 = ½ × 底 × 高 = ½bh');
   }
 
   String get _feedback {
     if (_mode == 'para') {
-      return '发现了什么？\n'
-          '平行四边形被剪去左边的三角形，拼到右边，变成了一个长方形！\n'
-          '面积没有变化，所以：S = 底 × 高（跟长方形公式一样）\n'
-          '注意："高"是两条平行边之间的垂直距离，不是斜边！';
+      return expTr('发现了什么？\n平行四边形被剪去左边的三角形，拼到右边，变成了一个长方形！\n面积没有变化，所以：S = 底 × 高（跟长方形公式一样）\n注意："高"是两条平行边之间的垂直距离，不是斜边！');
     }
-    return '发现了什么？\n'
-        '把三角形沿中线剪开，上半部分翻转180°拼到右边，变成了平行四边形！\n'
-        '三角形面积 = 平行四边形面积的一半，所以：S = ½ × 底 × 高\n'
-        '任意三角形都适用，无论是锐角、直角还是钝角三角形！';
+    return expTr('发现了什么？\n把三角形沿中线剪开，上半部分翻转180°拼到右边，变成了平行四边形！\n三角形面积 = 平行四边形面积的一半，所以：S = ½ × 底 × 高\n任意三角形都适用，无论是锐角、直角还是钝角三角形！');
   }
 
   @override
@@ -96,7 +91,7 @@ class _Primary11AreaCutPasteState extends State<Primary11AreaCutPaste>
           children: [
             Expanded(
               child: _ModeTab(
-                label: '平行四边形 → 长方形',
+                label: expTr('平行四边形 → 长方形'),
                 active: _mode == 'para',
                 onTap: () => _setMode('para'),
               ),
@@ -104,7 +99,7 @@ class _Primary11AreaCutPasteState extends State<Primary11AreaCutPaste>
             const SizedBox(width: 8),
             Expanded(
               child: _ModeTab(
-                label: '三角形 → 平行四边形',
+                label: expTr('三角形 → 平行四边形'),
                 active: _mode == 'tri',
                 onTap: () => _setMode('tri'),
               ),
@@ -147,14 +142,14 @@ class _Primary11AreaCutPasteState extends State<Primary11AreaCutPaste>
             Expanded(
               child: FilledButton(
                 onPressed: _playing ? null : _play,
-                child: Text(_playing ? '播放中…' : '▶ 播放剪拼动画'),
+                child: Text(_playing ? expTr('播放中…') : expTr('▶ 播放剪拼动画')),
               ),
             ),
             const SizedBox(width: 8),
             Expanded(
               child: OutlinedButton(
                 onPressed: _reset,
-                child: const Text('↺ 重置'),
+                child: Text(expTr('↺ 重置')),
               ),
             ),
           ],
@@ -266,7 +261,7 @@ class _AreaCutPainter extends CustomPainter {
 
     _label(
       canvas,
-      '底 (b)',
+      expTr('底 (b)'),
       (bl.dx + br.dx) / 2,
       bl.dy + 28,
       color: AppColors.textSecondary,
@@ -274,7 +269,7 @@ class _AreaCutPainter extends CustomPainter {
     );
     _label(
       canvas,
-      '高 (h)',
+      expTr('高 (h)'),
       bl.dx - 6,
       (bl.dy + tl.dy) / 2,
       color: AppColors.textSecondary,
@@ -316,7 +311,7 @@ class _AreaCutPainter extends CustomPainter {
       }
       _label(
         canvas,
-        t == 0 ? '平行四边形 — 剪掉左边三角形，拼到右边' : '沿高度线 ✂ 切开...',
+        t == 0 ? expTr('平行四边形 — 剪掉左边三角形，拼到右边') : expTr('沿高度线 ✂ 切开...'),
         w / 2,
         20,
         color: AppColors.textPrimary,
@@ -376,7 +371,7 @@ class _AreaCutPainter extends CustomPainter {
       }
       _label(
         canvas,
-        '将三角形向右平移，拼成长方形！',
+        expTr('将三角形向右平移，拼成长方形！'),
         w / 2,
         20,
         color: AppColors.textPrimary,
@@ -405,7 +400,7 @@ class _AreaCutPainter extends CustomPainter {
 
     _label(
       canvas,
-      '底 (b)',
+      expTr('底 (b)'),
       cx,
       a.dy + 28,
       color: AppColors.textSecondary,
@@ -413,7 +408,7 @@ class _AreaCutPainter extends CustomPainter {
     );
     _label(
       canvas,
-      '高 (h)',
+      expTr('高 (h)'),
       c.dx - 6,
       (c.dy + a.dy) / 2,
       color: AppColors.textSecondary,
@@ -450,7 +445,7 @@ class _AreaCutPainter extends CustomPainter {
       if (alpha > 0.6) {
         _label(
           canvas,
-          '✂ 沿中线切开',
+          expTr('✂ 沿中线切开'),
           cx,
           (mac.dy + mbc.dy) / 2 - 12,
           color: AppColors.warning,
@@ -460,7 +455,7 @@ class _AreaCutPainter extends CustomPainter {
       }
       _label(
         canvas,
-        t == 0 ? '三角形 — 沿中线切开，翻转后拼成平行四边形' : '沿中线 ✂ 切开...',
+        t == 0 ? expTr('三角形 — 沿中线切开，翻转后拼成平行四边形') : expTr('沿中线 ✂ 切开...'),
         w / 2,
         20,
         color: AppColors.textPrimary,
@@ -515,7 +510,7 @@ class _AreaCutPainter extends CustomPainter {
       if (p2 > 0.95) {
         _label(
           canvas,
-          '两个相同三角形 = 一个平行四边形！',
+          expTr('两个相同三角形 = 一个平行四边形！'),
           w / 2,
           22,
           color: AppColors.secondary,
@@ -525,7 +520,7 @@ class _AreaCutPainter extends CustomPainter {
       } else {
         _label(
           canvas,
-          '将上半部分旋转180°拼到右边！',
+          expTr('将上半部分旋转180°拼到右边！'),
           w / 2,
           20,
           color: AppColors.textPrimary,

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 进位加减法竖式实验室（小学 · 加减法 · 变换）。
 class Primary22VerticalCarryLab extends StatefulWidget {
@@ -58,7 +59,7 @@ class _CalcStep {
 }
 
 class _Primary22VerticalCarryLabState extends State<Primary22VerticalCarryLab> {
-  static const _initialFeedback = '输入两个数字，点击"开始演示"，逐步观察进位或退位的过程。';
+  static final _initialFeedback = expTr('输入两个数字，点击"开始演示"，逐步观察进位或退位的过程。');
 
   final TextEditingController _numACtrl = TextEditingController(text: '47');
   final TextEditingController _numBCtrl = TextEditingController(text: '35');
@@ -96,7 +97,7 @@ class _Primary22VerticalCarryLabState extends State<Primary22VerticalCarryLab> {
     final sa = a.toString().padLeft(3, '0');
     final sb = b.toString().padLeft(3, '0');
     final result = <_CalcStep>[];
-    const digits = ['个位', '十位', '百位'];
+    final digits = [expTr('个位'), expTr('十位'), expTr('百位')];
     const pos = [2, 1, 0];
 
     result.add(
@@ -163,7 +164,7 @@ class _Primary22VerticalCarryLabState extends State<Primary22VerticalCarryLab> {
     final sa = aa.toString().padLeft(3, '0');
     final sb = bb.toString().padLeft(3, '0');
     final result = <_CalcStep>[];
-    const digits = ['个位', '十位', '百位'];
+    final digits = [expTr('个位'), expTr('十位'), expTr('百位')];
     const pos = [2, 1, 0];
 
     result.add(
@@ -227,7 +228,7 @@ class _Primary22VerticalCarryLabState extends State<Primary22VerticalCarryLab> {
     final b = int.tryParse(_numBCtrl.text.trim()) ?? 0;
     if (a < 1 || a > 999 || b < 1 || b > 999) {
       setState(() {
-        _feedbackText = '请输入1到999之间的整数。';
+        _feedbackText = expTr('请输入1到999之间的整数。');
       });
       return;
     }
@@ -260,32 +261,30 @@ class _Primary22VerticalCarryLabState extends State<Primary22VerticalCarryLab> {
     final s = _steps[idx];
     if (s.type == 'setup') {
       final op = _mode == 'add' ? '+' : '−';
-      return '准备计算 ${s.a} $op ${s.b}。将每一位对齐，从个位开始逐列计算。';
+      return expTrf('准备计算 {0} {1} {2}。将每一位对齐，从个位开始逐列计算。', [s.a, op, s.b]);
     }
     if (s.type == 'col') {
       if (_mode == 'add') {
         var msg = '${s.colName}：${s.da} + ${s.db}';
-        if ((s.carry ?? 0) > 0) msg += ' + 进位${s.carry}';
+        if ((s.carry ?? 0) > 0) msg += expTrf(' + 进位{0}', [s.carry]);
         msg += ' = ${s.sum}';
         if (s.overflow) {
-          final place = const ['十', '百', '千'][s.col!];
-          msg += '，向$place位进1，本位写 ${s.digit}';
+          final place = [expTr('十'), expTr('百'), expTr('千')][s.col!];
+          msg += expTrf('，向{0}位进1，本位写 {1}', [place, s.digit]);
         } else {
-          msg += '，写下 ${s.digit}';
+          msg += expTrf('，写下 {0}', [s.digit]);
         }
         return msg;
       } else {
         var msg = '${s.colName}：';
         if (s.needBorrow) {
           msg +=
-              '上面的数字不够减，向高位借1（当10），'
-              '${s.da! + 10} − ${s.db} = ${s.diff}';
+              expTrf('上面的数字不够减，向高位借1（当10），{0} − {1} = {2}', [s.da! + 10, s.db, s.diff]);
         } else {
           msg +=
-              '${s.da} − ${s.db}'
-              '${(s.borrow ?? 0) > 0 ? ' − 借走的1' : ''}';
+              '${s.da} − ${s.db}''${(s.borrow ?? 0) > 0 ? ' − 借走的1' : ''}';
         }
-        if ((s.borrow ?? 0) > 0) msg += '（已扣除借出的1）';
+        if ((s.borrow ?? 0) > 0) msg += expTr('（已扣除借出的1）');
         msg += ' = ${s.diff}';
         return msg;
       }
@@ -296,9 +295,7 @@ class _Primary22VerticalCarryLabState extends State<Primary22VerticalCarryLab> {
     final eq = _mode == 'add'
         ? '$_numA + $_numB'
         : '${math.max(_numA, _numB)} − ${math.min(_numA, _numB)}';
-    return '计算完成！$eq = $ans。\n'
-        '进位的本质：10个低位 = 1个高位，退位的本质：向高位借1当10用。'
-        '这就是十进制（逢十进一）的规律！';
+    return expTrf('计算完成！{0} = {1}。\n进位的本质：10个低位 = 1个高位，退位的本质：向高位借1当10用。这就是十进制（逢十进一）的规律！', [eq, ans]);
   }
 
   @override
@@ -315,7 +312,7 @@ class _Primary22VerticalCarryLabState extends State<Primary22VerticalCarryLab> {
           children: [
             Expanded(
               child: _ModeButton(
-                label: '加法（进位）',
+                label: expTr('加法（进位）'),
                 active: _mode == 'add',
                 onTap: () => _setMode('add'),
               ),
@@ -323,7 +320,7 @@ class _Primary22VerticalCarryLabState extends State<Primary22VerticalCarryLab> {
             const SizedBox(width: 8),
             Expanded(
               child: _ModeButton(
-                label: '减法（退位）',
+                label: expTr('减法（退位）'),
                 active: _mode == 'sub',
                 onTap: () => _setMode('sub'),
               ),
@@ -360,7 +357,7 @@ class _Primary22VerticalCarryLabState extends State<Primary22VerticalCarryLab> {
                       vertical: 12,
                     ),
                   ),
-                  child: const Text('开始演示'),
+                  child: Text(expTr('开始演示')),
                 ),
               ),
             ],
@@ -392,21 +389,21 @@ class _Primary22VerticalCarryLabState extends State<Primary22VerticalCarryLab> {
           children: [
             Expanded(
               child: _NavButton(
-                label: '← 上一步',
+                label: expTr('← 上一步'),
                 onTap: canPrev ? _prevStep : null,
               ),
             ),
             const SizedBox(width: 6),
             Expanded(
               child: _NavButton(
-                label: '下一步 →',
+                label: expTr('下一步 →'),
                 primary: true,
                 onTap: canNext ? _nextStep : null,
               ),
             ),
             const SizedBox(width: 6),
             Expanded(
-              child: _NavButton(label: '重新开始', onTap: _startCalc),
+              child: _NavButton(label: expTr('重新开始'), onTap: _startCalc),
             ),
           ],
         ),
@@ -562,7 +559,7 @@ class _VerticalFormPainter extends CustomPainter {
     if (s == null) {
       _text(
         canvas,
-        '请输入数字后点击开始演示',
+        expTr('请输入数字后点击开始演示'),
         w / 2,
         h / 2,
         color: _ink3,
@@ -580,7 +577,7 @@ class _VerticalFormPainter extends CustomPainter {
     const rowH = 64.0;
     const topY = 60.0;
 
-    const colLabels = ['百位', '十位', '个位'];
+    final colLabels = [expTr('百位'), expTr('十位'), expTr('个位')];
     const colColors = [_amber, _teal, _blue];
     for (var c = 0; c < 3; c++) {
       final cx2 = startX + c * (colW + colGap) + colW / 2;
@@ -689,7 +686,7 @@ class _VerticalFormPainter extends CustomPainter {
           if (mode == 'sub') {
             _text(
               canvas,
-              '借1',
+              expTr('借1'),
               cx2,
               topY + rowH * 0 - 32,
               color: _red.withValues(alpha: 0.667),
@@ -754,7 +751,7 @@ class _VerticalFormPainter extends CustomPainter {
 
     _text(
       canvas,
-      '步骤 ${stepIndex + 1} / ${steps.length}',
+      expTrf('步骤 {0} / {1}', [stepIndex + 1, steps.length]),
       w - 12,
       8,
       color: _ink3,

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 二项式定理展开（高中 · 二项式定理 · 分解）。
 class Senior05BinomialTheoremExpansion extends StatefulWidget {
@@ -115,17 +116,17 @@ class _Senior05BinomialTheoremExpansionState
       TextSpan(
         style: const TextStyle(fontSize: 14, height: 1.7, color: _ink),
         children: [
-          TextSpan(text: '第 $_n 行（从第0行开始）= '),
+          TextSpan(text: expTrf('第 {0} 行（从第0行开始）= ', [_n])),
           _bold(coeffs.join(', ')),
-          TextSpan(text: ' = (a+b)^$_n 展开各项的系数。'),
+          TextSpan(text: expTrf(' = (a+b)^{0} 展开各项的系数。', [_n])),
           _br(),
-          const TextSpan(text: '帕斯卡三角构造规律：'),
-          _bold('每个数 = 上方左右两数之和'),
-          const TextSpan(text: '（组合数递推）。'),
+          TextSpan(text: expTr('帕斯卡三角构造规律：')),
+          _bold(expTr('每个数 = 上方左右两数之和')),
+          TextSpan(text: expTr('（组合数递推）。')),
           _br(),
-          TextSpan(text: '系数 C($_n,k) = 从 $_n 个位置中选 k 个放 b（其余放 a）的方案数。'),
+          TextSpan(text: expTrf('系数 C({0},k) = 从 {1} 个位置中选 k 个放 b（其余放 a）的方案数。', [_n, _n])),
           _br(),
-          TextSpan(text: '当 a=b=1 时各行之和：$sum = 2^$_n。'),
+          TextSpan(text: expTrf('当 a=b=1 时各行之和：{0} = 2^{1}。', [sum, _n])),
         ],
       ),
     );
@@ -171,7 +172,7 @@ class _Senior05BinomialTheoremExpansionState
             builder: (context, constraints) {
               final fields = [
                 _control(
-                  label: '指数 n',
+                  label: expTr('指数 n'),
                   valueText: '$_n',
                   valueColor: _blue,
                   value: _n,
@@ -180,7 +181,7 @@ class _Senior05BinomialTheoremExpansionState
                   onChanged: (v) => setState(() => _n = v),
                 ),
                 _control(
-                  label: 'a 值',
+                  label: expTr('a 值'),
                   valueText: '$_a',
                   valueColor: _teal,
                   value: _a,
@@ -189,7 +190,7 @@ class _Senior05BinomialTheoremExpansionState
                   onChanged: (v) => setState(() => _a = v),
                 ),
                 _control(
-                  label: 'b 值',
+                  label: expTr('b 值'),
                   valueText: '$_b',
                   valueColor: _amber,
                   value: _b,
@@ -380,7 +381,7 @@ class _BinomialPainter extends CustomPainter {
     final yc = mt + n * rowH + rowH / 2;
     _text(
       canvas,
-      '← (a+b)^$n 的系数',
+      expTrf('← (a+b)^{0} 的系数', [n]),
       w - 4,
       yc,
       color: _amber,

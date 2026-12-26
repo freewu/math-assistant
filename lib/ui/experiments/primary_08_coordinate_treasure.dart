@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 坐标寻宝初步（小学 · 坐标系 · 投影）。
 class Primary08CoordinateTreasure extends StatefulWidget {
@@ -39,7 +40,7 @@ class _Primary08CoordinateTreasureState
   int? _hoverX;
   int? _hoverY;
   Timer? _roundTimer;
-  String _feedback = '坐标 (x, y) 表示横向x格、纵向y格的位置。先数横（x轴），再数纵（y轴）！';
+  String _feedback = expTr('坐标 (x, y) 表示横向x格、纵向y格的位置。先数横（x轴），再数纵（y轴）！');
 
   int get _hi => math.min(2 + _level, _gridMax);
 
@@ -71,7 +72,7 @@ class _Primary08CoordinateTreasureState
       _revealTreasure = false;
       _finished = false;
       _newTarget();
-      _feedback = '坐标 (x, y) 表示横向x格、纵向y格的位置。先数横（x轴），再数纵（y轴）！';
+      _feedback = expTr('坐标 (x, y) 表示横向x格、纵向y格的位置。先数横（x轴），再数纵（y轴）！');
     });
   }
 
@@ -98,12 +99,10 @@ class _Primary08CoordinateTreasureState
         _clicks.add(_ClickMark(gx, gy, true));
         _revealTreasure = false;
         final base =
-            '🎉 找到了！宝藏在 ($_targetX, $_targetY)，'
-            'x = 横向 $_targetX 格，y = 纵向 $_targetY 格。\n'
-            '坐标就是先数横（x），再数纵（y）的门牌号！得分 +$earned';
+            expTrf('🎉 找到了！宝藏在 ({0}, {1})，x = 横向 {2} 格，y = 纵向 {3} 格。\n坐标就是先数横（x），再数纵（y）的门牌号！得分 +{4}', [_targetX, _targetY, _targetX, _targetY, earned]);
         if (_level > 8) {
           _finished = true;
-          _feedback = '$base\n🏆 恭喜通关！你已掌握坐标系！';
+          _feedback = expTrf('{0}\n🏆 恭喜通关！你已掌握坐标系！', [base]);
         } else {
           _feedback = base;
           _roundTimer?.cancel();
@@ -119,8 +118,7 @@ class _Primary08CoordinateTreasureState
         _clicks.add(_ClickMark(gx, gy, false));
         _revealTreasure = true;
         _feedback =
-            '宝藏在 ($_targetX, $_targetY)，机会用完了。'
-            'x = $_targetX 格（横），y = $_targetY 格（纵）。再试一次！';
+            expTrf('宝藏在 ({0}, {1})，机会用完了。x = {2} 格（横），y = {3} 格（纵）。再试一次！', [_targetX, _targetY, _targetX, _targetY]);
         _chances = 3;
         _roundTimer?.cancel();
         _roundTimer = Timer(const Duration(milliseconds: 2000), _newRound);
@@ -132,18 +130,18 @@ class _Primary08CoordinateTreasureState
     final diffX = gx - _targetX;
     final diffY = gy - _targetY;
     if (diffX > 0) {
-      hints.add('再往左（x减小）');
+      hints.add(expTr('再往左（x减小）'));
     } else if (diffX < 0) {
-      hints.add('再往右（x增大）');
+      hints.add(expTr('再往右（x增大）'));
     }
     if (diffY > 0) {
-      hints.add('再往下（y减小）');
+      hints.add(expTr('再往下（y减小）'));
     } else if (diffY < 0) {
-      hints.add('再往上（y增大）');
+      hints.add(expTr('再往上（y增大）'));
     }
     setState(() {
       _clicks.add(_ClickMark(gx, gy, false));
-      _feedback = '你点了 ($gx, $gy)，不对！${hints.join('，')}。还有 $_chances 次机会。';
+      _feedback = expTrf('你点了 ({0}, {1})，不对！{2}。还有 {3} 次机会。', [gx, gy, hints.join('，'), _chances]);
     });
   }
 
@@ -155,7 +153,7 @@ class _Primary08CoordinateTreasureState
           children: [
             Expanded(
               child: _StatCard(
-                label: '关卡',
+                label: expTr('关卡'),
                 value: '$_level',
                 color: AppColors.primary,
               ),
@@ -163,7 +161,7 @@ class _Primary08CoordinateTreasureState
             const SizedBox(width: 8),
             Expanded(
               child: _StatCard(
-                label: '剩余机会',
+                label: expTr('剩余机会'),
                 value: '$_chances',
                 color: AppColors.warning,
               ),
@@ -171,7 +169,7 @@ class _Primary08CoordinateTreasureState
             const SizedBox(width: 8),
             Expanded(
               child: _StatCard(
-                label: '总分',
+                label: expTr('总分'),
                 value: '$_score',
                 color: AppColors.secondary,
               ),
@@ -184,7 +182,7 @@ class _Primary08CoordinateTreasureState
           child: Text.rich(
             TextSpan(
               children: [
-                const TextSpan(text: '🗺️ 宝藏在 '),
+                TextSpan(text: expTr('🗺️ 宝藏在 ')),
                 TextSpan(
                   text: '($_targetX, $_targetY)',
                   style: TextStyle(
@@ -193,7 +191,7 @@ class _Primary08CoordinateTreasureState
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
-                const TextSpan(text: '，点击找到它！'),
+                TextSpan(text: expTr('，点击找到它！')),
               ],
             ),
             style: const TextStyle(fontSize: 14),
@@ -296,7 +294,7 @@ class _Primary08CoordinateTreasureState
             Expanded(
               child: FilledButton(
                 onPressed: _newGame,
-                child: const Text('新游戏'),
+                child: Text(expTr('新游戏')),
               ),
             ),
             const SizedBox(width: 8),
@@ -304,7 +302,7 @@ class _Primary08CoordinateTreasureState
               child: OutlinedButton(
                 onPressed: () =>
                     setState(() => _showProjection = !_showProjection),
-                child: const Text('显示/隐藏投影线'),
+                child: Text(expTr('显示/隐藏投影线')),
               ),
             ),
           ],

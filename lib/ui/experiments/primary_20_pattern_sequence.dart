@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 规律接龙（小学 · 规律 · 比较）。
 class Primary20PatternSequence extends StatefulWidget {
@@ -15,11 +16,11 @@ class Primary20PatternSequence extends StatefulWidget {
 }
 
 class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
-  static const _questions = [
+  static final _questions = [
     (
       seq: <Object>[2, 4, 6, 8, '?'],
       answer: 10,
-      rule: '等差数列，每次 +2',
+      rule: expTr('等差数列，每次 +2'),
       type: 'arithmetic',
       d: 2,
       r: 0.0,
@@ -28,7 +29,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
     (
       seq: <Object>[1, 3, 9, 27, '?'],
       answer: 81,
-      rule: '等比数列，每次 ×3',
+      rule: expTr('等比数列，每次 ×3'),
       type: 'geometric',
       d: 0,
       r: 3.0,
@@ -37,7 +38,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
     (
       seq: <Object>[1, 1, 2, 3, 5, '?'],
       answer: 8,
-      rule: '斐波那契数列：前两项之和',
+      rule: expTr('斐波那契数列：前两项之和'),
       type: 'fib',
       d: 0,
       r: 0.0,
@@ -46,7 +47,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
     (
       seq: <Object>[100, 90, 80, 70, '?'],
       answer: 60,
-      rule: '等差数列，每次 −10',
+      rule: expTr('等差数列，每次 −10'),
       type: 'arithmetic',
       d: -10,
       r: 0.0,
@@ -55,7 +56,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
     (
       seq: <Object>[2, 4, 8, 16, '?'],
       answer: 32,
-      rule: '等比数列，每次 ×2',
+      rule: expTr('等比数列，每次 ×2'),
       type: 'geometric',
       d: 0,
       r: 2.0,
@@ -64,7 +65,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
     (
       seq: <Object>[5, 10, 15, 20, '?'],
       answer: 25,
-      rule: '等差数列，每次 +5（5的倍数）',
+      rule: expTr('等差数列，每次 +5（5的倍数）'),
       type: 'arithmetic',
       d: 5,
       r: 0.0,
@@ -73,7 +74,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
     (
       seq: <Object>[81, 27, 9, 3, '?'],
       answer: 1,
-      rule: '等比数列，每次 ÷3',
+      rule: expTr('等比数列，每次 ÷3'),
       type: 'geometric',
       d: 0,
       r: 1 / 3,
@@ -82,7 +83,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
     (
       seq: <Object>[3, 6, 11, 18, '?'],
       answer: 27,
-      rule: '差递增：+3,+5,+7,+9',
+      rule: expTr('差递增：+3,+5,+7,+9'),
       type: 'quad',
       d: 0,
       r: 0.0,
@@ -138,16 +139,16 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
   String _formatR(double r) => r == r.roundToDouble() ? '${r.round()}' : '$r';
 
   String _feedback(bool correct, q) {
-    final buffer = StringBuffer(correct ? '✓ 答对了！' : '答案是 ${q.answer}。');
-    buffer.write('\n规律：${q.rule}。');
+    final buffer = StringBuffer(correct ? expTr('✓ 答对了！') : expTrf('答案是 {0}。', [q.answer]));
+    buffer.write(expTrf('\n规律：{0}。', [q.rule]));
     if (q.type == 'arithmetic') {
-      buffer.write('\n等差数列：相邻两项的差固定为 ${q.d}，这叫"公差"。');
+      buffer.write(expTrf('\n等差数列：相邻两项的差固定为 {0}，这叫"公差"。', [q.d]));
     } else if (q.type == 'geometric') {
-      buffer.write('\n等比数列：相邻两项的比固定为 ${_formatR(q.r)}，这叫"公比"。');
+      buffer.write(expTrf('\n等比数列：相邻两项的比固定为 {0}，这叫"公比"。', [_formatR(q.r)]));
     } else if (q.type == 'fib') {
-      buffer.write('\n斐波那契数列：每一项 = 前两项之和。1,1,2,3,5,8,13...自然界中经常出现！');
+      buffer.write(expTr('\n斐波那契数列：每一项 = 前两项之和。1,1,2,3,5,8,13...自然界中经常出现！'));
     } else {
-      buffer.write('\n差不固定，但差的差是固定的（等差的等差），这是"二阶等差"。');
+      buffer.write(expTr('\n差不固定，但差的差是固定的（等差的等差），这是"二阶等差"。'));
     }
     return buffer.toString();
   }
@@ -163,7 +164,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '第 ${_finished ? _questions.length : _currentQ + 1} / ${_questions.length} 题',
+                expTrf('第 {0} / {1} 题', [_finished ? _questions.length : _currentQ + 1, _questions.length]),
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -175,7 +176,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
                 TextSpan(
                   children: [
                     TextSpan(
-                      text: '得分：',
+                      text: expTr('得分：'),
                       style: TextStyle(
                         fontSize: 14,
                         color: AppColors.textSecondary,
@@ -202,7 +203,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
             child: Center(
               child: Text(
-                '🎉 全部完成！你答对了 $_score/${_questions.length} 题。',
+                expTrf('🎉 全部完成！你答对了 {0}/{1} 题。', [_score, _questions.length]),
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -258,7 +259,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
                 if (_answered) ...[
                   const SizedBox(height: 14),
                   Text(
-                    '规律：${q.rule}',
+                    expTrf('规律：{0}', [q.rule]),
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
@@ -278,7 +279,7 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
               child: FilledButton(
                 onPressed: _nextQ,
                 child: Text(
-                  _currentQ == _questions.length - 1 ? '完成！查看成绩 🎉' : '下一题 →',
+                  _currentQ == _questions.length - 1 ? expTr('完成！查看成绩 🎉') : expTr('下一题 →'),
                 ),
               ),
             ),
@@ -286,11 +287,9 @@ class _Primary20PatternSequenceState extends State<Primary20PatternSequence> {
         ],
         if (_finished) ...[
           const SizedBox(height: 12),
-          const ExperimentFeedbackCard(
+          ExperimentFeedbackCard(
             text:
-                '规律是数学中最基础的思维之一。'
-                '等差数列的差是常数，等比数列的比是常数——'
-                '这两种规律在初高中数学中非常重要。',
+                expTr('规律是数学中最基础的思维之一。等差数列的差是常数，等比数列的比是常数——这两种规律在初高中数学中非常重要。'),
           ),
         ],
       ],

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 分数条比较器（小学 · 分数 · 比较）。
 class Primary05FractionBarComparator extends StatefulWidget {
@@ -32,24 +33,19 @@ class _Primary05FractionBarComparatorState
     final sign = _sign;
     String msg;
     if (_dA == _dB) {
-      final cmp = _nA == _nB ? '一样大' : (_nA > _nB ? 'A更大' : 'B更大');
+      final cmp = _nA == _nB ? expTr('一样大') : (_nA > _nB ? expTr('A更大') : expTr('B更大'));
       msg =
-          '两个分数分母相同（都是 $_dA），每格一样大。分子$cmp，'
-          '所以 $_nA/$_dA $sign $_nB/$_dB。';
+          expTrf('两个分数分母相同（都是 {0}），每格一样大。分子{1}，所以 {2}/{3} {4} {5}/{6}。', [_dA, cmp, _nA, _dA, sign, _nB, _dB]);
     } else if (_nA == _nB) {
-      final larger = _dA > _dB ? 'A($_dA)更大，每格更小' : 'B($_dB)更大，每格更小';
+      final larger = _dA > _dB ? expTrf('A({0})更大，每格更小', [_dA]) : expTrf('B({0})更大，每格更小', [_dB]);
       msg =
-          '两个分数分子相同（都是 $_nA），取的份数一样多。分母 $larger，'
-          '所以分母小的分数更大。';
+          expTrf('两个分数分子相同（都是 {0}），取的份数一样多。分母 {1}，所以分母小的分数更大。', [_nA, larger]);
     } else {
       msg =
-          '$_nA/$_dA 约等于 ${_va.toStringAsFixed(3)}，'
-          '$_nB/$_dB 约等于 ${_vb.toStringAsFixed(3)}。\n'
-          '注意：分母 $_dA 把整体分成 $_dA 份，分母 $_dB 把整体分成 $_dB 份，'
-          '每份的大小不同。';
+          expTrf('{0}/{1} 约等于 {2}，{3}/{4} 约等于 {5}。\n注意：分母 {6} 把整体分成 {7} 份，分母 {8} 把整体分成 {9} 份，每份的大小不同。', [_nA, _dA, _va.toStringAsFixed(3), _nB, _dB, _vb.toStringAsFixed(3), _dA, _dA, _dB, _dB]);
     }
     if (sign == '=') {
-      msg += '\n🎉 两个分数相等！它们在整体中占同样长度。';
+      msg += expTr('\n🎉 两个分数相等！它们在整体中占同样长度。');
     }
     return msg;
   }
@@ -82,7 +78,7 @@ class _Primary05FractionBarComparatorState
           children: [
             Expanded(
               child: _FractionControl(
-                title: '分数 A（紫）',
+                title: expTr('分数 A（紫）'),
                 color: AppColors.primary,
                 numerator: _nA,
                 denominator: _dA,
@@ -96,7 +92,7 @@ class _Primary05FractionBarComparatorState
             const SizedBox(width: 10),
             Expanded(
               child: _FractionControl(
-                title: '分数 B（橙）',
+                title: expTr('分数 B（橙）'),
                 color: AppColors.orange,
                 numerator: _nB,
                 denominator: _dB,
@@ -195,7 +191,7 @@ class _FractionControl extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           _MiniSlider(
-            label: '分子',
+            label: expTr('分子'),
             value: numerator,
             min: 1,
             max: denominator,
@@ -203,7 +199,7 @@ class _FractionControl extends StatelessWidget {
             onChanged: onNumerator,
           ),
           _MiniSlider(
-            label: '分母',
+            label: expTr('分母'),
             value: denominator,
             min: 2,
             max: 12,
@@ -310,7 +306,7 @@ class _FractionBarsPainter extends CustomPainter {
 
     _label(
       canvas,
-      '整体（1）',
+      expTr('整体（1）'),
       margin,
       rowRef - 22,
       color: AppColors.textSecondary,
@@ -331,7 +327,7 @@ class _FractionBarsPainter extends CustomPainter {
     );
     _label(
       canvas,
-      '← 整体长度相同 →',
+      expTr('← 整体长度相同 →'),
       margin + 4,
       rowRef + 7,
       color: AppColors.textSecondary,
@@ -341,7 +337,7 @@ class _FractionBarsPainter extends CustomPainter {
 
     _label(
       canvas,
-      '分数 A：分成 $dA 等份，取 $nA 份',
+      expTrf('分数 A：分成 {0} 等份，取 {1} 份', [dA, nA]),
       margin,
       rowA - 22,
       color: AppColors.textSecondary,
@@ -363,7 +359,7 @@ class _FractionBarsPainter extends CustomPainter {
 
     _label(
       canvas,
-      '分数 B：分成 $dB 等份，取 $nB 份',
+      expTrf('分数 B：分成 {0} 等份，取 {1} 份', [dB, nB]),
       margin,
       rowB - 22,
       color: AppColors.textSecondary,
@@ -419,8 +415,7 @@ class _FractionBarsPainter extends CustomPainter {
       final cellB = barW / dB;
       _label(
         canvas,
-        '每格宽: A=${cellA.toStringAsFixed(0)}px  '
-        'B=${cellB.toStringAsFixed(0)}px (分母越大每格越窄)',
+        expTrf('每格宽: A={0}px  B={1}px (分母越大每格越窄)', [cellA.toStringAsFixed(0), cellB.toStringAsFixed(0)]),
         w / 2,
         designHeight - 12,
         color: AppColors.textSecondary,

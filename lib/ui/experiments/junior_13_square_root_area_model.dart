@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 平方根面积模型（初中 · 实数 · 变换）。
 class Junior13SquareRootAreaModel extends StatefulWidget {
@@ -59,10 +60,10 @@ class _Junior13SquareRootAreaModelState
             color: Color(0xFF1A1814),
           ),
           children: [
-            _bold('完全平方数！'),
-            TextSpan(text: '√$a = $s，因为 $s × $s = $a。\n'),
-            const TextSpan(text: '边长恰好是整数的正方形，其面积就叫做'),
-            _bold('完全平方数'),
+            _bold(expTr('完全平方数！')),
+            TextSpan(text: expTrf('√{0} = {1}，因为 {2} × {3} = {4}。\n', [a, s, s, s, a])),
+            TextSpan(text: expTr('边长恰好是整数的正方形，其面积就叫做')),
+            _bold(expTr('完全平方数')),
             const TextSpan(text: '（1, 4, 9, 16, 25, ...）。'),
           ],
         ),
@@ -80,17 +81,14 @@ class _Junior13SquareRootAreaModelState
         children: [
           TextSpan(text: '√${_area.toStringAsFixed(2)} ≈ '),
           _bold(_side.toStringAsFixed(4)),
-          const TextSpan(text: '（无理数）。\n'),
+          TextSpan(text: expTr('（无理数）。\n')),
           TextSpan(
             text:
-                '$_areaPlainStr 不是完全平方数，所以它的平方根不是有理数，'
-                '是无限不循环小数。\n',
+                expTrf('{0} 不是完全平方数，所以它的平方根不是有理数，是无限不循环小数。\n', [_areaPlainStr]),
           ),
           TextSpan(
             text:
-                '可以估算：$floor² = ${floor * floor} < ${_area.toStringAsFixed(1)}'
-                ' < ${ceil * ceil} = $ceil²，所以 $floor < '
-                '√${_area.toStringAsFixed(1)} < $ceil。',
+                expTrf('可以估算：{0}² = {1} < {2} < {3} = {4}²，所以 {5} < √{6} < {7}。', [floor, floor * floor, _area.toStringAsFixed(1), ceil * ceil, ceil, floor, _area.toStringAsFixed(1), ceil]),
           ),
         ],
       ),
@@ -160,12 +158,12 @@ class _Junior13SquareRootAreaModelState
         Row(
           children: [
             Expanded(
-              child: _InfoBox(label: '正方形面积 S', value: areaStr, color: _blue),
+              child: _InfoBox(label: expTr('正方形面积 S'), value: areaStr, color: _blue),
             ),
             const SizedBox(width: 8),
             Expanded(
               child: _InfoBox(
-                label: '边长 = √S',
+                label: expTr('边长 = √S'),
                 value: sideStr,
                 color: _isPerfect ? _teal : _amber,
               ),
@@ -178,7 +176,7 @@ class _Junior13SquareRootAreaModelState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '完全平方数（边长为整数）：',
+                expTr('完全平方数（边长为整数）：'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,

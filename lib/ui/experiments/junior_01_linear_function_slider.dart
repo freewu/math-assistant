@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 一次函数滑杆实验室（初中 · 函数 · 变换）。
 class Junior01LinearFunctionSlider extends StatefulWidget {
@@ -16,7 +17,7 @@ class Junior01LinearFunctionSlider extends StatefulWidget {
 
 class _Junior01LinearFunctionSliderState
     extends State<Junior01LinearFunctionSlider> {
-  static const _initialFeedback = '拖动左侧的 k 滑杆，观察直线如何旋转；拖动 b 滑杆，观察直线如何平移。';
+  static final _initialFeedback = expTr('拖动左侧的 k 滑杆，观察直线如何旋转；拖动 b 滑杆，观察直线如何平移。');
   static const _challenges = <(double, double)>[
     (1, 2),
     (2, -1),
@@ -56,19 +57,19 @@ class _Junior01LinearFunctionSliderState
     final bChanged = (_b - _prevB).abs() > 0.05;
     if (kChanged) {
       if (_k > 0) {
-        _feedback = 'k = ${_k.toStringAsFixed(1)} > 0：直线从左下延伸到右上，x 越大，y 越大。';
+        _feedback = expTrf('k = {0} > 0：直线从左下延伸到右上，x 越大，y 越大。', [_k.toStringAsFixed(1)]);
       } else if (_k < 0) {
-        _feedback = 'k = ${_k.toStringAsFixed(1)} < 0：直线从左上延伸到右下，x 越大，y 越小。';
+        _feedback = expTrf('k = {0} < 0：直线从左上延伸到右下，x 越大，y 越小。', [_k.toStringAsFixed(1)]);
       } else {
-        _feedback = 'k = 0：斜率为零，直线变成水平线——y 值不再随 x 变化。';
+        _feedback = expTr('k = 0：斜率为零，直线变成水平线——y 值不再随 x 变化。');
       }
     } else if (bChanged) {
       if (_b > 0) {
-        _feedback = 'b = ${_b.toStringAsFixed(1)} > 0：直线整体上移，纵截距在 y 轴正半轴。';
+        _feedback = expTrf('b = {0} > 0：直线整体上移，纵截距在 y 轴正半轴。', [_b.toStringAsFixed(1)]);
       } else if (_b < 0) {
-        _feedback = 'b = ${_b.toStringAsFixed(1)} < 0：直线整体下移，纵截距在 y 轴负半轴。';
+        _feedback = expTrf('b = {0} < 0：直线整体下移，纵截距在 y 轴负半轴。', [_b.toStringAsFixed(1)]);
       } else {
-        _feedback = 'b = 0：直线过原点，纵截距为 0。';
+        _feedback = expTr('b = 0：直线过原点，纵截距为 0。');
       }
     }
     _prevK = _k;
@@ -116,17 +117,15 @@ class _Junior01LinearFunctionSliderState
         final kb = _fmtNum(_challengeK);
         final bb = _fmtNum(_challengeB);
         _feedback =
-            '🎉 完全匹配！目标直线是 y = ${kb}x '
-            '${_challengeB >= 0 ? '+ $bb' : bb}。\n'
-            '你调对了斜率 k = $kb，截距 b = $bb。';
+            expTrf('🎉 完全匹配！目标直线是 y = {0}x {1}。\n你调对了斜率 k = {2}，截距 b = {3}。', [kb, _challengeB >= 0 ? '+ $bb' : bb, kb, bb]);
       } else {
         _challengeSuccess = false;
         if (!kMatch && !bMatch) {
-          _feedback = '斜率和截距都需要调整。';
+          _feedback = expTr('斜率和截距都需要调整。');
         } else if (!kMatch) {
-          _feedback = '斜率 k 还需要调整，注意直线的倾斜方向。';
+          _feedback = expTr('斜率 k 还需要调整，注意直线的倾斜方向。');
         } else {
-          _feedback = '截距 b 还需要调整，注意直线与 y 轴的交点。';
+          _feedback = expTr('截距 b 还需要调整，注意直线与 y 轴的交点。');
         }
       }
     });
@@ -158,36 +157,36 @@ class _Junior01LinearFunctionSliderState
     final xi = _xIntercept;
     final kpY = '(0, ${_fmtIntOr1(_b)})';
     final kpX = xi == null
-        ? '无零点（k=0）'
+        ? expTr('无零点（k=0）')
         : 'x = ${_isInt(xi) ? '${xi.toInt()}' : xi.toStringAsFixed(2)}';
     final kpMono = _k > 0
-        ? 'k > 0，单调递增'
+        ? expTr('k > 0，单调递增')
         : _k < 0
-        ? 'k < 0，单调递减'
-        : 'k = 0，水平线（常数函数）';
+        ? expTr('k < 0，单调递减')
+        : expTr('k = 0，水平线（常数函数）');
 
     final String slopeExplain;
     final String slopeExtra;
     if (_k == 0) {
-      slopeExplain = 'k = 0：直线水平，y 值恒为 ${_b.toStringAsFixed(1)}，x 怎么变 y 都不变。';
+      slopeExplain = expTrf('k = 0：直线水平，y 值恒为 {0}，x 怎么变 y 都不变。', [_b.toStringAsFixed(1)]);
       slopeExtra = '';
     } else {
       final absK = _k.abs().toStringAsFixed(1);
-      final dir = _k > 0 ? '增大' : '减小';
-      final side = _k > 0 ? '向右上' : '向右下';
+      final dir = _k > 0 ? expTr('增大') : expTr('减小');
+      final side = _k > 0 ? expTr('向右上') : expTr('向右下');
       slopeExplain =
-          'k = ${_k.toStringAsFixed(1)}：x 每增加 1，y 就$dir $absK。\n直线走向：$side方向。';
+          expTrf('k = {0}：x 每增加 1，y 就{1} {2}。\n直线走向：{3}方向。', [_k.toStringAsFixed(1), dir, absK, side]);
       if (_k.abs() > 2) {
-        slopeExtra = '斜率绝对值较大，直线较陡。';
+        slopeExtra = expTr('斜率绝对值较大，直线较陡。');
       } else if (_k.abs() < 0.5) {
-        slopeExtra = '斜率绝对值较小，直线较平。';
+        slopeExtra = expTr('斜率绝对值较小，直线较平。');
       } else {
         slopeExtra = '';
       }
     }
 
     final challengeHint =
-        '找到一条直线，使它与目标线重合。\n提示：目标线过 (0, ${_fmtNum(_challengeB)}) 点。';
+        expTrf('找到一条直线，使它与目标线重合。\n提示：目标线过 (0, {0}) 点。', [_fmtNum(_challengeB)]);
 
     final headerSpans = <InlineSpan>[];
     if (_k == 0) {
@@ -243,10 +242,10 @@ class _Junior01LinearFunctionSliderState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const _CardTitle('参数调节'),
+              _CardTitle(expTr('参数调节')),
               _ParamBlock(
                 name: 'k',
-                meaning: '斜率',
+                meaning: expTr('斜率'),
                 value: _k.toStringAsFixed(1),
                 nameColor: blue,
                 valueColor: blueDark,
@@ -275,7 +274,7 @@ class _Junior01LinearFunctionSliderState
               const SizedBox(height: 14),
               _ParamBlock(
                 name: 'b',
-                meaning: '纵截距',
+                meaning: expTr('纵截距'),
                 value: _b.toStringAsFixed(1),
                 nameColor: green,
                 valueColor: greenDark,
@@ -309,10 +308,10 @@ class _Junior01LinearFunctionSliderState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const _CardTitle('关键点'),
-              _KeypointRow(label: '纵截距（x=0）', value: kpY, color: greenDark),
-              _KeypointRow(label: '零点（y=0）', value: kpX, color: purple),
-              _KeypointRow(label: '单调性', value: kpMono, color: blueDark),
+              _CardTitle(expTr('关键点')),
+              _KeypointRow(label: expTr('纵截距（x=0）'), value: kpY, color: greenDark),
+              _KeypointRow(label: expTr('零点（y=0）'), value: kpX, color: purple),
+              _KeypointRow(label: expTr('单调性'), value: kpMono, color: blueDark),
             ],
           ),
         ),
@@ -321,12 +320,12 @@ class _Junior01LinearFunctionSliderState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const _CardTitle('模式'),
+              _CardTitle(expTr('模式')),
               Row(
                 children: [
                   Expanded(
                     child: _ModeTab(
-                      label: '自由探索',
+                      label: expTr('自由探索'),
                       active: _mode == 'explore',
                       onTap: () => _setMode('explore'),
                       activeColor: orange,
@@ -337,7 +336,7 @@ class _Junior01LinearFunctionSliderState
                   const SizedBox(width: 6),
                   Expanded(
                     child: _ModeTab(
-                      label: '挑战模式',
+                      label: expTr('挑战模式'),
                       active: _mode == 'challenge',
                       onTap: () => _setMode('challenge'),
                       activeColor: orange,
@@ -356,7 +355,7 @@ class _Junior01LinearFunctionSliderState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const _CardTitle('挑战：匹配目标直线'),
+                _CardTitle(expTr('挑战：匹配目标直线')),
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,
@@ -404,7 +403,7 @@ class _Junior01LinearFunctionSliderState
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        child: const Text('验证匹配'),
+                        child: Text(expTr('验证匹配')),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -423,7 +422,7 @@ class _Junior01LinearFunctionSliderState
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        child: const Text('新题目'),
+                        child: Text(expTr('新题目')),
                       ),
                     ),
                   ],
@@ -441,7 +440,7 @@ class _Junior01LinearFunctionSliderState
             foregroundColor: AppColors.textSecondary,
             textStyle: const TextStyle(fontSize: 12),
           ),
-          child: const Text('↺ 重置为默认值'),
+          child: Text(expTr('↺ 重置为默认值')),
         ),
         const SizedBox(height: 12),
         ExperimentPanel(
@@ -482,7 +481,7 @@ class _Junior01LinearFunctionSliderState
             children: [
               Row(
                 children: [
-                  const _CardTitle('数值表'),
+                  _CardTitle(expTr('数值表')),
                   const SizedBox(width: 6),
                   Text(
                     'y = kx + b',
@@ -616,7 +615,7 @@ class _Junior01LinearFunctionSliderState
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const _CardTitle('斜率含义'),
+              _CardTitle(expTr('斜率含义')),
               Text(
                 slopeExtra.isEmpty
                     ? slopeExplain

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 合并同类项归类器（初中 · 代数式 · 分解）。
 class Junior10CombineLikeTerms extends StatefulWidget {
@@ -100,8 +101,8 @@ class _Junior10CombineLikeTermsState extends State<Junior10CombineLikeTerms> {
     'a': Color(0xFFE1F5EE),
   };
 
-  static const _defaultResult = '将所有项归类后，结果将自动出现';
-  static const _defaultFeedback = '同类项：含有相同字母且字母的指数相同的项，可以合并（系数相加）。常数项也是同类。';
+  static final _defaultResult = expTr('将所有项归类后，结果将自动出现');
+  static final _defaultFeedback = expTr('同类项：含有相同字母且字母的指数相同的项，可以合并（系数相加）。常数项也是同类。');
 
   int _exprIdx = 0;
   List<String> _types = [];
@@ -138,7 +139,7 @@ class _Junior10CombineLikeTermsState extends State<Junior10CombineLikeTerms> {
     });
   }
 
-  static String _typeLabel(String type) => type == 'const' ? '常数项' : '$type类';
+  static String _typeLabel(String type) => type == 'const' ? expTr('常数项') : expTrf('{0}类', [type]);
 
   List<_Term> get _placedTerms => [
     for (final items in _buckets.values) ...items,
@@ -160,8 +161,7 @@ class _Junior10CombineLikeTermsState extends State<Junior10CombineLikeTerms> {
         _buckets[toType] = dest;
         if (data.term.type != toType) {
           _fb =
-              '注意："${data.term.text}" 是 ${_typeLabel(data.term.type)}，'
-              '不是 ${_typeLabel(toType)}！应该放到正确的格子里。';
+              expTrf('注意："{0}" 是 {1}，不是 {2}！应该放到正确的格子里。', [data.term.text, _typeLabel(data.term.type), _typeLabel(toType)]);
         }
       }
       _checkResult();
@@ -191,10 +191,9 @@ class _Junior10CombineLikeTermsState extends State<Junior10CombineLikeTerms> {
     }
     final joined = parts.join(' + ').replaceAll('+ -', '- ');
     final result = joined.isEmpty ? '0' : joined;
-    _resultText = '化简结果：$result';
+    _resultText = expTrf('化简结果：{0}', [result]);
     _fb =
-        '化简完成！${ex.expr} = $result\n'
-        '合并同类项就是：相同字母（及次数）的项，把系数加起来，字母部分不变。';
+        expTrf('化简完成！{0} = {1}\n合并同类项就是：相同字母（及次数）的项，把系数加起来，字母部分不变。', [ex.expr, result]);
   }
 
   String _bucketResult(String type, List<_Term> items) {
@@ -261,7 +260,7 @@ class _Junior10CombineLikeTermsState extends State<Junior10CombineLikeTerms> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                type == 'const' ? '常数项' : '$type 类',
+                type == 'const' ? expTr('常数项') : expTrf('{0} 类', [type]),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -318,7 +317,7 @@ class _Junior10CombineLikeTermsState extends State<Junior10CombineLikeTerms> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '待化简的表达式：',
+                expTr('待化简的表达式：'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -360,7 +359,7 @@ class _Junior10CombineLikeTermsState extends State<Junior10CombineLikeTerms> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                '第二步：把同类项拖到同一个框里',
+                expTr('第二步：把同类项拖到同一个框里'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -425,8 +424,8 @@ class _Junior10CombineLikeTermsState extends State<Junior10CombineLikeTerms> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: const Text(
-                  '重新归类',
+                child: Text(
+                  expTr('重新归类'),
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                 ),
               ),
@@ -443,8 +442,8 @@ class _Junior10CombineLikeTermsState extends State<Junior10CombineLikeTerms> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
-                child: const Text(
-                  '换题目',
+                child: Text(
+                  expTr('换题目'),
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                 ),
               ),

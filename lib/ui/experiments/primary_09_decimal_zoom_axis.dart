@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 小数数轴放大镜（小学 · 小数 · 缩放）。
 class Primary09DecimalZoomAxis extends StatefulWidget {
@@ -42,19 +43,19 @@ class _Primary09DecimalZoomAxisState extends State<Primary09DecimalZoomAxis> {
     final tenths = (_selectedVal * 10).floor();
     final hundredths = (_selectedVal * 100).round() % 10;
     final buffer = StringBuffer(
-      '${_selectedVal.toStringAsFixed(2)}：十分位是 $tenths，百分位是 $hundredths。\n',
+      expTrf('{0}：十分位是 {1}，百分位是 {2}。\n', [_selectedVal.toStringAsFixed(2), tenths, hundredths]),
     );
     final v = _selectedVal;
     if (v < 0.1) {
-      buffer.write('非常接近0，比0.1还小。');
+      buffer.write(expTr('非常接近0，比0.1还小。'));
     } else if (v < 0.5) {
-      buffer.write('在0和0.5之间，小于一半。');
+      buffer.write(expTr('在0和0.5之间，小于一半。'));
     } else if (v == 0.5) {
-      buffer.write('恰好是正中间，等于 1/2。');
+      buffer.write(expTr('恰好是正中间，等于 1/2。'));
     } else if (v < 1) {
-      buffer.write('在0.5和1之间，大于一半。');
+      buffer.write(expTr('在0.5和1之间，大于一半。'));
     }
-    buffer.write('\n放大镜里你看到，就算是 $_span 这么小的区间，里面还有很多小数！');
+    buffer.write(expTrf('\n放大镜里你看到，就算是 {0} 这么小的区间，里面还有很多小数！', [_span]));
     return buffer.toString();
   }
 
@@ -110,7 +111,7 @@ class _Primary09DecimalZoomAxisState extends State<Primary09DecimalZoomAxis> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '当前位置',
+                      expTr('当前位置'),
                       style: TextStyle(
                         fontSize: 12,
                         color: AppColors.textSecondary,
@@ -118,7 +119,7 @@ class _Primary09DecimalZoomAxisState extends State<Primary09DecimalZoomAxis> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '= $tenths个0.1 = $hundredths个0.01',
+                      expTrf('= {0}个0.1 = {1}个0.01', [tenths, hundredths]),
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
@@ -138,7 +139,7 @@ class _Primary09DecimalZoomAxisState extends State<Primary09DecimalZoomAxis> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '放大镜：${z0.toStringAsFixed(2)} ~ ${z1.toStringAsFixed(2)} 之间的细节',
+                expTrf('放大镜：{0} ~ {1} 之间的细节', [z0.toStringAsFixed(2), z1.toStringAsFixed(2)]),
                 style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 8),
@@ -293,7 +294,7 @@ class _MainAxisPainter extends CustomPainter {
 
     _text(
       canvas,
-      '点击数轴上任意位置',
+      expTr('点击数轴上任意位置'),
       w / 2,
       6,
       color: AppColors.textSecondary,
@@ -332,7 +333,7 @@ class _MainAxisPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '放大区域',
+      expTr('放大区域'),
       (x0 + x1) / 2,
       y - 32,
       color: AppColors.secondary,

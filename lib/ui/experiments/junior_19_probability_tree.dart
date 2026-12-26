@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 概率树状图（初中 · 概率 · 累积）。
 class Junior19ProbabilityTree extends StatefulWidget {
@@ -53,29 +54,29 @@ class _Junior19ProbabilityTreeState extends State<Junior19ProbabilityTree> {
   static const _blue = Color(0xFF2A5C8F);
   static const _teal = Color(0xFF0F6E56);
 
-  static const List<_Scenario> _scenarios = [
-    _Scenario('抛硬币两次', [
-      _Event('第一次', [_Branch('正面H', 0.5), _Branch('反面T', 0.5)]),
-      _Event('第二次', [_Branch('正面H', 0.5), _Branch('反面T', 0.5)]),
+  static final List<_Scenario> _scenarios = [
+    _Scenario(expTr('抛硬币两次'), [
+      _Event(expTr('第一次'), [_Branch(expTr('正面H'), 0.5), _Branch(expTr('反面T'), 0.5)]),
+      _Event(expTr('第二次'), [_Branch(expTr('正面H'), 0.5), _Branch(expTr('反面T'), 0.5)]),
     ]),
-    _Scenario('掷骰子奇偶', [
-      _Event('第一次', [_Branch('奇数', 0.5), _Branch('偶数', 0.5)]),
-      _Event('第二次', [_Branch('奇数', 0.5), _Branch('偶数', 0.5)]),
+    _Scenario(expTr('掷骰子奇偶'), [
+      _Event(expTr('第一次'), [_Branch(expTr('奇数'), 0.5), _Branch(expTr('偶数'), 0.5)]),
+      _Event(expTr('第二次'), [_Branch(expTr('奇数'), 0.5), _Branch(expTr('偶数'), 0.5)]),
     ]),
-    _Scenario('天气预报', [
-      _Event('今天', [_Branch('晴☀', 0.7), _Branch('雨🌧', 0.3)]),
-      _Event('明天（晴后）', [
-        _Branch('晴☀', 0.8),
-        _Branch('雨🌧', 0.2),
-      ], parentLabel: '晴☀'),
-      _Event('明天（雨后）', [
-        _Branch('晴☀', 0.4),
-        _Branch('雨🌧', 0.6),
-      ], parentLabel: '雨🌧'),
+    _Scenario(expTr('天气预报'), [
+      _Event(expTr('今天'), [_Branch(expTr('晴☀'), 0.7), _Branch(expTr('雨🌧'), 0.3)]),
+      _Event(expTr('明天（晴后）'), [
+        _Branch(expTr('晴☀'), 0.8),
+        _Branch(expTr('雨🌧'), 0.2),
+      ], parentLabel: expTr('晴☀')),
+      _Event(expTr('明天（雨后）'), [
+        _Branch(expTr('晴☀'), 0.4),
+        _Branch(expTr('雨🌧'), 0.6),
+      ], parentLabel: expTr('雨🌧')),
     ], customTree: true),
   ];
 
-  static const _scenarioLabels = ['抛硬币两次', '掷骰子（奇/偶）', '天气预报', '自定义'];
+  static final _scenarioLabels = [expTr('抛硬币两次'), expTr('掷骰子（奇/偶）'), expTr('天气预报'), expTr('自定义')];
 
   int _scenario = 0;
   double _p1 = 0.5;
@@ -89,9 +90,9 @@ class _Junior19ProbabilityTreeState extends State<Junior19ProbabilityTree> {
 
   _Scenario _getTree() {
     if (_scenario == 3) {
-      return _Scenario('自定义', [
-        _Event('第一次', [_Branch('事件A', _p1), _Branch('事件B', 1 - _p1)]),
-        _Event('第二次', [_Branch('事件C', _p2), _Branch('事件D', 1 - _p2)]),
+      return _Scenario(expTr('自定义'), [
+        _Event(expTr('第一次'), [_Branch(expTr('事件A'), _p1), _Branch(expTr('事件B'), 1 - _p1)]),
+        _Event(expTr('第二次'), [_Branch(expTr('事件C'), _p2), _Branch(expTr('事件D'), 1 - _p2)]),
       ]);
     }
     return _scenarios[_scenario];
@@ -226,7 +227,7 @@ class _Junior19ProbabilityTreeState extends State<Junior19ProbabilityTree> {
                     SizedBox(
                       width: itemW,
                       child: _sliderBlock(
-                        label: '第一次：事件A概率',
+                        label: expTr('第一次：事件A概率'),
                         value: Text(
                           _p1.toStringAsFixed(1),
                           style: const TextStyle(
@@ -246,7 +247,7 @@ class _Junior19ProbabilityTreeState extends State<Junior19ProbabilityTree> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '第一次：事件B名称',
+                            expTr('第一次：事件B名称'),
                             style: TextStyle(
                               fontSize: 12,
                               color: AppColors.textSecondary,
@@ -268,7 +269,7 @@ class _Junior19ProbabilityTreeState extends State<Junior19ProbabilityTree> {
                     SizedBox(
                       width: itemW,
                       child: _sliderBlock(
-                        label: '第二次：事件A概率',
+                        label: expTr('第二次：事件A概率'),
                         value: Text(
                           _p2.toStringAsFixed(1),
                           style: const TextStyle(
@@ -328,10 +329,10 @@ class _Junior19ProbabilityTreeState extends State<Junior19ProbabilityTree> {
                   ),
                   child: Row(
                     children: [
-                      Expanded(flex: 3, child: _headCell('路径')),
-                      Expanded(flex: 2, child: _headCell('结果')),
-                      Expanded(flex: 2, child: _headCell('计算')),
-                      Expanded(flex: 2, child: _headCell('概率')),
+                      Expanded(flex: 3, child: _headCell(expTr('路径'))),
+                      Expanded(flex: 2, child: _headCell(expTr('结果'))),
+                      Expanded(flex: 2, child: _headCell(expTr('计算'))),
+                      Expanded(flex: 2, child: _headCell(expTr('概率'))),
                     ],
                   ),
                 ),
@@ -364,13 +365,13 @@ class _Junior19ProbabilityTreeState extends State<Junior19ProbabilityTree> {
                     color: Color(0xFF1A1814),
                   ),
                   children: [
-                    const TextSpan(text: '树图每条路径的概率 = 路径上各分支概率'),
-                    _bold('相乘'),
-                    const TextSpan(text: '。所有末端概率之和 = '),
+                    TextSpan(text: expTr('树图每条路径的概率 = 路径上各分支概率')),
+                    _bold(expTr('相乘')),
+                    TextSpan(text: expTr('。所有末端概率之和 = ')),
                     _bold(totalCheck.toStringAsFixed(4)),
-                    const TextSpan(text: '（应等于1）。\n'),
-                    _bold('规律：独立事件同时发生的概率 = 各自概率的乘积。'),
-                    const TextSpan(text: '树图帮助我们不遗漏任何可能性！'),
+                    TextSpan(text: expTr('（应等于1）。\n')),
+                    _bold(expTr('规律：独立事件同时发生的概率 = 各自概率的乘积。')),
+                    TextSpan(text: expTr('树图帮助我们不遗漏任何可能性！')),
                   ],
                 ),
               );
@@ -561,7 +562,7 @@ class _TreePainter extends CustomPainter {
     );
     _text(
       canvas,
-      '开始',
+      expTr('开始'),
       rootX,
       rootY,
       color: _ink2,
@@ -642,7 +643,7 @@ class _TreePainter extends CustomPainter {
     );
     _text(
       canvas,
-      '结果概率',
+      expTr('结果概率'),
       leafX + 40,
       marginTop - 6,
       color: _ink2,

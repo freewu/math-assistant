@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 平移与旋转变换（初中 · 图形变换 · 变换）。
 class Junior14TranslationRotation extends StatefulWidget {
@@ -77,31 +78,30 @@ class _Junior14TranslationRotationState
     late final List<InlineSpan> spans;
     if (_mode == 'translate') {
       spans = [
-        _bold('平移'),
-        const TextSpan(text: '：图形上每个点向右移 '),
+        _bold(expTr('平移')),
+        TextSpan(text: expTr('：图形上每个点向右移 ')),
         _bold(dxStr),
-        const TextSpan(text: '，向上移 '),
+        TextSpan(text: expTr('，向上移 ')),
         _bold(dyStr),
-        TextSpan(text: '。坐标变换：(x,y) → (x+$dxStr, y+$dyStr)。\n'),
-        const TextSpan(text: '平移不改变图形的形状、大小、方向，只改变位置。'),
+        TextSpan(text: expTrf('。坐标变换：(x,y) → (x+{0}, y+{1})。\n', [dxStr, dyStr])),
+        TextSpan(text: expTr('平移不改变图形的形状、大小、方向，只改变位置。')),
       ];
     } else if (_mode == 'rotate') {
       spans = [
-        _bold('旋转'),
-        const TextSpan(text: '：图形绕旋转中心逆时针转 '),
+        _bold(expTr('旋转')),
+        TextSpan(text: expTr('：图形绕旋转中心逆时针转 ')),
         _bold('$_rotDeg°'),
-        const TextSpan(
+        TextSpan(
           text:
-              '。坐标变换：(x,y) → (x·cosθ−y·sinθ, x·sinθ+y·cosθ)。\n'
-              '旋转不改变形状和大小，改变方向。',
+              expTr('。坐标变换：(x,y) → (x·cosθ−y·sinθ, x·sinθ+y·cosθ)。\n旋转不改变形状和大小，改变方向。'),
         ),
       ];
     } else {
       spans = [
-        _bold('平移+旋转的组合'),
-        TextSpan(text: '：先旋转 $_rotDeg°，再平移 ($dxStr, $dyStr)。两种变换都是'),
-        _bold('刚体运动'),
-        const TextSpan(text: '（保持形状和大小不变）。'),
+        _bold(expTr('平移+旋转的组合')),
+        TextSpan(text: expTrf('：先旋转 {0}°，再平移 ({1}, {2})。两种变换都是', [_rotDeg, dxStr, dyStr])),
+        _bold(expTr('刚体运动')),
+        TextSpan(text: expTr('（保持形状和大小不变）。')),
       ];
     }
     return Text.rich(
@@ -124,7 +124,7 @@ class _Junior14TranslationRotationState
           children: [
             Expanded(
               child: _ModeBtn(
-                label: '平移',
+                label: expTr('平移'),
                 active: _mode == 'translate',
                 onTap: () => _setMode('translate'),
               ),
@@ -132,7 +132,7 @@ class _Junior14TranslationRotationState
             const SizedBox(width: 6),
             Expanded(
               child: _ModeBtn(
-                label: '旋转',
+                label: expTr('旋转'),
                 active: _mode == 'rotate',
                 onTap: () => _setMode('rotate'),
               ),
@@ -140,7 +140,7 @@ class _Junior14TranslationRotationState
             const SizedBox(width: 6),
             Expanded(
               child: _ModeBtn(
-                label: '平移+旋转',
+                label: expTr('平移+旋转'),
                 active: _mode == 'both',
                 onTap: () => _setMode('both'),
               ),
@@ -183,7 +183,7 @@ class _Junior14TranslationRotationState
                   SizedBox(
                     width: width,
                     child: _SliderBlock(
-                      label: '平移 dx（横向）',
+                      label: expTr('平移 dx（横向）'),
                       value: _dx.toStringAsFixed(1),
                       valueColor: _blue,
                       slider: Slider(
@@ -202,7 +202,7 @@ class _Junior14TranslationRotationState
                   SizedBox(
                     width: width,
                     child: _SliderBlock(
-                      label: '平移 dy（纵向）',
+                      label: expTr('平移 dy（纵向）'),
                       value: _dy.toStringAsFixed(1),
                       valueColor: _blue,
                       slider: Slider(
@@ -221,7 +221,7 @@ class _Junior14TranslationRotationState
                   SizedBox(
                     width: width,
                     child: _SliderBlock(
-                      label: '旋转角度 θ',
+                      label: expTr('旋转角度 θ'),
                       value: '$_rotDeg°',
                       valueColor: _teal,
                       slider: Slider(
@@ -255,7 +255,7 @@ class _Junior14TranslationRotationState
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
-            child: const Text('▶ 播放动画', style: TextStyle(fontSize: 14)),
+            child: Text(expTr('▶ 播放动画'), style: TextStyle(fontSize: 14)),
           ),
         ),
         const SizedBox(height: 12),
@@ -454,7 +454,7 @@ class _TransformPainter extends CustomPainter {
       );
       _text(
         canvas,
-        '旋转中心',
+        expTr('旋转中心'),
         cx + 10,
         cy - 4,
         color: _amber,
@@ -489,7 +489,7 @@ class _TransformPainter extends CustomPainter {
     final label2y = cy - c2SumY / transformed.length * _scale;
     _text(
       canvas,
-      '原图形',
+      expTr('原图形'),
       label1x,
       label1y + 20,
       color: _blue.withValues(alpha: 0x88 / 255),
@@ -500,7 +500,7 @@ class _TransformPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '变换后',
+      expTr('变换后'),
       label2x,
       label2y + 20,
       color: _teal,

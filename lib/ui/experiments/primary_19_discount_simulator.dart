@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 百分数折扣模拟器（小学高年级 · 百分数 · 缩放）。
 class Primary19DiscountSimulator extends StatefulWidget {
@@ -16,24 +17,24 @@ class Primary19DiscountSimulator extends StatefulWidget {
 
 class _Primary19DiscountSimulatorState
     extends State<Primary19DiscountSimulator> {
-  static const _products = [
-    (icon: '👟', name: '运动鞋', price: 280),
-    (icon: '🎒', name: '书包', price: 120),
-    (icon: '📚', name: '书本', price: 45),
-    (icon: '🎮', name: '玩具', price: 399),
+  static final _products = [
+    (icon: '👟', name: expTr('运动鞋'), price: 280),
+    (icon: '🎒', name: expTr('书包'), price: 120),
+    (icon: '📚', name: expTr('书本'), price: 45),
+    (icon: '🎮', name: expTr('玩具'), price: 399),
   ];
-  static const _chineseDisc = <int, String>{
-    10: '一折',
-    20: '两折',
-    30: '三折',
-    40: '四折',
-    50: '五折',
-    60: '六折',
-    70: '七折',
-    80: '八折',
-    90: '九折',
-    95: '九五折',
-    99: '九九折',
+  static final _chineseDisc = <int, String>{
+    10: expTr('一折'),
+    20: expTr('两折'),
+    30: expTr('三折'),
+    40: expTr('四折'),
+    50: expTr('五折'),
+    60: expTr('六折'),
+    70: expTr('七折'),
+    80: expTr('八折'),
+    90: expTr('九折'),
+    95: expTr('九五折'),
+    99: expTr('九九折'),
   };
   static const _red = Color(0xFFB84040);
   static const _teal = Color(0xFF0F6E56);
@@ -42,7 +43,7 @@ class _Primary19DiscountSimulatorState
   int _discPct = 70;
 
   String _chinese(int pct) =>
-      _chineseDisc[pct] ?? '${pct ~/ 10}折${pct % 10 > 0 ? '${pct % 10}分' : ''}';
+      _chineseDisc[pct] ?? expTrf('{0}折{1}', [pct ~/ 10, pct % 10 > 0 ? expTrf('{0}分', [pct % 10]) : '']);
 
   @override
   Widget build(BuildContext context) {
@@ -52,16 +53,12 @@ class _Primary19DiscountSimulatorState
     final saved = orig - disc;
     final chinese = _chinese(_discPct);
     final tail = saved == 0
-        ? '不打折，原价购买。'
+        ? expTr('不打折，原价购买。')
         : saved > orig / 2
-        ? '哇！节省超过一半价格，非常划算！'
-        : '折扣后价格是原价的 $_discPct%。';
+        ? expTr('哇！节省超过一半价格，非常划算！')
+        : expTrf('折扣后价格是原价的 {0}%。', [_discPct]);
     final feedback =
-        '${p.name} 原价 ¥$orig，打 $_discPct%（$chinese）：\n'
-        '折后价 = $orig × $_discPct% = $orig × ${_discPct / 100} = ¥$disc\n'
-        '节省了 $orig × ${(100 - _discPct) / 100} = '
-        '$orig × ${100 - _discPct}% = ¥$saved（${100 - _discPct}%）\n'
-        '$tail';
+        expTrf('{0} 原价 ¥{1}，打 {2}%（{3}）：\n折后价 = {4} × {5}% = {6} × {7} = ¥{8}\n节省了 {9} × {10} = {11} × {12}% = ¥{13}（{14}%）\n{15}', [p.name, orig, _discPct, chinese, orig, _discPct, orig, _discPct / 100, disc, orig, (100 - _discPct) / 100, orig, 100 - _discPct, saved, 100 - _discPct, tail]);
 
     return ExperimentLayout(
       children: [
@@ -85,7 +82,7 @@ class _Primary19DiscountSimulatorState
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '原价：¥$orig',
+                      expTrf('原价：¥{0}', [orig]),
                       style: TextStyle(
                         fontSize: 14,
                         color: AppColors.textSecondary,
@@ -100,8 +97,7 @@ class _Primary19DiscountSimulatorState
                         for (var i = 0; i < _products.length; i++)
                           _ProductButton(
                             label:
-                                '${_products[i].icon} ${_products[i].name} '
-                                '¥${_products[i].price}',
+                                '${_products[i].icon} ${_products[i].name} ''¥${_products[i].price}',
                             active: i == _currentProd,
                             onTap: () => setState(() => _currentProd = i),
                           ),
@@ -119,7 +115,7 @@ class _Primary19DiscountSimulatorState
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '折扣率（打几折）',
+                expTr('折扣率（打几折）'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -158,7 +154,7 @@ class _Primary19DiscountSimulatorState
                   ),
                   const SizedBox(width: 4),
                   Text(
-                    '即$chinese',
+                    expTrf('即{0}', [chinese]),
                     style: TextStyle(
                       fontSize: 13,
                       color: AppColors.textSecondary,
@@ -173,19 +169,19 @@ class _Primary19DiscountSimulatorState
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
-                    '常见折扣：',
+                    expTr('常见折扣：'),
                     style: TextStyle(
                       fontSize: 12,
                       color: AppColors.textSecondary,
                     ),
                   ),
-                  for (final e in const [
-                    (95, '九五折'),
-                    (90, '九折'),
-                    (80, '八折'),
-                    (70, '七折'),
-                    (50, '五折'),
-                    (30, '三折'),
+                  for (final e in [
+                    (95, expTr('九五折')),
+                    (90, expTr('九折')),
+                    (80, expTr('八折')),
+                    (70, expTr('七折')),
+                    (50, expTr('五折')),
+                    (30, expTr('三折')),
                   ])
                     _PresetChip(
                       label: e.$2,
@@ -220,7 +216,7 @@ class _Primary19DiscountSimulatorState
           children: [
             Expanded(
               child: _PriceBox(
-                label: '原价',
+                label: expTr('原价'),
                 value: '¥$orig',
                 color: AppColors.textSecondary,
                 background: AppColors.surface,
@@ -230,7 +226,7 @@ class _Primary19DiscountSimulatorState
             const SizedBox(width: 8),
             Expanded(
               child: _PriceBox(
-                label: '折后价',
+                label: expTr('折后价'),
                 value: '¥$disc',
                 color: _red,
                 background: const Color(0xFFFDEAEA),
@@ -240,7 +236,7 @@ class _Primary19DiscountSimulatorState
             const SizedBox(width: 8),
             Expanded(
               child: _PriceBox(
-                label: '节省',
+                label: expTr('节省'),
                 value: '¥$saved',
                 color: _teal,
                 background: const Color(0xFFE1F5EE),
@@ -411,7 +407,7 @@ class _DiscountPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '原价 ¥$orig',
+      expTrf('原价 ¥{0}', [orig]),
       margin,
       barY - 4,
       color: _ink2,
@@ -444,7 +440,7 @@ class _DiscountPainter extends CustomPainter {
     if (maxBarW - dw > 20) {
       _text(
         canvas,
-        '省¥$saved',
+        expTrf('省¥{0}', [saved]),
         margin + dw + (maxBarW - dw) / 2,
         barY + barH / 2,
         color: _teal,
@@ -471,7 +467,7 @@ class _DiscountPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '节省 ${100 - discPct}% → ¥$saved',
+      expTrf('节省 {0}% → ¥{1}', [100 - discPct, saved]),
       margin,
       savedBarY - 4,
       color: _ink2,

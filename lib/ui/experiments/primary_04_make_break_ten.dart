@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 凑十法与破十法（小学 · 加减法 · 变换）。
 class Primary04MakeBreakTen extends StatefulWidget {
@@ -98,11 +99,11 @@ class _Primary04MakeBreakTenState extends State<Primary04MakeBreakTen>
   }
 
   String get _buttonLabel {
-    if (_animating) return '演示中…';
-    if (_step == 0) return '开始演示';
-    if (_step == 1) return '下一步：移入方块';
-    if (_step == 2) return '演示中…';
-    return _resultShown ? '重新开始' : '查看结论';
+    if (_animating) return expTr('演示中…');
+    if (_step == 0) return expTr('开始演示');
+    if (_step == 1) return expTr('下一步：移入方块');
+    if (_step == 2) return expTr('演示中…');
+    return _resultShown ? expTr('重新开始') : expTr('查看结论');
   }
 
   String get _preview {
@@ -114,23 +115,16 @@ class _Primary04MakeBreakTenState extends State<Primary04MakeBreakTen>
 
   String get _equation {
     if (_isMake10) {
-      return '$_numA + $_numB = $_numA + $_borrow + $_makeRem '
-          '= 10 + $_makeRem = $_makeResult';
+      return '$_numA + $_numB = $_numA + $_borrow + $_makeRem ''= 10 + $_makeRem = $_makeResult';
     }
-    return '$_numA − $_numB = 10 − $_numB + $_ones '
-        '= $_rem10 + $_ones = $_breakResult';
+    return '$_numA − $_numB = 10 − $_numB + $_ones ''= $_rem10 + $_ones = $_breakResult';
   }
 
   String get _feedback {
     if (_isMake10) {
-      return '你把 $_numB 拆成了 $_borrow + $_makeRem，先把第一个数凑到了10。\n'
-          '凑满10之后，加法变成了简单的 10 + $_makeRem = $_makeResult。\n'
-          '这就是凑十法的核心：先凑10，再加余数。';
+      return expTrf('你把 {0} 拆成了 {1} + {2}，先把第一个数凑到了10。\n凑满10之后，加法变成了简单的 10 + {3} = {4}。\n这就是凑十法的核心：先凑10，再加余数。', [_numB, _borrow, _makeRem, _makeRem, _makeResult]);
     }
-    return '个位 $_ones 不够减 $_numB，所以从 10 里借。\n'
-        '10 − $_numB = $_rem10，再加上个位的 $_ones：'
-        '$_rem10 + $_ones = $_breakResult。\n'
-        '这就是破十法：先从10里减，再补上个位。';
+    return expTrf('个位 {0} 不够减 {1}，所以从 10 里借。\n10 − {2} = {3}，再加上个位的 {4}：{5} + {6} = {7}。\n这就是破十法：先从10里减，再补上个位。', [_ones, _numB, _numB, _rem10, _ones, _rem10, _ones, _breakResult]);
   }
 
   @override
@@ -144,7 +138,7 @@ class _Primary04MakeBreakTenState extends State<Primary04MakeBreakTen>
           children: [
             Expanded(
               child: _ModeTab(
-                label: '▶ 凑十法（进位加法）',
+                label: expTr('▶ 凑十法（进位加法）'),
                 active: _isMake10,
                 onTap: () => _setMode('make10'),
               ),
@@ -152,7 +146,7 @@ class _Primary04MakeBreakTenState extends State<Primary04MakeBreakTen>
             const SizedBox(width: 8),
             Expanded(
               child: _ModeTab(
-                label: '▶ 破十法（退位减法）',
+                label: expTr('▶ 破十法（退位减法）'),
                 active: !_isMake10,
                 onTap: () => _setMode('break10'),
               ),
@@ -167,7 +161,7 @@ class _Primary04MakeBreakTenState extends State<Primary04MakeBreakTen>
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
-                '算式：',
+                expTr('算式：'),
                 style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
               _NumberDropdown(
@@ -515,7 +509,7 @@ class _MakeBreakTenPainter extends CustomPainter {
     if (step == 0) {
       _label(
         canvas,
-        '$numA + $numB = ?  （点击"开始演示"）',
+        expTrf('{0} + {1} = ?  （点击"开始演示"）', [numA, numB]),
         w / 2,
         20,
         size: 14,
@@ -523,18 +517,18 @@ class _MakeBreakTenPainter extends CustomPainter {
       );
       const rowY1 = 55.0;
       final rowY2 = 55 + _bs + 28;
-      _label(canvas, '第一组：$numA个（蓝）', 30, rowY1 - 14, align: TextAlign.left);
+      _label(canvas, expTrf('第一组：{0}个（蓝）', [numA]), 30, rowY1 - 14, align: TextAlign.left);
       for (var i = 0; i < numA; i++) {
         _block(canvas, 30 + i * (_bs + _gap), rowY1, AppColors.primary);
       }
-      _label(canvas, '第二组：$numB个（橙）', 30, rowY2 - 14, align: TextAlign.left);
+      _label(canvas, expTrf('第二组：{0}个（橙）', [numB]), 30, rowY2 - 14, align: TextAlign.left);
       for (var i = 0; i < numB; i++) {
         _block(canvas, 30 + i * (_bs + _gap), rowY2, AppColors.orange);
       }
     } else if (step == 1) {
       _label(
         canvas,
-        '把第一组放入十格框',
+        expTr('把第一组放入十格框'),
         w / 2,
         18,
         size: 14,
@@ -544,13 +538,13 @@ class _MakeBreakTenPainter extends CustomPainter {
       _tenFrame(canvas, fx, fy, numA, fillColor: AppColors.primary);
       _label(
         canvas,
-        '已放入 $numA 个，还差 $borrow 个',
+        expTrf('已放入 {0} 个，还差 {1} 个', [numA, borrow]),
         w / 2,
         fy + 2 * (_bs + _gap) + 20,
       );
       _label(
         canvas,
-        '第二组 $numB 个等待移入：',
+        expTrf('第二组 {0} 个等待移入：', [numB]),
         30,
         fy + 2 * (_bs + _gap) + 45,
         align: TextAlign.left,
@@ -578,7 +572,7 @@ class _MakeBreakTenPainter extends CustomPainter {
       );
       _label(
         canvas,
-        '凑十中……把 $borrow 个移入框内',
+        expTrf('凑十中……把 {0} 个移入框内', [borrow]),
         w / 2,
         18,
         size: 14,
@@ -604,7 +598,7 @@ class _MakeBreakTenPainter extends CustomPainter {
       }
       _label(
         canvas,
-        '十格框: $numA + $moving/$borrow 个 → 还差 ${10 - numA - moving} 个',
+        expTrf('十格框: {0} + {1}/{2} 个 → 还差 {3} 个', [numA, moving, borrow, 10 - numA - moving]),
         w / 2,
         fy + 2 * (_bs + _gap) + 35,
         size: 12,
@@ -622,7 +616,7 @@ class _MakeBreakTenPainter extends CustomPainter {
       );
       _label(
         canvas,
-        '✓ 十格框满了！',
+        expTr('✓ 十格框满了！'),
         w / 2,
         18,
         size: 14,
@@ -631,7 +625,7 @@ class _MakeBreakTenPainter extends CustomPainter {
       );
       if (rem > 0) {
         final remY = fy + 2 * (_bs + _gap) + 45;
-        _label(canvas, '还剩 $rem 个（橙色）：', 30, remY - 14, align: TextAlign.left);
+        _label(canvas, expTrf('还剩 {0} 个（橙色）：', [rem]), 30, remY - 14, align: TextAlign.left);
         for (var i = 0; i < rem; i++) {
           _block(canvas, 30 + i * (_bs + _gap), remY, AppColors.orange);
         }
@@ -656,7 +650,7 @@ class _MakeBreakTenPainter extends CustomPainter {
     if (step == 0) {
       _label(
         canvas,
-        '$numA − $numB = ?  个位 $ones 不够减 $numB，需要破十',
+        expTrf('{0} − {1} = ?  个位 {2} 不够减 {3}，需要破十', [numA, numB, ones, numB]),
         w / 2,
         20,
         size: 13,
@@ -665,7 +659,7 @@ class _MakeBreakTenPainter extends CustomPainter {
       const rowY = 55.0;
       _label(
         canvas,
-        '把 $numA 看作 10 + $ones：',
+        expTrf('把 {0} 看作 10 + {1}：', [numA, ones]),
         30,
         rowY - 14,
         align: TextAlign.left,
@@ -691,7 +685,7 @@ class _MakeBreakTenPainter extends CustomPainter {
     } else if (step == 1) {
       _label(
         canvas,
-        '从10里减去 $numB（标红的格子）',
+        expTrf('从10里减去 {0}（标红的格子）', [numB]),
         w / 2,
         18,
         size: 14,
@@ -718,7 +712,7 @@ class _MakeBreakTenPainter extends CustomPainter {
       );
       if (ones > 0) {
         final onesY = fy + 2 * (_bs + _gap) + 50;
-        _label(canvas, '个位还有 $ones 个：', 30, onesY - 14, align: TextAlign.left);
+        _label(canvas, expTrf('个位还有 {0} 个：', [ones]), 30, onesY - 14, align: TextAlign.left);
         for (var i = 0; i < ones; i++) {
           _block(canvas, 30 + i * (_bs + _gap), onesY, AppColors.orange);
         }
@@ -728,7 +722,7 @@ class _MakeBreakTenPainter extends CustomPainter {
       _tenFrame(canvas, fx, fy, 10 - removing, fillColor: AppColors.primary);
       _label(
         canvas,
-        '从10里移走 $removing/$numB 个……',
+        expTrf('从10里移走 {0}/{1} 个……', [removing, numB]),
         w / 2,
         18,
         size: 14,
@@ -739,7 +733,7 @@ class _MakeBreakTenPainter extends CustomPainter {
         final onesY = fy + 2 * (_bs + _gap) + 55;
         _label(
           canvas,
-          '个位 $ones 个等待合并：',
+          expTrf('个位 {0} 个等待合并：', [ones]),
           30,
           onesY - 14,
           align: TextAlign.left,
@@ -752,7 +746,7 @@ class _MakeBreakTenPainter extends CustomPainter {
       _tenFrame(canvas, fx, fy, rem10, fillColor: AppColors.primary);
       _label(
         canvas,
-        '10 − $numB = $rem10，再加个位 $ones',
+        expTrf('10 − {0} = {1}，再加个位 {2}', [numB, rem10, ones]),
         w / 2,
         18,
         size: 14,
@@ -761,7 +755,7 @@ class _MakeBreakTenPainter extends CustomPainter {
       );
       if (ones > 0) {
         final onesY = fy + 2 * (_bs + _gap) + 45;
-        _label(canvas, '个位 $ones 个：', 30, onesY - 14, align: TextAlign.left);
+        _label(canvas, expTrf('个位 {0} 个：', [ones]), 30, onesY - 14, align: TextAlign.left);
         for (var i = 0; i < ones; i++) {
           _block(canvas, 30 + i * (_bs + _gap), onesY, AppColors.orange);
         }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 人民币购物找零模拟（小学 · 人民币 · 模拟）。
 class Primary02RmbShopping extends StatefulWidget {
@@ -41,15 +42,15 @@ class _PayResult {
   final List<_ChangeItem> breakdown;
 }
 
-const _goods = [
-  _GoodsItem('🍎', '苹果', 2.5),
-  _GoodsItem('🍌', '香蕉', 3.0),
-  _GoodsItem('🥛', '牛奶', 4.5),
-  _GoodsItem('🍞', '面包', 5.0),
-  _GoodsItem('🧃', '果汁', 3.5),
-  _GoodsItem('🥚', '鸡蛋', 6.0),
-  _GoodsItem('🍬', '糖果', 1.0),
-  _GoodsItem('📏', '铅笔', 1.5),
+final _goods = [
+  _GoodsItem('🍎', expTr('苹果'), 2.5),
+  _GoodsItem('🍌', expTr('香蕉'), 3.0),
+  _GoodsItem('🥛', expTr('牛奶'), 4.5),
+  _GoodsItem('🍞', expTr('面包'), 5.0),
+  _GoodsItem('🧃', expTr('果汁'), 3.5),
+  _GoodsItem('🥚', expTr('鸡蛋'), 6.0),
+  _GoodsItem('🍬', expTr('糖果'), 1.0),
+  _GoodsItem('📏', expTr('铅笔'), 1.5),
 ];
 
 const _money = [
@@ -71,7 +72,7 @@ class _Primary02RmbShoppingState extends State<Primary02RmbShopping> {
   int? _highlightedGood;
   Timer? _highlightTimer;
   _PayResult? _result;
-  String _feedback = '选好商品，付款后会显示找零过程。';
+  String _feedback = expTr('选好商品，付款后会显示找零过程。');
 
   @override
   void dispose() {
@@ -122,14 +123,14 @@ class _Primary02RmbShoppingState extends State<Primary02RmbShopping> {
     if (_cart.isEmpty) {
       setState(() {
         _result = null;
-        _feedback = '请先选择商品！';
+        _feedback = expTr('请先选择商品！');
       });
       return;
     }
     if (paid == 0) {
       setState(() {
         _result = null;
-        _feedback = '请先选择要付的钱！';
+        _feedback = expTr('请先选择要付的钱！');
       });
       return;
     }
@@ -137,8 +138,7 @@ class _Primary02RmbShoppingState extends State<Primary02RmbShopping> {
       setState(() {
         _result = null;
         _feedback =
-            '钱不够！需要 ${_yuan(total)}，已付 ${_yuan(paid)}，'
-            '还差 ${_yuan(_round2(total - paid))}';
+            expTrf('钱不够！需要 {0}，已付 {1}，还差 {2}', [_yuan(total), _yuan(paid), _yuan(_round2(total - paid))]);
       });
       return;
     }
@@ -156,18 +156,16 @@ class _Primary02RmbShoppingState extends State<Primary02RmbShopping> {
 
     final buffer = StringBuffer();
     buffer.write(
-      '购物完成！\n总价：${_yuan(total)}，已付：${_yuan(paid)}，'
-      '找零：${_yuan(change)}\n',
+      expTrf('购物完成！\n总价：{0}，已付：{1}，找零：{2}\n', [_yuan(total), _yuan(paid), _yuan(change)]),
     );
     buffer.write(
       change == 0
-          ? '恰好！'
-          : '找零 = 付款 - 总价 = ${paid.toStringAsFixed(2)} - '
-                '${total.toStringAsFixed(2)} = ${change.toStringAsFixed(2)} 元\n',
+          ? expTr('恰好！')
+          : expTrf('找零 = 付款 - 总价 = {0} - {1} = {2} 元\n', [paid.toStringAsFixed(2), total.toStringAsFixed(2), change.toStringAsFixed(2)]),
     );
     if (breakdown.isNotEmpty) {
       buffer.write(
-        '找零组合：${breakdown.map((b) => '${b.label}×${b.count}').join('，')}',
+        expTrf('找零组合：{0}', [breakdown.map((b) => '${b.label}×${b.count}').join('，')]),
       );
     }
 
@@ -190,7 +188,7 @@ class _Primary02RmbShoppingState extends State<Primary02RmbShopping> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const _SectionTitle('第一步：选择要买的商品'),
+              _SectionTitle(expTr('第一步：选择要买的商品')),
               GridView.count(
                 crossAxisCount: 4,
                 shrinkWrap: true,
@@ -214,7 +212,7 @@ class _Primary02RmbShoppingState extends State<Primary02RmbShopping> {
                 children: _cart.isEmpty
                     ? [
                         Text(
-                          '（购物车为空）',
+                          expTr('（购物车为空）'),
                           style: TextStyle(
                             fontSize: 13,
                             color: AppColors.textSecondary,
@@ -251,7 +249,7 @@ class _Primary02RmbShoppingState extends State<Primary02RmbShopping> {
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
-                  '总价：${_yuan(total)}',
+                  expTrf('总价：{0}', [_yuan(total)]),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,
@@ -269,7 +267,7 @@ class _Primary02RmbShoppingState extends State<Primary02RmbShopping> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const _SectionTitle('第二步：选择要付的钱'),
+              _SectionTitle(expTr('第二步：选择要付的钱')),
               GridView.count(
                 crossAxisCount: 5,
                 shrinkWrap: true,
@@ -327,7 +325,7 @@ class _Primary02RmbShoppingState extends State<Primary02RmbShopping> {
                 children: [
                   Expanded(
                     child: Text(
-                      '已付：${_yuan(paid)}',
+                      expTrf('已付：{0}', [_yuan(paid)]),
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -336,7 +334,7 @@ class _Primary02RmbShoppingState extends State<Primary02RmbShopping> {
                       ),
                     ),
                   ),
-                  TextButton(onPressed: _clearPaid, child: const Text('清空')),
+                  TextButton(onPressed: _clearPaid, child: Text(expTr('清空'))),
                 ],
               ),
             ],
@@ -347,8 +345,8 @@ class _Primary02RmbShoppingState extends State<Primary02RmbShopping> {
         const SizedBox(height: 10),
         FilledButton(
           onPressed: _pay,
-          child: const Text(
-            '付款并找零',
+          child: Text(
+            expTr('付款并找零'),
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
           ),
         ),
@@ -448,7 +446,7 @@ class _ChangeArea extends StatelessWidget {
       alignment: Alignment.center,
       child: data.change == 0
           ? Text(
-              '刚好！不用找零 ✓',
+              expTr('刚好！不用找零 ✓'),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
@@ -462,7 +460,7 @@ class _ChangeArea extends StatelessWidget {
               runSpacing: 6,
               children: [
                 Text(
-                  '找零 ¥${data.change.toStringAsFixed(2)}：',
+                  expTrf('找零 ¥{0}：', [data.change.toStringAsFixed(2)]),
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,

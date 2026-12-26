@@ -430,22 +430,31 @@ void main() {
       'senior-05',
       'senior-06',
     ];
+    addTearDown(() => currentAppLanguage = AppLanguage.zh);
     for (final id in nativeIds) {
-      final tool = catalog.toolById(id)!;
-      final settings = SettingsController(store: MemorySettingsStore());
-      await tester.pumpWidget(
-        MaterialApp(
-          key: ValueKey('app-$id'),
-          theme: AppTheme.of(kLightPalette),
-          home: ToolViewerPage(tool: tool, settings: settings),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.byType(BackButton), findsNothing);
-      expect(tester.takeException(), isNull, reason: '$id 渲染异常');
-      await tester.pumpWidget(const SizedBox.shrink());
-      await tester.pumpAndSettle();
+      for (final language in AppLanguage.values) {
+        currentAppLanguage = language;
+        final tool = catalog.toolById(id)!;
+        final settings = SettingsController(store: MemorySettingsStore());
+        await tester.pumpWidget(
+          MaterialApp(
+            key: ValueKey('app-$id-${language.code}'),
+            theme: AppTheme.of(kLightPalette),
+            home: ToolViewerPage(tool: tool, settings: settings),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(BackButton), findsNothing);
+        expect(
+          tester.takeException(),
+          isNull,
+          reason: '$id(${language.code}) 渲染异常',
+        );
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pumpAndSettle();
+      }
     }
+    currentAppLanguage = AppLanguage.zh;
   });
 
   testWidgets('设置页主题切换、清空与重置数据', (tester) async {

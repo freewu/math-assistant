@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 反比例函数（初中 · 函数 · 变换）。
 class Junior09InverseProportion extends StatefulWidget {
@@ -25,14 +26,8 @@ class _Junior09InverseProportionState extends State<Junior09InverseProportion> {
   Widget build(BuildContext context) {
     final k = _sliderK == 0 ? 0.1 : _sliderK;
     final fb = k > 0
-        ? 'k = ${k.toStringAsFixed(1)} > 0：双曲线在第一、三象限。'
-              'x和y同号，乘积 xy = ${k.toStringAsFixed(1)}（恒正）。\n'
-              '每个点P(x,y)对应的矩形面积等于 |k| = '
-              '${k.abs().toStringAsFixed(1)}，这就是反比例关系的几何本质！\n'
-              '渐近线：x→0时y→∞，y→0时x→∞，双曲线永远不碰坐标轴。'
-        : 'k = ${k.toStringAsFixed(1)} < 0：双曲线在第二、四象限。'
-              'x和y异号，乘积 xy = ${k.toStringAsFixed(1)}（恒负）。\n'
-              'k越大（绝对值越大），双曲线离原点越远；|k|越小，越靠近原点。';
+        ? expTrf('k = {0} > 0：双曲线在第一、三象限。x和y同号，乘积 xy = {1}（恒正）。\n每个点P(x,y)对应的矩形面积等于 |k| = {2}，这就是反比例关系的几何本质！\n渐近线：x→0时y→∞，y→0时x→∞，双曲线永远不碰坐标轴。', [k.toStringAsFixed(1), k.toStringAsFixed(1), k.abs().toStringAsFixed(1)])
+        : expTrf('k = {0} < 0：双曲线在第二、四象限。x和y异号，乘积 xy = {1}（恒负）。\nk越大（绝对值越大），双曲线离原点越远；|k|越小，越靠近原点。', [k.toStringAsFixed(1), k.toStringAsFixed(1)]);
 
     return ExperimentLayout(
       children: [
@@ -40,7 +35,7 @@ class _Junior09InverseProportionState extends State<Junior09InverseProportion> {
           children: [
             Expanded(
               child: _StatCard(
-                label: '系数 k',
+                label: expTr('系数 k'),
                 value: k.toStringAsFixed(1),
                 color: _blue,
               ),
@@ -48,15 +43,15 @@ class _Junior09InverseProportionState extends State<Junior09InverseProportion> {
             const SizedBox(width: 8),
             Expanded(
               child: _StatCard(
-                label: '在哪个象限',
-                value: k > 0 ? '一三象限' : '二四象限',
+                label: expTr('在哪个象限'),
+                value: k > 0 ? expTr('一三象限') : expTr('二四象限'),
                 color: _teal,
               ),
             ),
             const SizedBox(width: 8),
             Expanded(
               child: _StatCard(
-                label: 'xy 乘积',
+                label: expTr('xy 乘积'),
                 value: k.toStringAsFixed(1),
                 color: _amber,
               ),
@@ -80,7 +75,7 @@ class _Junior09InverseProportionState extends State<Junior09InverseProportion> {
           child: Row(
             children: [
               Text(
-                'k 值',
+                expTr('k 值'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -237,7 +232,7 @@ class _InverseProportionPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '渐近线:x=0',
+      expTr('渐近线:x=0'),
       xToP(0) + 3,
       top + 3,
       color: _ink3,
@@ -246,7 +241,7 @@ class _InverseProportionPainter extends CustomPainter {
     );
     _text(
       canvas,
-      '渐近线:y=0',
+      expTr('渐近线:y=0'),
       left + plotW - 3,
       yToP(0) - 3,
       color: _ink3,

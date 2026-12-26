@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme.dart';
 import 'experiment_kit.dart';
+import '../../l10n/experiment_l10n.dart';
 
 /// 同分母分数比较（小学 · 分数 · 比较）。
 class Primary06SameDenominatorCompare extends StatefulWidget {
@@ -43,13 +44,11 @@ class _Primary06SameDenominatorCompareState
   String get _feedback {
     final diff = _numA - _numB;
     final comparison = diff > 0
-        ? '$_numA > $_numB，所以 $_numA/$_den > $_numB/$_den。'
+        ? expTrf('{0} > {1}，所以 {2}/{3} > {4}/{5}。', [_numA, _numB, _numA, _den, _numB, _den])
         : (diff < 0
-              ? '$_numA < $_numB，所以 $_numA/$_den < $_numB/$_den。'
-              : '$_numA = $_numB，两个分数相等。');
-    return '分母都是 $_den，表示把整体均分成 $_den 份。\n'
-        '甲取了 $_numA 份，乙取了 $_numB 份。\n'
-        '同分母比较：看分子，分子大的分数大。$comparison';
+              ? expTrf('{0} < {1}，所以 {2}/{3} < {4}/{5}。', [_numA, _numB, _numA, _den, _numB, _den])
+              : expTrf('{0} = {1}，两个分数相等。', [_numA, _numB]));
+    return expTrf('分母都是 {0}，表示把整体均分成 {1} 份。\n甲取了 {2} 份，乙取了 {3} 份。\n同分母比较：看分子，分子大的分数大。{4}', [_den, _den, _numA, _numB, comparison]);
   }
 
   @override
@@ -78,7 +77,7 @@ class _Primary06SameDenominatorCompareState
           child: Column(
             children: [
               _CompactSlider(
-                label: '分母（共几份）',
+                label: expTr('分母（共几份）'),
                 value: _den,
                 min: 2,
                 max: 12,
@@ -86,7 +85,7 @@ class _Primary06SameDenominatorCompareState
                 onChanged: _setDen,
               ),
               _CompactSlider(
-                label: '分数甲（紫）',
+                label: expTr('分数甲（紫）'),
                 value: _numA,
                 min: 1,
                 max: _den,
@@ -94,7 +93,7 @@ class _Primary06SameDenominatorCompareState
                 onChanged: (v) => setState(() => _numA = v),
               ),
               _CompactSlider(
-                label: '分数乙（橙）',
+                label: expTr('分数乙（橙）'),
                 value: _numB,
                 min: 1,
                 max: _den,
@@ -248,7 +247,7 @@ class _SameDenBarsPainter extends CustomPainter {
 
     _label(
       canvas,
-      '分数条（同分母比较）',
+      expTr('分数条（同分母比较）'),
       w / 2,
       8,
       color: AppColors.textPrimary,
@@ -256,8 +255,8 @@ class _SameDenBarsPainter extends CustomPainter {
       bold: true,
     );
 
-    _paintBar(canvas, marginLeft, y1, barW, barH, numA, AppColors.primary, '甲');
-    _paintBar(canvas, marginLeft, y2, barW, barH, numB, AppColors.orange, '乙');
+    _paintBar(canvas, marginLeft, y1, barW, barH, numA, AppColors.primary, expTr('甲'));
+    _paintBar(canvas, marginLeft, y2, barW, barH, numB, AppColors.orange, expTr('乙'));
 
     final mid1 = y1 + barH / 2;
     final mid2 = y2 + barH / 2;
